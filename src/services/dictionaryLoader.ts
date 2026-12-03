@@ -49,9 +49,10 @@ export interface RawDictEntry {
   tbl?: [string, string[], string[][]][];
   /** Fallback attested forms when full morphological generation was unavailable */
   att?: string[];
-  // Polish & Czech & German & Spanish compact verb fields
+  // Polish & Czech & German & Spanish & French compact verb fields
   pr?: string[];
   pa?: string[];
+  ps?: string[];
   fu?: string[];
   im?: string[];
   pt?: string[];
@@ -111,11 +112,17 @@ export function resolveNounGenderTone(
 ): NounGenderTone | null {
   if (kind !== 'n' || !tag) return null;
   const t = tag.trim().toLowerCase();
-  if (!t || t === 'el/la') return null;
+  if (!t || t === 'el/la' || t === 'le/la') return null;
   if (t.includes('m.inan')) return 'm-inan';
   if (t.includes('m.anim')) return 'm-anim';
   if (t.includes('m.pers')) return 'm-pers';
-  if (t === 'm.' || t.endsWith('· m.') || t.startsWith('der ') || t.startsWith('el ')) {
+  if (
+    t === 'm.' ||
+    t.endsWith('· m.') ||
+    t.startsWith('der ') ||
+    t.startsWith('el ') ||
+    t.startsWith('le ')
+  ) {
     return 'm';
   }
   if (t === 'f.' || t.endsWith('· f.') || t.startsWith('die ') || t.startsWith('la ')) {
@@ -142,6 +149,7 @@ export const DICT_KINDS_BY_LANG: Record<LanguageCode, DictKind[]> = {
   de: ['v', 'n', 'a', 'b', 'r', 'd', 'x'],
   cs: ['v', 'n', 'a', 'b', 'r', 'x'],
   es: ['v', 'n', 'a', 'b', 'r', 'd', 'x'],
+  fr: ['v', 'n', 'a', 'b', 'r', 'd', 'x'],
 };
 
 /** Resolve a human-readable POS badge & compact short tag, refining 'x' into Prep/Conj/Part/Num/Interj. */
@@ -211,15 +219,27 @@ export const FEATURED_WORDS: Record<
     { lemma: 'bueno', kind: 'a' },
     { lemma: 'él', kind: 'r' },
   ],
+  fr: [
+    { lemma: 'être', kind: 'v' },
+    { lemma: 'avoir', kind: 'v' },
+    { lemma: 'aller', kind: 'v' },
+    { lemma: 'faire', kind: 'v' },
+    { lemma: 'homme', kind: 'n', gender: 'm' },
+    { lemma: 'maison', kind: 'n', gender: 'f' },
+    { lemma: 'beau', kind: 'a' },
+    { lemma: 'le', kind: 'd' },
+  ],
 };
 
-/** Fold diacritics and special Latin letters (ł→l, ß→ss) to lowercase ASCII. */
+/** Fold diacritics and special Latin letters (ł→l, ß→ss, œ→oe, æ→ae) to lowercase ASCII. */
 export function foldSearchText(text: string): string {
   return text
     .trim()
     .toLowerCase()
     .replace(/ł/g, 'l')
     .replace(/ß|ẞ/g, 'ss')
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 }
@@ -278,12 +298,24 @@ const AUXILIARY_PARTICLES = new Set([
   'las',
   'el/la',
   'los/las',
+  'le',
+  'les',
+  'le/la',
+  'l',
+  'd',
+  'un',
+  'une',
+  'du',
+  'de',
+  'ne',
+  'pas',
+  'en',
 ]);
 
 /**
  * Return true when an inflection table cell contains the queried/matched surface form.
  * Handles slash alternatives ("Kind / Kinde"), multi-word compounds ("chtěl jsem",
- * "mache auf", "das Kind"), and diacritic-insensitive matches without false positives
+ * "mache auf", "das Kind", "l'eau"), and diacritic-insensitive matches without false positives
  * on auxiliary particles.
  */
 export function cellMatchesSurface(cell: string, surface: string): boolean {
@@ -297,7 +329,7 @@ export function cellMatchesSurface(cell: string, surface: string): boolean {
     const foldedVar = foldSearchText(cleaned);
     if (foldedVar === target) return true;
 
-    const tokens = foldedVar.split(/\s+/).filter(Boolean);
+    const tokens = foldedVar.split(/[\s'’]+/).filter(Boolean);
     if (tokens.length > 1) {
       for (const tok of tokens) {
         if (tok === target && !AUXILIARY_PARTICLES.has(tok)) {
@@ -967,6 +999,133 @@ function expandSpanishTables(lemma: string, raw: RawDictEntry): DictTable[] {
   return tables;
 }
 
+const FR_VOWEL_START_RE = /^[aeiouàâäæéèêëîïôöœùûü]/i;
+
+function formatFrenchParticiple(pp: string): string {
+  if (!pp) return '—';
+  // Invariable irregular participles like été, pu, fallu
+  if (pp === 'été' || pp === 'pu' || pp === 'fallu' || pp === 'plu' || pp === 'ri' || pp === 'nui') {
+    return `${pp} (invariable)`;
+  }
+  if (pp === 'dû') return 'dû / due / dus / dues';
+  if (pp === 'mû') return 'mû / mue / mus / mues';
+  if (pp === 'crû') return 'crû / crue / crus / crues';
+  const fem = pp.endsWith('e') ? pp : `${pp}e`;
+  const mp = pp.endsWith('s') || pp.endsWith('x') ? pp : `${pp}s`;
+  const fp = `${fem}s`;
+  return `${pp} / ${fem} / ${mp} / ${fp}`;
+}
+
+function expandFrenchTables(lemma: string, raw: RawDictEntry): DictTable[] {
+  const tables: DictTable[] = [];
+
+  if (raw.k === 'v') {
+    const pr = raw.pr ?? [];
+    const ip = raw.ip ?? [];
+    const ps = raw.ps ?? [];
+    const fu = raw.fu ?? [];
+    const co = raw.co ?? [];
+    const sp = raw.sp ?? [];
+    const si = raw.si ?? [];
+    const im = raw.im ?? [];
+    const ex = raw.ex ?? [];
+    const persons = ["je / j'", 'tu', 'il / elle / on', 'nous', 'vous', 'ils / elles'];
+
+    if (pr.some(Boolean) || ip.some(Boolean) || ps.some(Boolean)) {
+      tables.push({
+        title: 'Indicative — Présent, Imparfait & Passé simple',
+        headers: ['Person', 'Présent', 'Imparfait', 'Passé simple'],
+        rows: persons.map((p, i) => [p, dash(pr[i]), dash(ip[i]), dash(ps[i])]),
+      });
+    }
+
+    if (fu.some(Boolean) || co.some(Boolean)) {
+      tables.push({
+        title: 'Indicative — Futur simple & Conditionnel',
+        headers: ['Person', 'Futur simple', 'Conditionnel'],
+        rows: persons.map((p, i) => [p, dash(fu[i]), dash(co[i])]),
+      });
+    }
+
+    if (sp.some(Boolean) || si.some(Boolean)) {
+      tables.push({
+        title: 'Subjunctive (Subjonctif)',
+        headers: ['Person', 'Présent', 'Imparfait (literary)'],
+        rows: persons.map((p, i) => [p, dash(sp[i]), dash(si[i])]),
+      });
+    }
+
+    if (im.some(Boolean)) {
+      tables.push({
+        title: 'Imperative (Impératif)',
+        headers: ['Addressee', 'Form'],
+        rows: [
+          ['tu', dash(im[0])],
+          ['nous', dash(im[1])],
+          ['vous', dash(im[2])],
+        ],
+      });
+    }
+
+    const aux = ex[2] || 'avoir';
+    tables.push({
+      title: 'Non-finite Forms & Auxiliary',
+      headers: ['Form', 'French'],
+      rows: [
+        ['Infinitive', lemma],
+        ['Present participle (Participe présent)', dash(ex[0])],
+        ['Past participle (m. / f. / m.pl. / f.pl.)', formatFrenchParticiple(ex[1] ?? '')],
+        ['Passé composé auxiliary', aux],
+      ],
+    });
+  } else if (raw.k === 'n' && raw.f) {
+    const [sg = lemma, pl = ''] = raw.f;
+    const tag = raw.t ?? '';
+    const elides = FR_VOWEL_START_RE.test(sg);
+    const sgArt = elides
+      ? "l'"
+      : tag.startsWith('le ·')
+        ? 'le '
+        : tag.startsWith('la ·')
+          ? 'la '
+          : tag === 'le/la'
+            ? 'le/la '
+            : '';
+    const plArt = tag.startsWith('le') || tag.startsWith('la') ? 'les ' : '';
+    tables.push({
+      title: 'Noun Number',
+      headers: ['Number', 'Form'],
+      rows: [
+        ['Singular', `${sgArt}${sg}`],
+        ['Plural', pl ? `${plArt}${pl}` : '—'],
+      ],
+    });
+  } else if (raw.k === 'a' && raw.f) {
+    const [ms = '', fs = '', mp = '', fp = ''] = raw.f;
+    const rows: string[][] = [
+      ['Singular', dash(ms), dash(fs)],
+      ['Plural', dash(mp), dash(fp)],
+    ];
+    if (raw.ap) {
+      rows.push(['Before masc. sg. vowel / mute h', raw.ap, '—']);
+    }
+    tables.push({
+      title: 'Adjective Agreement',
+      headers: ['Number', 'Masculine', 'Feminine'],
+      rows,
+    });
+    if (raw.cmp && raw.cmp.some(Boolean)) {
+      tables.push({
+        title: 'Comparison',
+        headers: ['Positive', 'Comparative', 'Superlative'],
+        rows: [[lemma, dash(raw.cmp[0]), dash(raw.cmp[1])]],
+      });
+    }
+  }
+
+  return tables;
+}
+
 export function expandEntryToTables(
   lang: LanguageCode,
   lemma: string,
@@ -1003,6 +1162,7 @@ export function expandEntryToTables(
   if (lang === 'pl') return expandPolishTables(lemma, raw);
   if (lang === 'cs') return expandCzechTables(lemma, raw);
   if (lang === 'de') return expandGermanTables(lemma, raw);
+  if (lang === 'fr') return expandFrenchTables(lemma, raw);
   return expandSpanishTables(lemma, raw);
 }
 

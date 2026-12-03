@@ -49,6 +49,11 @@ LANG_CONFIG = {
         "freq": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt",
         "alpha_re": re.compile(r"^[A-Za-zÁáÉéÍíÑñÓóÚúÜü]+$"),
     },
+    "fr": {
+        "kaikki": "https://kaikki.org/dictionary/French/kaikki.org-dictionary-French.jsonl.gz",
+        "freq": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/fr/fr_50k.txt",
+        "alpha_re": re.compile(r"^[A-Za-zÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ]+$"),
+    },
 }
 
 POS_MAP = {
@@ -146,6 +151,13 @@ def extract_gender_hint(lang: str, obj: dict) -> str:
                 return "la · f."
             if g_arg in ("mf", "mfbysense"):
                 return "el/la"
+        elif lang == "fr":
+            if g_arg in ("m", "m-s") or " m " in f" {exp} ":
+                return "le · m."
+            if g_arg in ("f", "f-s") or " f " in f" {exp} ":
+                return "la · f."
+            if g_arg in ("mf", "mfbysense"):
+                return "le/la"
 
     if lang == "pl":
         if "masculine" in all_tags and "personal" in all_tags:
@@ -160,11 +172,11 @@ def extract_gender_hint(lang: str, obj: dict) -> str:
         if "masculine" in all_tags and "inanimate" in all_tags:
             return "m.inan."
     if "feminine" in all_tags and "masculine" not in all_tags:
-        return {"pl": "f.", "cs": "f.", "de": "die · f.", "es": "la · f."}[lang]
+        return {"pl": "f.", "cs": "f.", "de": "die · f.", "es": "la · f.", "fr": "la · f."}[lang]
     if "neuter" in all_tags:
-        return {"pl": "n.", "cs": "n.", "de": "das · n.", "es": ""}[lang]
+        return {"pl": "n.", "cs": "n.", "de": "das · n.", "es": "", "fr": ""}[lang]
     if "masculine" in all_tags and "feminine" not in all_tags:
-        return {"pl": "", "cs": "", "de": "der · m.", "es": "el · m."}[lang]
+        return {"pl": "", "cs": "", "de": "der · m.", "es": "el · m.", "fr": "le · m."}[lang]
     return ""
 
 
@@ -377,9 +389,145 @@ def process_german_freedict() -> Tuple[str, int, float]:
     return "de", len(lex), time.time() - t0
 
 
+def process_french_by_pos() -> Tuple[str, int, float]:
+    """
+    Download French per-POS Kaikki extracts (noun, verb, adj, pron, det) in parallel
+    (~54 MB total vs 130+ MB monolithic dump) and extract clean French base lemmas,
+    English glosses, gender, plural, and feminine/masculine inflection hints into
+    raw_data/lexicons/fr.json.
+    """
+    t0 = time.time()
+    cfg = LANG_CONFIG["fr"]
+    alpha_re = cfg["alpha_re"]
+    fmap = fetch_freq_map("fr", cfg["freq"])
+    LEX_DIR.mkdir(parents=True, exist_ok=True)
+
+    pos_slugs = [("noun", "n"), ("verb", "v"), ("adj", "a"), ("pron", "r"), ("det", "d")]
+
+    def _dl(slug: str) -> Optional[Path]:
+        url = f"https://kaikki.org/dictionary/French/pos-{slug}/kaikki.org-dictionary-French-by-pos-{slug}.jsonl.gz"
+        dest = LEX_DIR / f"_fr_{slug}.jsonl.gz"
+        if not dest.exists() or dest.stat().st_size < 10_000:
+            res = subprocess.run(
+                ["curl.exe", "-fsL", "--retry", "3", "--connect-timeout", "20", "-o", str(dest), url],
+                capture_output=True,
+            )
+            if res.returncode != 0:
+                dest.unlink(missing_ok=True)
+                return None
+        return dest
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+        dl_paths = {slug: ex.submit(_dl, slug) for slug, _ in pos_slugs}
+        paths = {slug: fut.result() for slug, fut in dl_paths.items()}
+
+    # key ("lemma|kind") -> [gloss, freq_score, gender_hint, sense_count, extra_forms_dict]
+    lex: Dict[str, list] = {}
+    for slug, kind in pos_slugs:
+        gz_path = paths.get(slug)
+        if not gz_path or not gz_path.exists():
+            continue
+        try:
+            with gzip.open(gz_path, "rb") as gz:
+                for raw_line in gz:
+                    try:
+                        obj = json.loads(raw_line)
+                    except Exception:
+                        continue
+                    word = (obj.get("word") or "").strip()
+                    if not word or len(word) < 2 or len(word) > 36 or not alpha_re.match(word):
+                        continue
+                    if word[0].isupper():
+                        continue
+                    word = word.lower()
+
+                    senses = obj.get("senses") or []
+                    if not senses:
+                        continue
+                    good_glosses: List[str] = []
+                    valid_senses = 0
+                    for s in senses:
+                        if s.get("form_of") or s.get("alt_of"):
+                            continue
+                        stags = {t.lower() for t in (s.get("tags") or ()) if isinstance(t, str)}
+                        if stags & SKIP_SENSE_TAGS:
+                            continue
+                        g_list = s.get("glosses") or []
+                        if not g_list:
+                            continue
+                        g0 = str(g_list[0]).strip()
+                        if not g0 or FORM_GLOSS_RE.match(g0):
+                            continue
+                        valid_senses += 1
+                        cg = clean_gloss(g0)
+                        if cg and cg.lower() not in {x.lower() for x in good_glosses} and len(good_glosses) < 2:
+                            good_glosses.append(cg)
+
+                    if valid_senses == 0 or not good_glosses:
+                        continue
+
+                    w_low = word.lower()
+                    freq_score = fmap.get(w_low, 0)
+                    best_form_freq = 0
+                    infl: Dict[str, str] = {}
+                    for fm in obj.get("forms") or ():
+                        f_str = (fm.get("form") or "").strip()
+                        if not f_str or " " in f_str:
+                            continue
+                        fc = fmap.get(f_str.lower(), 0)
+                        if fc > best_form_freq:
+                            best_form_freq = fc
+                        ftags = {t.lower() for t in (fm.get("tags") or ()) if isinstance(t, str)}
+                        if kind == "n" and "plural" in ftags and "pl" not in infl:
+                            infl["pl"] = f_str
+                        elif kind == "a":
+                            if "feminine" in ftags and "plural" in ftags and "fp" not in infl:
+                                infl["fp"] = f_str
+                            elif "feminine" in ftags and "plural" not in ftags and "fs" not in infl:
+                                infl["fs"] = f_str
+                            elif "masculine" in ftags and "plural" in ftags and "mp" not in infl:
+                                infl["mp"] = f_str
+                            elif "plural" in ftags and "feminine" not in ftags and "mp" not in infl:
+                                infl["mp"] = f_str
+                    freq_score = max(freq_score, best_form_freq)
+
+                    gloss = "; ".join(good_glosses)
+                    if len(gloss) > 76:
+                        gloss = good_glosses[0]
+
+                    gender = extract_gender_hint("fr", obj) if kind == "n" else ""
+                    key = f"{word}|{kind}"
+                    prev = lex.get(key)
+                    if prev is None:
+                        rec = [gloss, freq_score, gender, valid_senses]
+                        if infl:
+                            rec.append(infl)
+                        lex[key] = rec
+                    else:
+                        if freq_score > prev[1]:
+                            prev[1] = freq_score
+                        if gender and not prev[2]:
+                            prev[2] = gender
+                        prev[3] += valid_senses
+                        if infl:
+                            if len(prev) < 5:
+                                prev.append(infl)
+                            else:
+                                for ik, iv in infl.items():
+                                    prev[4].setdefault(ik, iv)
+        finally:
+            gz_path.unlink(missing_ok=True)
+
+    out_path = LEX_DIR / "fr.json"
+    out_path.write_text(json.dumps(lex, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return "fr", len(lex), time.time() - t0
+
+
 def process_language(lang: str) -> Tuple[str, int, float]:
     if lang == "de":
         return process_german_freedict()
+    if lang == "fr":
+        return process_french_by_pos()
     t0 = time.time()
     cfg = LANG_CONFIG[lang]
     alpha_re = cfg["alpha_re"]

@@ -30,6 +30,7 @@ LANG_NAMES = {
     "de": "German",
     "cs": "Czech",
     "es": "Spanish",
+    "fr": "French",
 }
 
 ALPHA_RE = {
@@ -37,6 +38,7 @@ ALPHA_RE = {
     "de": re.compile(r"^[A-Za-zÄäÖöÜüßẞ]+$"),
     "cs": re.compile(r"^[A-Za-zÁáČčĎďÉéĚěÍíŇňÓóŘřŠšŤťÚúŮůÝýŽž]+$"),
     "es": re.compile(r"^[A-Za-zÁáÉéÍíÑñÓóÚúÜü]+$"),
+    "fr": re.compile(r"^[A-Za-zÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ]+$"),
 }
 
 # (kaikki_pos_slug, dict_kind, human_subtag)
@@ -226,10 +228,14 @@ def process_lang_extra(lang: str) -> Tuple[str, int, float]:
 
 
 def main() -> None:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--langs", nargs="*", default=["pl", "de", "cs", "es", "fr"])
+    args = parser.parse_args()
     t0 = time.time()
-    print("Fetching per-POS Kaikki extracts (adv, prep, conj, particle, num, intj) for pl, de, cs, es...", flush=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        futs = {ex.submit(process_lang_extra, lang): lang for lang in ("pl", "de", "cs", "es")}
+    print(f"Fetching per-POS Kaikki extracts (adv, prep, conj, particle, num, intj) for {', '.join(args.langs)}...", flush=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(args.langs)) as ex:
+        futs = {ex.submit(process_lang_extra, lang): lang for lang in args.langs}
         for fut in concurrent.futures.as_completed(futs):
             lang, count, dt = fut.result()
             print(f"  [OK] raw_data/lexicons/{lang}_extra.json: {count:,} entries ({dt:.1f}s)", flush=True)

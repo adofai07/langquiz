@@ -1,0 +1,109 @@
+{
+  "id": "fr-carroll-alice",
+  "language": "fr",
+  "title": "Aventures d'Alice au pays des merveilles",
+  "subtitle": "Lewis Carroll · Alice's Adventures in Wonderland",
+  "translationSource": "ALICE → EN",
+  "unit": "sentence",
+  "totalVerses": 1377,
+  "quizVerses": 1376,
+  "totalVerbs": 4424,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE PREMIER.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 83
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE II.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 103
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE III.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 98
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE IV.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 134
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE V.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 126
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE VI.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 140
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE VII.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 150
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE VIII.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 129
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE IX.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 124
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE X.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 99
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE XI.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 103
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Aventures d'Alice au pays des merveilles · CHAPITRE XII.",
+      "enName": "Alice's Adventures in Wonderland",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 88
+    }
+  ]
+}

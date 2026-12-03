@@ -43,6 +43,7 @@ export const DEFAULT_WORD_FORMS_BY_LANG: Record<LanguageCode, EnabledWordForms> 
   de: { ...DEFAULT_WORD_FORMS },
   cs: { ...DEFAULT_WORD_FORMS },
   es: { ...DEFAULT_WORD_FORMS },
+  fr: { ...DEFAULT_WORD_FORMS },
 };
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -57,6 +58,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     de: { ...DEFAULT_WORD_FORMS },
     cs: { ...DEFAULT_WORD_FORMS },
     es: { ...DEFAULT_WORD_FORMS },
+    fr: { ...DEFAULT_WORD_FORMS },
   },
   includeBaseForms: false,
   verbRange: { ...DEFAULT_VERB_RANGE },
@@ -99,6 +101,7 @@ function sanitizeWordFormsByLang(
     de: sanitizeWordFormsForLang(byLang.de ?? legacyFlat, 'de'),
     cs: sanitizeWordFormsForLang(byLang.cs ?? legacyFlat, 'cs'),
     es: sanitizeWordFormsForLang(byLang.es ?? legacyFlat, 'es'),
+    fr: sanitizeWordFormsForLang(byLang.fr ?? legacyFlat, 'fr'),
   };
 }
 

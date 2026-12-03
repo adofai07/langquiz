@@ -1,0 +1,365 @@
+{
+  "id": "fr-verne-center",
+  "language": "fr",
+  "title": "Voyage au centre de la Terre",
+  "subtitle": "Jules Verne · Journey to the Center of the Earth",
+  "translationSource": "CENTER → EN",
+  "unit": "sentence",
+  "totalVerses": 3929,
+  "quizVerses": 3926,
+  "totalVerbs": 8760,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Voyage au centre de la Terre · I",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 55
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Voyage au centre de la Terre · II",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 79
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Voyage au centre de la Terre · III",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 110
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Voyage au centre de la Terre · IV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 71
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Voyage au centre de la Terre · V",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 88
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Voyage au centre de la Terre · VI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 117
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Voyage au centre de la Terre · VII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 136
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Voyage au centre de la Terre · VIII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 99
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Voyage au centre de la Terre · IX",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 93
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Voyage au centre de la Terre · X",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 80
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Voyage au centre de la Terre · XI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 81
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Voyage au centre de la Terre · XII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 79
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Voyage au centre de la Terre · XIII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 64
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Voyage au centre de la Terre · XIV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 86
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Voyage au centre de la Terre · XV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 71
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Voyage au centre de la Terre · XVI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 91
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Voyage au centre de la Terre · XVII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 77
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Voyage au centre de la Terre · XVIII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 98
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Voyage au centre de la Terre · XIX",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 84
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Voyage au centre de la Terre · XX",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 76
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Voyage au centre de la Terre · XXI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 91
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Voyage au centre de la Terre · XXII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 53
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Voyage au centre de la Terre · XXIII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 98
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Voyage au centre de la Terre · XXIV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 58
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Voyage au centre de la Terre · XXV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 79
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Voyage au centre de la Terre · XXVI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 63
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Voyage au centre de la Terre · XXVII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 67
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Voyage au centre de la Terre · XXVIII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 111
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Voyage au centre de la Terre · XXIX",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 72
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "Voyage au centre de la Terre · XXX",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 112
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "Voyage au centre de la Terre · XXXI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 80
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "Voyage au centre de la Terre · XXXII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 100
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "Voyage au centre de la Terre · XXXIII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 138
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "Voyage au centre de la Terre · XXXIV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 92
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "Voyage au centre de la Terre · XXXV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 99
+    },
+    {
+      "index": 35,
+      "id": "ch36",
+      "nativeName": "Voyage au centre de la Terre · XXXVI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/36_ch36.json",
+      "verseCount": 103
+    },
+    {
+      "index": 36,
+      "id": "ch37",
+      "nativeName": "Voyage au centre de la Terre · XXXVII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/37_ch37.json",
+      "verseCount": 154
+    },
+    {
+      "index": 37,
+      "id": "ch38",
+      "nativeName": "Voyage au centre de la Terre · XXXIX",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/38_ch38.json",
+      "verseCount": 106
+    },
+    {
+      "index": 38,
+      "id": "ch39",
+      "nativeName": "Voyage au centre de la Terre · XL",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/39_ch39.json",
+      "verseCount": 85
+    },
+    {
+      "index": 39,
+      "id": "ch40",
+      "nativeName": "Voyage au centre de la Terre · XLI",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/40_ch40.json",
+      "verseCount": 99
+    },
+    {
+      "index": 40,
+      "id": "ch41",
+      "nativeName": "Voyage au centre de la Terre · XLII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/41_ch41.json",
+      "verseCount": 101
+    },
+    {
+      "index": 41,
+      "id": "ch42",
+      "nativeName": "Voyage au centre de la Terre · XLIII",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/42_ch42.json",
+      "verseCount": 90
+    },
+    {
+      "index": 42,
+      "id": "ch43",
+      "nativeName": "Voyage au centre de la Terre · XLIV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/43_ch43.json",
+      "verseCount": 94
+    },
+    {
+      "index": 43,
+      "id": "ch44",
+      "nativeName": "Voyage au centre de la Terre · XLV",
+      "enName": "Journey to the Center of the Earth",
+      "chunkFile": "chunks/44_ch44.json",
+      "verseCount": 49
+    }
+  ]
+}

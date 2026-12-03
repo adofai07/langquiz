@@ -35,9 +35,9 @@ DICT_ROOT = DATA_DIR / "dict"
 
 
 def fold_ascii(text: str) -> str:
-    """Fold diacritics and special Latin letters (ł->l, ß->ss) to plain lowercase ASCII."""
+    """Fold diacritics and special Latin letters (ł->l, ß->ss, œ->oe, æ->ae) to plain lowercase ASCII."""
     s = text.strip().lower()
-    s = s.replace("ł", "l").replace("ß", "ss").replace("ẞ", "ss")
+    s = s.replace("ł", "l").replace("ß", "ss").replace("ẞ", "ss").replace("œ", "oe").replace("æ", "ae")
     nfd = unicodedata.normalize("NFD", s)
     return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
 
@@ -69,15 +69,15 @@ def pick_entry_gloss(
     modern_gloss: Dict[Tuple[str, str], str],
     corpus_gloss: Dict[str, str],
 ) -> str:
-    """Prefer curated corpus gloss for known corpus words; use POS-specific modern gloss for closed-class/function/new modern words."""
-    if kind in ("r", "d", "b", "x"):
-        return modern_gloss.get((lemma, kind)) or corpus_gloss.get(lemma) or corpus_gloss.get(lemma.lower()) or ""
-    return (
-        corpus_gloss.get(lemma)
+    """Prefer POS-specific modern gloss (prevents homograph noun/verb collisions like Fr. être/bon/aller), falling back to corpus gloss."""
+    raw = (
+        modern_gloss.get((lemma, kind))
+        or modern_gloss.get((lemma.lower(), kind))
+        or corpus_gloss.get(lemma)
         or corpus_gloss.get(lemma.lower())
-        or modern_gloss.get((lemma, kind))
         or ""
     )
+    return polish_gloss(raw)
 
 
 def polish_gloss(raw: str) -> str:
@@ -152,6 +152,30 @@ CORE_INVARIABLES: Dict[str, Dict[Tuple[str, str], Tuple[str, str, int]]] = {
         ("cuándo", "b"): ("when", "adv.", 250000),
         ("porque", "x"): ("because", "conj.", 300000),
     },
+    "fr": {
+        ("et", "x"): ("and", "conj.", 500000),
+        ("ou", "x"): ("or", "conj.", 350000),
+        ("où", "b"): ("where", "adv.", 300000),
+        ("mais", "x"): ("but; however", "conj.", 450000),
+        ("donc", "x"): ("so, therefore", "conj.", 250000),
+        ("car", "x"): ("for, because", "conj.", 200000),
+        ("ni", "x"): ("neither, nor", "conj.", 200000),
+        ("ne", "b"): ("not (paired with pas/plus/jamais)", "adv.", 500000),
+        ("pas", "b"): ("not; step", "adv.", 500000),
+        ("non", "b"): ("no", "adv.", 400000),
+        ("oui", "b"): ("yes", "adv.", 400000),
+        ("pourquoi", "b"): ("why", "adv.", 250000),
+        ("quand", "b"): ("when", "adv.", 300000),
+        ("comment", "b"): ("how", "adv.", 250000),
+        ("combien", "b"): ("how much, how many", "adv.", 200000),
+        ("seulement", "b"): ("only, just", "adv.", 300000),
+        ("déjà", "b"): ("already", "adv.", 300000),
+        ("encore", "b"): ("still, again, yet", "adv.", 350000),
+        ("toujours", "b"): ("always, still", "adv.", 350000),
+        ("jamais", "b"): ("never, ever", "adv.", 300000),
+        ("très", "b"): ("very", "adv.", 400000),
+        ("beaucoup", "b"): ("much, a lot, many", "adv.", 350000),
+    },
 }
 
 DE_PREP_INFO: Dict[str, Tuple[List[str], List[str]]] = {
@@ -197,6 +221,11 @@ DE_PREP_INFO: Dict[str, Tuple[List[str], List[str]]] = {
 ES_PREP_VARIANTS: Dict[str, List[str]] = {
     "a": ["al (a + el)"],
     "de": ["del (de + el)"],
+}
+
+FR_PREP_VARIANTS: Dict[str, List[str]] = {
+    "à": ["au (à + le)", "aux (à + les)"],
+    "de": ["du (de + le)", "des (de + les)", "d' (before vowel/mute h)"],
 }
 
 PL_CASE_LABELS = {"nom": "Nom.", "gen": "Gen.", "dat": "Dat.", "acc": "Acc.", "inst": "Inst.", "loc": "Loc.", "voc": "Voc."}
@@ -525,6 +554,27 @@ CLOSED_TABLES: Dict[str, Dict[Tuple[str, str], dict]] = {
         ("este", "r"): {"t": "dem. pron.", "tbl": [["Forms", ["Number", "Masc.", "Fem.", "Neuter"], [["Singular", "este / éste", "esta / ésta", "esto"], ["Plural", "estos / éstos", "estas / éstas", "—"]]]]},
         ("ese", "r"): {"t": "dem. pron.", "tbl": [["Forms", ["Number", "Masc.", "Fem.", "Neuter"], [["Singular", "ese / ése", "esa / ésa", "eso"], ["Plural", "esos / ésos", "esas / ésas", "—"]]]]},
         ("aquel", "r"): {"t": "dem. pron.", "tbl": [["Forms", ["Number", "Masc.", "Fem.", "Neuter"], [["Singular", "aquel / aquél", "aquella / aquélla", "aquello"], ["Plural", "aquellos / aquéllos", "aquellas / aquéllas", "—"]]]]},
+    },
+    "fr": {
+        ("le", "d"): {"t": "def. art.", "tbl": [["Definite Article", ["Number", "Masculine", "Feminine", "Before vowel / mute h"], [["Singular", "le", "la", "l'"], ["Plural", "les", "les", "les"], ["With à", "au", "à la", "à l' / aux (pl.)"], ["With de", "du", "de la", "de l' / des (pl.)"]]]]},
+        ("un", "d"): {"t": "indef. art.", "tbl": [["Indefinite Article", ["Number", "Masculine", "Feminine"], [["Singular", "un", "une"], ["Plural", "des", "des"], ["After negation", "de / d'", "de / d'"]]]]},
+        ("du", "d"): {"t": "part. art.", "tbl": [["Partitive Article", ["Number", "Masculine", "Feminine", "Before vowel / mute h"], [["Singular", "du", "de la", "de l'"], ["Plural", "des", "des", "des"], ["After negation", "de / d'", "de / d'", "d'"]]]]},
+        ("je", "r"): {"t": "1sg pron.", "tbl": [["Forms", ["Function", "Form"], [["Subject", "je / j'"], ["Direct / Indirect / Refl.", "me / m'"], ["Tonic (stressed / after prep.)", "moi"]]]]},
+        ("tu", "r"): {"t": "2sg pron.", "tbl": [["Forms", ["Function", "Form"], [["Subject", "tu"], ["Direct / Indirect / Refl.", "te / t'"], ["Tonic (stressed / after prep.)", "toi"]]]]},
+        ("il", "r"): {"t": "3rd pron.", "tbl": [["Forms", ["Function", "Masc.", "Fem."], [["Subject sg.", "il", "elle"], ["Subject pl.", "ils", "elles"], ["Direct obj. sg. / pl.", "le (l') / les", "la (l') / les"], ["Indirect obj. sg. / pl.", "lui / leur", "lui / leur"], ["Tonic sg. / pl.", "lui / eux", "elle / elles"]]]]},
+        ("on", "r"): {"t": "indef. pron.", "tbl": [["Forms", ["Function", "Form"], [["Subject (3sg verb)", "on"], ["Reflexive", "se / s'"], ["Tonic", "soi"]]]]},
+        ("nous", "r"): {"t": "1pl pron.", "tbl": [["Forms", ["Function", "Form"], [["Subject / Object / Tonic", "nous"]]]]},
+        ("vous", "r"): {"t": "2pl / formal pron.", "tbl": [["Forms", ["Function", "Form"], [["Subject / Object / Tonic", "vous"]]]]},
+        ("se", "r"): {"t": "refl. pron.", "tbl": [["Forms", ["Function", "Form"], [["Clitic", "se / s'"], ["Tonic (after prep.)", "soi"]]]]},
+        ("mon", "r"): {"t": "poss. det.", "tbl": [["Possessive (my)", ["Masc. sg. / vowel", "Fem. sg.", "Plural"], [["mon", "ma (mon + vowel)", "mes"]]]]},
+        ("ton", "r"): {"t": "poss. det.", "tbl": [["Possessive (your, sg.)", ["Masc. sg. / vowel", "Fem. sg.", "Plural"], [["ton", "ta (ton + vowel)", "tes"]]]]},
+        ("son", "r"): {"t": "poss. det.", "tbl": [["Possessive (his / her / its)", ["Masc. sg. / vowel", "Fem. sg.", "Plural"], [["son", "sa (son + vowel)", "ses"]]]]},
+        ("notre", "r"): {"t": "poss. det.", "tbl": [["Possessive (our)", ["Singular", "Plural"], [["notre", "nos"]]]]},
+        ("votre", "r"): {"t": "poss. det.", "tbl": [["Possessive (your, pl./formal)", ["Singular", "Plural"], [["votre", "vos"]]]]},
+        ("leur", "r"): {"t": "poss. / obj. pron.", "tbl": [["Forms", ["Singular", "Plural"], [["Possessive det. (their)", "leur", "leurs"], ["Indirect object (to them)", "leur", "—"]]]]},
+        ("ce", "r"): {"t": "dem. det.", "tbl": [["Demonstrative", ["Masc. sg.", "Masc. + vowel/h", "Fem. sg.", "Plural"], [["ce", "cet", "cette", "ces"]]]]},
+        ("celui", "r"): {"t": "dem. pron.", "tbl": [["Demonstrative Pronoun", ["Number", "Masculine", "Feminine"], [["Singular", "celui (-ci / -là)", "celle (-ci / -là)"], ["Plural", "ceux (-ci / -là)", "celles (-ci / -là)"]]]]},
+        ("lequel", "r"): {"t": "rel./interr. pron.", "tbl": [["Declension", ["Form", "Masc. sg.", "Fem. sg.", "Masc. pl.", "Fem. pl."], [["Base", "lequel", "laquelle", "lesquels", "lesquelles"], ["With à", "auquel", "à laquelle", "auxquels", "auxquelles"], ["With de", "duquel", "de laquelle", "desquels", "desquelles"]]]]},
     },
 }
 
@@ -2400,6 +2450,476 @@ def build_spanish(
 
 
 # =============================================================================
+# 5. FRENCH BUILDER (UniMorph fra + Irregular Core + Complete Rules + Kaikki)
+# =============================================================================
+
+FR_ETRE_VERBS = {
+    "aller", "arriver", "descendre", "devenir", "entrer", "monter", "mourir",
+    "naître", "partir", "passer", "rentrer", "rester", "retourner", "revenir",
+    "sortir", "tomber", "venir", "parvenir", "intervenir", "survenir", "advenir",
+    "redescendre", "remonter", "repartir", "ressortir", "retomber", "renaître",
+}
+
+FR_IRREG_FULL: Dict[str, dict] = {
+    "être": {
+        "pr": ["suis", "es", "est", "sommes", "êtes", "sont"],
+        "ip": ["étais", "étais", "était", "étions", "étiez", "étaient"],
+        "ps": ["fus", "fus", "fut", "fûmes", "fûtes", "furent"],
+        "fu": ["serai", "seras", "sera", "serons", "serez", "seront"],
+        "co": ["serais", "serais", "serait", "serions", "seriez", "seraient"],
+        "sp": ["sois", "sois", "soit", "soyons", "soyez", "soient"],
+        "si": ["fusse", "fusses", "fût", "fussions", "fussiez", "fussent"],
+        "im": ["sois", "soyons", "soyez"],
+        "ex": ["étant", "été", "avoir"],
+    },
+    "avoir": {
+        "pr": ["ai", "as", "a", "avons", "avez", "ont"],
+        "ip": ["avais", "avais", "avait", "avions", "aviez", "avaient"],
+        "ps": ["eus", "eus", "eut", "eûmes", "eûtes", "eurent"],
+        "fu": ["aurai", "auras", "aura", "aurons", "aurez", "auront"],
+        "co": ["aurais", "aurais", "aurait", "aurions", "auriez", "auraient"],
+        "sp": ["aie", "aies", "ait", "ayons", "ayez", "aient"],
+        "si": ["eusse", "eusses", "eût", "eussions", "eussiez", "eussent"],
+        "im": ["aie", "ayons", "ayez"],
+        "ex": ["ayant", "eu", "avoir"],
+    },
+    "aller": {
+        "pr": ["vais", "vas", "va", "allons", "allez", "vont"],
+        "ip": ["allais", "allais", "allait", "allions", "alliez", "allaient"],
+        "ps": ["allai", "allas", "alla", "allâmes", "allâtes", "allèrent"],
+        "fu": ["irai", "iras", "ira", "irons", "irez", "iront"],
+        "co": ["irais", "irais", "irait", "irions", "iriez", "iraient"],
+        "sp": ["aille", "ailles", "aille", "allions", "alliez", "aillent"],
+        "si": ["allasse", "allasses", "allât", "allassions", "allassiez", "allassent"],
+        "im": ["va", "allons", "allez"],
+        "ex": ["allant", "allé", "être"],
+    },
+    "faire": {
+        "pr": ["fais", "fais", "fait", "faisons", "faites", "font"],
+        "ip": ["faisais", "faisais", "faisait", "faisions", "faisiez", "faisaient"],
+        "ps": ["fis", "fis", "fit", "fîmes", "fîtes", "firent"],
+        "fu": ["ferai", "feras", "fera", "ferons", "ferez", "feront"],
+        "co": ["ferais", "ferais", "ferait", "ferions", "feriez", "feraient"],
+        "sp": ["fasse", "fasses", "fasse", "fassions", "fassiez", "fassent"],
+        "si": ["fisse", "fisses", "fît", "fissions", "fissiez", "fissent"],
+        "im": ["fais", "faisons", "faites"],
+        "ex": ["faisant", "fait", "avoir"],
+    },
+    "pouvoir": {
+        "pr": ["peux / puis", "peux", "peut", "pouvons", "pouvez", "peuvent"],
+        "ip": ["pouvais", "pouvais", "pouvait", "pouvions", "pouviez", "pouvaient"],
+        "ps": ["pus", "pus", "put", "pûmes", "pûtes", "purent"],
+        "fu": ["pourrai", "pourras", "pourra", "pourrons", "pourrez", "pourront"],
+        "co": ["pourrais", "pourrais", "pourrait", "pourrions", "pourriez", "pourraient"],
+        "sp": ["puisse", "puisses", "puisse", "puissions", "puissiez", "puissent"],
+        "si": ["pusse", "pusses", "pût", "pussions", "pussiez", "pussent"],
+        "im": ["", "", ""],
+        "ex": ["pouvant", "pu", "avoir"],
+    },
+    "voir": {
+        "pr": ["vois", "vois", "voit", "voyons", "voyez", "voient"],
+        "ip": ["voyais", "voyais", "voyait", "voyions", "voyiez", "voyaient"],
+        "ps": ["vis", "vis", "vit", "vîmes", "vîtes", "virent"],
+        "fu": ["verrai", "verras", "verra", "verrons", "verrez", "verront"],
+        "co": ["verrais", "verrais", "verrait", "verrions", "verriez", "verraient"],
+        "sp": ["voie", "voies", "voie", "voyions", "voyiez", "voient"],
+        "si": ["visse", "visses", "vît", "vissions", "vissiez", "vissent"],
+        "im": ["vois", "voyons", "voyez"],
+        "ex": ["voyant", "vu", "avoir"],
+    },
+    "venir": {
+        "pr": ["viens", "viens", "vient", "venons", "venez", "viennent"],
+        "ip": ["venais", "venais", "venait", "venions", "veniez", "venaient"],
+        "ps": ["vins", "vins", "vint", "vînmes", "vîntes", "vinrent"],
+        "fu": ["viendrai", "viendras", "viendra", "viendrons", "viendrez", "viendront"],
+        "co": ["viendrais", "viendrais", "viendrait", "viendrions", "viendriez", "viendraient"],
+        "sp": ["vienne", "viennes", "vienne", "venions", "veniez", "viennent"],
+        "si": ["vinsse", "vinsses", "vînt", "vinssions", "vinssiez", "vinssent"],
+        "im": ["viens", "venons", "venez"],
+        "ex": ["venant", "venu", "être"],
+    },
+    "prendre": {
+        "pr": ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
+        "ip": ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"],
+        "ps": ["pris", "pris", "prit", "prîmes", "prîtes", "prirent"],
+        "fu": ["prendrai", "prendras", "prendra", "prendrons", "prendrez", "prendront"],
+        "co": ["prendrais", "prendrais", "prendrait", "prendrions", "prendriez", "prendraient"],
+        "sp": ["prenne", "prennes", "prenne", "prenions", "preniez", "prennent"],
+        "si": ["prisse", "prisses", "prît", "prissions", "prissiez", "prissent"],
+        "im": ["prends", "prenons", "prenez"],
+        "ex": ["prenant", "pris", "avoir"],
+    },
+    "mettre": {
+        "pr": ["mets", "mets", "met", "mettons", "mettez", "mettent"],
+        "ip": ["mettais", "mettais", "mettait", "mettions", "mettiez", "mettaient"],
+        "ps": ["mis", "mis", "mit", "mîmes", "mîtes", "mirent"],
+        "fu": ["mettrai", "mettras", "mettra", "mettrons", "mettrez", "mettront"],
+        "co": ["mettrais", "mettrais", "mettrait", "mettrions", "mettriez", "mettraient"],
+        "sp": ["mette", "mettes", "mette", "mettions", "mettiez", "mettent"],
+        "si": ["misse", "misses", "mît", "missions", "missiez", "missent"],
+        "im": ["mets", "mettons", "mettez"],
+        "ex": ["mettant", "mis", "avoir"],
+    },
+    "lire": {
+        "pr": ["lis", "lis", "lit", "lisons", "lisez", "lisent"],
+        "ip": ["lisais", "lisais", "lisait", "lisions", "lisiez", "lisaient"],
+        "ps": ["lus", "lus", "lut", "lûmes", "lûtes", "lurent"],
+        "fu": ["lirai", "liras", "lira", "lirons", "lirez", "liront"],
+        "co": ["lirais", "lirais", "lirait", "lirions", "liriez", "liraient"],
+        "sp": ["lise", "lises", "lise", "lisions", "lisiez", "lisent"],
+        "si": ["lusse", "lusses", "lût", "lussions", "lussiez", "lussent"],
+        "im": ["lis", "lisons", "lisez"],
+        "ex": ["lisant", "lu", "avoir"],
+    },
+    "naître": {
+        "pr": ["nais", "nais", "naît", "naissons", "naissez", "naissent"],
+        "ip": ["naissais", "naissais", "naissait", "naissions", "naissiez", "naissaient"],
+        "ps": ["naquis", "naquis", "naquit", "naquîmes", "naquîtes", "naquirent"],
+        "fu": ["naîtrai", "naîtras", "naîtra", "naîtrons", "naîtrez", "naîtront"],
+        "co": ["naîtrais", "naîtrais", "naîtrait", "naîtrions", "naîtriez", "naîtraient"],
+        "sp": ["naisse", "naisses", "naisse", "naissions", "naissiez", "naissent"],
+        "si": ["naquisse", "naquisses", "naquît", "naquissions", "naquissiez", "naquissent"],
+        "im": ["nais", "naissons", "naissez"],
+        "ex": ["naissant", "né", "être"],
+    },
+    "mourir": {
+        "pr": ["meurs", "meurs", "meurt", "mourons", "mourez", "meurent"],
+        "ip": ["mourais", "mourais", "mourait", "mourions", "mouriez", "mouraient"],
+        "ps": ["mourus", "mourus", "mourut", "mourûmes", "mourûtes", "moururent"],
+        "fu": ["mourrai", "mourras", "mourra", "mourrons", "mourrez", "mourront"],
+        "co": ["mourrais", "mourrais", "mourrait", "mourrions", "mourriez", "mourraient"],
+        "sp": ["meure", "meures", "meure", "mourions", "mouriez", "meurent"],
+        "si": ["mourusse", "mourusses", "mourût", "mourussions", "mourussiez", "mourussent"],
+        "im": ["meurs", "mourons", "mourez"],
+        "ex": ["mourant", "mort", "être"],
+    },
+}
+
+FR_ADJ_PREVOWEL = {"beau": "bel", "nouveau": "nouvel", "vieux": "vieil", "fou": "fol", "mou": "mol"}
+FR_ADJ_CMP = {
+    "bon": ["meilleur", "le meilleur"],
+    "mauvais": ["pire / plus mauvais", "le pire"],
+    "petit": ["moindre / plus petit", "le moindre"],
+}
+FR_ADV_CMP = {
+    "bien": ["mieux", "le mieux"],
+    "mal": ["pis / plus mal", "le pis"],
+    "beaucoup": ["plus", "le plus"],
+    "peu": ["moins", "le moins"],
+}
+
+
+def _fr_verb_from_um(forms_list: List[Tuple[str, str]], lemma: str) -> Optional[dict]:
+    fmap: Dict[str, str] = {}
+    for form, feat in forms_list:
+        if feat not in fmap:
+            fmap[feat] = form
+    pr = [fmap.get(f"V;IND;PRS;{p};{n}", "") for p, n in ((1,"SG"),(2,"SG"),(3,"SG"),(1,"PL"),(2,"PL"),(3,"PL"))]
+    ip = [fmap.get(f"V;IND;PST;{p};{n};IPFV", "") for p, n in ((1,"SG"),(2,"SG"),(3,"SG"),(1,"PL"),(2,"PL"),(3,"PL"))]
+    ps = [fmap.get(f"V;IND;PST;{p};{n};PFV", "") for p, n in ((1,"SG"),(2,"SG"),(3,"SG"),(1,"PL"),(2,"PL"),(3,"PL"))]
+    fu = [fmap.get(f"V;IND;FUT;{p};{n}", "") for p, n in ((1,"SG"),(2,"SG"),(3,"SG"),(1,"PL"),(2,"PL"),(3,"PL"))]
+    co = [fmap.get(f"V;COND;{p};{n}", "") for p, n in ((1,"SG"),(2,"SG"),(3,"SG"),(1,"PL"),(2,"PL"),(3,"PL"))]
+    sp = [fmap.get(f"V;SBJV;PRS;{p};{n}", "") for p, n in ((1,"SG"),(2,"SG"),(3,"SG"),(1,"PL"),(2,"PL"),(3,"PL"))]
+    si = [fmap.get(f"V;SBJV;PST;{p};{n}", "") for p, n in ((1,"SG"),(2,"SG"),(3,"SG"),(1,"PL"),(2,"PL"),(3,"PL"))]
+    im = [fmap.get("V;POS;IMP;2;SG", ""), fmap.get("V;POS;IMP;1;PL", ""), fmap.get("V;POS;IMP;2;PL", "")]
+    p_pres = fmap.get("V.PTCP;PRS", "")
+    p_past = fmap.get("V.PTCP;PST", "")
+    if not any(pr) and not any(ip):
+        return None
+    aux = "être" if lemma in FR_ETRE_VERBS else "avoir"
+    grp = "-er" if lemma.endswith("er") and lemma != "aller" else ("-ir" if lemma.endswith("ir") else ("-re" if lemma.endswith("re") else "irreg."))
+    tag = f"{grp} · {aux}" if aux == "être" else grp
+    return {"k": "v", "pr": pr, "ip": ip, "ps": ps, "fu": fu, "co": co, "sp": sp, "si": si, "im": im, "ex": [p_pres, p_past, aux], "t": tag}
+
+
+def _fr_conjugate_verb(lemma: str) -> Optional[dict]:
+    """Complete deterministic French verb conjugator for irregular roots, prefixed derivatives, and regular -er/-ir/-re verbs."""
+    if lemma in FR_IRREG_FULL:
+        b = FR_IRREG_FULL[lemma]
+        aux = b["ex"][2]
+        return {"k": "v", **b, "t": "irreg. · être" if aux == "être" else "irreg."}
+
+    # Prefixed irregular derivatives (comprendre, devenir, permettre, refaire, prévoir, relire, renaître...)
+    for base in ("prendre", "venir", "mettre", "faire", "voir", "lire", "naître", "mourir"):
+        if lemma.endswith(base) and len(lemma) > len(base):
+            pfx = lemma[: -len(base)]
+            if base == "lire" and pfx not in ("re", "é", "réé"):
+                continue
+            if base == "voir" and pfx not in ("re", "pré", "entre", "pour", "revoir"):
+                continue
+            b = FR_IRREG_FULL[base]
+            aux = "être" if lemma in FR_ETRE_VERBS else "avoir"
+            ent = {
+                "k": "v",
+                "pr": [pfx + x if x else "" for x in b["pr"]],
+                "ip": [pfx + x if x else "" for x in b["ip"]],
+                "ps": [pfx + x if x else "" for x in b["ps"]],
+                "fu": [pfx + x if x else "" for x in b["fu"]],
+                "co": [pfx + x if x else "" for x in b["co"]],
+                "sp": [pfx + x if x else "" for x in b["sp"]],
+                "si": [pfx + x if x else "" for x in b["si"]],
+                "im": [pfx + x if x else "" for x in b["im"]],
+                "ex": [pfx + b["ex"][0], pfx + b["ex"][1], aux],
+                "t": "irreg. · être" if aux == "être" else "irreg.",
+            }
+            # prévoir / pourvoir have regular futur/cond (prévoirai / pourvoirai instead of *préverrai)
+            if base == "voir" and pfx in ("pré", "pour"):
+                ent["fu"] = [lemma + e for e in ("ai", "as", "a", "ons", "ez", "ont")]
+                ent["co"] = [lemma + e for e in ("ais", "ais", "ait", "ions", "iez", "aient")]
+            return ent
+
+    aux = "être" if lemma in FR_ETRE_VERBS else "avoir"
+    if lemma.endswith("er") and len(lemma) >= 4:
+        st = lemma[:-2]
+        st_ao = (st[:-1] + "ç") if st.endswith("c") else (st + "e" if st.endswith("g") else st)
+        st_boot = (st[:-1] + "i") if lemma.endswith(("oyer", "uyer")) else st
+        fu_st = st_boot + "er" if lemma.endswith(("oyer", "uyer")) else lemma
+        return {
+            "k": "v",
+            "pr": [st_boot + "e", st_boot + "es", st_boot + "e", st_ao + "ons", st + "ez", st_boot + "ent"],
+            "ip": [st_ao + "ais", st_ao + "ais", st_ao + "ait", st + "ions", st + "iez", st_ao + "aient"],
+            "ps": [st_ao + "ai", st_ao + "as", st_ao + "a", st_ao + "âmes", st_ao + "âtes", st + "èrent"],
+            "fu": [fu_st + e for e in ("ai", "as", "a", "ons", "ez", "ont")],
+            "co": [fu_st + e for e in ("ais", "ais", "ait", "ions", "iez", "aient")],
+            "sp": [st_boot + "e", st_boot + "es", st_boot + "e", st + "ions", st + "iez", st_boot + "ent"],
+            "si": [st_ao + e for e in ("asse", "asses", "ât", "assions", "assiez", "assent")],
+            "im": [st_boot + "e", st_ao + "ons", st + "ez"],
+            "ex": [st_ao + "ant", st + "é", aux],
+            "t": "-er · être" if aux == "être" else "-er",
+        }
+    if lemma.endswith("ir") and len(lemma) >= 4:
+        st = lemma[:-2]
+        return {
+            "k": "v",
+            "pr": [st + "is", st + "is", st + "it", st + "issons", st + "issez", st + "issent"],
+            "ip": [st + "issais", st + "issais", st + "issait", st + "issions", st + "issiez", st + "issaient"],
+            "ps": [st + "is", st + "is", st + "it", st + "îmes", st + "îtes", st + "irent"],
+            "fu": [lemma + e for e in ("ai", "as", "a", "ons", "ez", "ont")],
+            "co": [lemma + e for e in ("ais", "ais", "ait", "ions", "iez", "aient")],
+            "sp": [st + "isse", st + "isses", st + "isse", st + "issions", st + "issiez", st + "issent"],
+            "si": [st + "isse", st + "isses", st + "ît", st + "issions", st + "issiez", st + "issent"],
+            "im": [st + "is", st + "issons", st + "issez"],
+            "ex": [st + "issant", st + "i", aux],
+            "t": "-ir · être" if aux == "être" else "-ir",
+        }
+    if lemma.endswith("re") and len(lemma) >= 4:
+        st = lemma[:-2]
+        fu_st = lemma[:-1]
+        p3 = st if st.endswith(("d", "t")) else st + "t"
+        return {
+            "k": "v",
+            "pr": [st + "s", st + "s", p3, st + "ons", st + "ez", st + "ent"],
+            "ip": [st + "ais", st + "ais", st + "ait", st + "ions", st + "iez", st + "aient"],
+            "ps": [st + "is", st + "is", st + "it", st + "îmes", st + "îtes", st + "irent"],
+            "fu": [fu_st + e for e in ("ai", "as", "a", "ons", "ez", "ont")],
+            "co": [fu_st + e for e in ("ais", "ais", "ait", "ions", "iez", "aient")],
+            "sp": [st + "e", st + "es", st + "e", st + "ions", st + "iez", st + "ent"],
+            "si": [st + "isse", st + "isses", st + "ît", st + "issions", st + "issiez", st + "issent"],
+            "im": [st + "s", st + "ons", st + "ez"],
+            "ex": [st + "ant", st + "u", aux],
+            "t": "-re · être" if aux == "être" else "-re",
+        }
+    return None
+
+
+def _fr_plural(w: str) -> str:
+    if not w:
+        return ""
+    if w.endswith(("s", "x", "z")):
+        return w
+    if w.endswith(("eau", "au", "eu")) and w not in ("bleu", "pneu", "landau"):
+        return w + "x"
+    if w.endswith("al") and w not in ("bal", "carnaval", "festival", "récital", "chacal", "final", "fatal", "naval", "banal"):
+        return w[:-2] + "aux"
+    return w + "s"
+
+
+def _fr_fem_adj(w: str) -> str:
+    if not w or w.endswith("e"):
+        return w
+    if w.endswith("eux"):
+        return w[:-1] + "se"
+    if w.endswith("if"):
+        return w[:-1] + "ve"
+    if w.endswith("er"):
+        return w[:-2] + "ère"
+    if w.endswith(("el", "eil")):
+        return w + "le"
+    if w.endswith(("ien", "on")):
+        return w + "ne"
+    if w.endswith("et") and w in ("complet", "concret", "discret", "inquiet", "secret"):
+        return w[:-2] + "ète"
+    if w.endswith("et"):
+        return w + "te"
+    return w + "e"
+
+
+def build_french(
+    freq: Counter,
+    attested: Dict[Tuple[str, str], Counter],
+    glossary: Dict[str, str],
+    modern_gloss: Dict[Tuple[str, str], str],
+    modern_gender: Dict[str, str],
+    extra_meta: Dict[Tuple[str, str], dict],
+):
+    um_v: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    um_path = RAW_DIR / "unimorph" / "fra.tsv"
+    if um_path.exists():
+        with open(um_path, encoding="utf-8") as f:
+            for line in f:
+                parts = line.rstrip("\r\n").split("\t")
+                if len(parts) < 3:
+                    continue
+                lem, form, feat = parts[0].lower(), parts[1], parts[2]
+                if " " not in lem:
+                    um_v[lem].append((form, feat))
+
+    # Load Kaikki inflection hints (exact plurals & feminine adjectives from raw_data/lexicons/fr.json)
+    lex_infl: Dict[Tuple[str, str], Dict[str, str]] = {}
+    fr_lex_path = RAW_DIR / "lexicons" / "fr.json"
+    if fr_lex_path.exists():
+        raw_lex: Dict[str, list] = json.loads(fr_lex_path.read_text(encoding="utf-8"))
+        for k_str, val in raw_lex.items():
+            if "|" in k_str and len(val) >= 5 and isinstance(val[4], dict):
+                l_part, k_part = k_str.split("|", 1)
+                lex_infl[(l_part, k_part)] = val[4]
+
+    entries: Dict[str, dict] = {}
+    rev: Dict[str, List[str]] = {}
+    index_rows: List[list] = []
+
+    for key in CLOSED_TABLES["fr"]:
+        freq[key] = max(freq[key], 5000)
+
+    # Crisp dictionary glosses for French closed-class articles/pronouns (prevent Wiktionary homograph drift)
+    fr_closed_gloss = {
+        ("le", "d"): "the (definite article)",
+        ("un", "d"): "a, an; some (indefinite article)",
+        ("ce", "r"): "this, that, these, those",
+        ("mon", "r"): "my (possessive)",
+        ("ton", "r"): "your (sg. possessive)",
+        ("son", "r"): "his, her, its (possessive)",
+        ("notre", "r"): "our (possessive)",
+        ("votre", "r"): "your (pl./formal possessive)",
+        ("leur", "r"): "their (possessive)",
+        ("je", "r"): "I, me",
+        ("tu", "r"): "you (singular informal)",
+        ("il", "r"): "he, she, it, they",
+        ("nous", "r"): "we, us",
+        ("vous", "r"): "you (plural / formal)",
+        ("on", "r"): "one, people, we (impersonal)",
+        ("se", "r"): "oneself, himself, herself, themselves",
+        ("celui", "r"): "the one, that one, those",
+        ("lequel", "r"): "which (one)",
+        ("tout", "r"): "all, every, whole",
+        ("quel", "r"): "which, what",
+    }
+    for ck, cg in fr_closed_gloss.items():
+        modern_gloss[ck] = cg
+
+    for (lemma, kind), cnt in freq.most_common():
+        key_str = f"{lemma}|{kind}"
+        gloss = pick_entry_gloss(lemma, kind, modern_gloss, glossary)
+        att_forms = [w for w, _ in attested.get((lemma, kind), Counter()).most_common(40)]
+
+        if (lemma, kind) in CLOSED_TABLES["fr"]:
+            entry = dict(CLOSED_TABLES["fr"][(lemma, kind)])
+            entries[key_str] = entry
+            all_f = list(att_forms)
+            for _, _, rows in entry["tbl"]:
+                for row in rows:
+                    all_f.extend(row[1:])
+            add_rev_forms(rev, key_str, lemma, all_f)
+            index_rows.append([lemma, kind, gloss, bucket_of(lemma), entry.get("t", "")])
+            continue
+
+        entry: Optional[dict] = None
+        rev_forms: List[str] = list(att_forms)
+        lem_low = lemma.lower()
+
+        if kind == "v":
+            if lem_low in FR_IRREG_FULL:
+                entry = _fr_conjugate_verb(lem_low)
+            elif lem_low in um_v:
+                entry = _fr_verb_from_um(um_v[lem_low], lem_low)
+            if entry is None:
+                entry = _fr_conjugate_verb(lem_low)
+            if entry:
+                rev_forms.extend(
+                    entry["pr"] + entry["ip"] + entry["ps"] + entry["fu"] + entry["co"]
+                    + entry["sp"] + entry["si"] + entry["im"] + entry["ex"][:2]
+                )
+                pp = entry["ex"][1]
+                if pp and not pp.endswith("e"):
+                    rev_forms.extend([pp + "e", pp + "es"])
+                if pp and not pp.endswith(("s", "x")):
+                    rev_forms.append(pp + "s")
+
+        elif kind == "n":
+            infl = lex_infl.get((lem_low, "n"), {})
+            sg = lemma
+            pl = infl.get("pl") or _fr_plural(sg)
+            gender = modern_gender.get(lem_low, "")
+            if not gender:
+                if lem_low.endswith(("tion", "sion", "té", "tée", "ure", "ance", "ence", "ie", "ette", "esse", "ise")):
+                    gender = "la · f."
+                elif lem_low.endswith(("ment", "age", "eau", "isme", "oir", "eur")):
+                    gender = "le · m."
+            entry = {"k": "n", "f": [sg, pl]}
+            if gender:
+                entry["t"] = gender
+            rev_forms.extend([sg, pl])
+
+        elif kind in ("a", "r"):
+            infl = lex_infl.get((lem_low, "a"), {})
+            ms = lem_low
+            fs = infl.get("fs") or _fr_fem_adj(ms)
+            mp = infl.get("mp") or _fr_plural(ms)
+            fp = infl.get("fp") or _fr_plural(fs)
+            entry = {"k": "a", "f": [ms, fs, mp, fp], "t": "adj." if kind == "a" else "pron."}
+            if ms in FR_ADJ_PREVOWEL:
+                entry["ap"] = FR_ADJ_PREVOWEL[ms]
+                rev_forms.append(FR_ADJ_PREVOWEL[ms])
+            if ms in FR_ADJ_CMP:
+                entry["cmp"] = FR_ADJ_CMP[ms]
+                rev_forms.extend([FR_ADJ_CMP[ms][0].split()[0]])
+            rev_forms.extend([ms, fs, mp, fp])
+
+        elif kind == "b":
+            meta = extra_meta.get((lemma, kind), {})
+            w_cmp = FR_ADV_CMP.get(lem_low) or meta.get("cmp") or ["", ""]
+            cmp_f = w_cmp[0] if len(w_cmp) > 0 else ""
+            sup_f = w_cmp[1] if len(w_cmp) > 1 else ""
+            if cmp_f or sup_f:
+                entry = {"k": "b", "cmp": [cmp_f, sup_f], "t": "adv."}
+                rev_forms.extend([cmp_f.split()[0], sup_f])
+            else:
+                entry = {"k": "b", "inv": 1, "t": "adv. · invariable"}
+
+        elif kind == "x":
+            meta = extra_meta.get((lemma, kind), {})
+            subtag = meta.get("subtag") or "invariable"
+            entry = {"k": "x", "inv": 1, "t": subtag}
+            if subtag.startswith("prep.") and lem_low in FR_PREP_VARIANTS:
+                variants = FR_PREP_VARIANTS[lem_low]
+                entry["var"] = variants
+                for v in variants:
+                    tok = v.split()[0]
+                    if "'" not in tok:
+                        rev_forms.append(tok)
+
+        if entry is None and att_forms:
+            entry = {"k": kind, "att": att_forms[:24]}
+
+        if entry is not None:
+            entries[key_str] = entry
+            add_rev_forms(rev, key_str, lemma, rev_forms)
+            index_rows.append([lemma, kind, gloss, bucket_of(lemma), entry.get("t", "")])
+
+    return index_rows, entries, rev
+
+
+# =============================================================================
 # SHARD WRITER & CLI
 # =============================================================================
 
@@ -2450,7 +2970,7 @@ def write_sharded_dict(lang: str, index_rows: List[list], entries: Dict[str, dic
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--langs", nargs="*", default=["pl", "de", "cs", "es"])
+    parser.add_argument("--langs", nargs="*", default=["pl", "de", "cs", "es", "fr"])
     args = parser.parse_args()
 
     t0 = time.time()
@@ -2459,6 +2979,7 @@ def main() -> None:
         "de": build_german,
         "cs": build_czech,
         "es": build_spanish,
+        "fr": build_french,
     }
     for lang in args.langs:
         t1 = time.time()

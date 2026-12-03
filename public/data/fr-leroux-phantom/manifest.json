@@ -1,0 +1,245 @@
+{
+  "id": "fr-leroux-phantom",
+  "language": "fr",
+  "title": "Le Fantôme de l'Opéra",
+  "subtitle": "Gaston Leroux · The Phantom of the Opera",
+  "translationSource": "OPÉRA → EN",
+  "unit": "sentence",
+  "totalVerses": 5736,
+  "quizVerses": 5723,
+  "totalVerbs": 14204,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Le Fantôme de l'Opéra · AVANT-PROPOS",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 30
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Le Fantôme de l'Opéra · première partie",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 205
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Le Fantôme de l'Opéra · II",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 217
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Le Fantôme de l'Opéra · III",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 102
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Le Fantôme de l'Opéra · IV",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 115
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Le Fantôme de l'Opéra · V",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 123
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Le Fantôme de l'Opéra · VI",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 427
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Le Fantôme de l'Opéra · VII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 33
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Le Fantôme de l'Opéra · VIII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 347
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Le Fantôme de l'Opéra · IX",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 193
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Le Fantôme de l'Opéra · X",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 244
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Le Fantôme de l'Opéra · XI",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 108
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Le Fantôme de l'Opéra · XII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 199
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Le Fantôme de l'Opéra · XIII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 516
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Le Fantôme de l'Opéra · deuxième partie",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 289
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Le Fantôme de l'Opéra · II",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 150
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Le Fantôme de l'Opéra · III",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 85
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Le Fantôme de l'Opéra · IV",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 241
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Le Fantôme de l'Opéra · V",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 124
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Le Fantôme de l'Opéra · VI",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 128
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Le Fantôme de l'Opéra · VII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 166
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Le Fantôme de l'Opéra · VIII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 356
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Le Fantôme de l'Opéra · IX",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 241
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Le Fantôme de l'Opéra · X",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 189
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Le Fantôme de l'Opéra · XI",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 205
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Le Fantôme de l'Opéra · XII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 202
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Le Fantôme de l'Opéra · XIII",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 219
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Le Fantôme de l'Opéra · XIV",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 166
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Le Fantôme de l'Opéra · épilogue",
+      "enName": "The Phantom of the Opera",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 116
+    }
+  ]
+}

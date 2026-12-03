@@ -1,0 +1,389 @@
+{
+  "id": "fr-verne-20k",
+  "language": "fr",
+  "title": "Vingt mille lieues sous les mers",
+  "subtitle": "Jules Verne · Twenty Thousand Leagues Under the Seas",
+  "translationSource": "VERNE → EN",
+  "unit": "sentence",
+  "totalVerses": 7977,
+  "quizVerses": 7971,
+  "totalVerbs": 16917,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE PREMIER",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 77
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE II",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 100
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE III",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 107
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE IV",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 116
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE V",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 121
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE VI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 191
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE VII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 160
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE VIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 160
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE IX",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 141
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE X",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 193
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 103
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 126
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 105
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XIV",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 213
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XV",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 157
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XVI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 111
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XVII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 115
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XVIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 132
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XIX",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 146
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XX",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 150
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XXI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 237
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XXII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 226
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XXIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 173
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XXIV",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 169
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE PREMIER",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 152
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE II",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 183
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE III",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 226
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE IV",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 194
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE V",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 183
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE VI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 237
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE VII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 100
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE VIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 236
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE IX",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 199
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE X",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 201
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 147
+    },
+    {
+      "index": 35,
+      "id": "ch36",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/36_ch36.json",
+      "verseCount": 252
+    },
+    {
+      "index": 36,
+      "id": "ch37",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/37_ch37.json",
+      "verseCount": 255
+    },
+    {
+      "index": 37,
+      "id": "ch38",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XIV",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/38_ch38.json",
+      "verseCount": 233
+    },
+    {
+      "index": 38,
+      "id": "ch39",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XV",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/39_ch39.json",
+      "verseCount": 196
+    },
+    {
+      "index": 39,
+      "id": "ch40",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XVI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/40_ch40.json",
+      "verseCount": 253
+    },
+    {
+      "index": 40,
+      "id": "ch41",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XVII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/41_ch41.json",
+      "verseCount": 166
+    },
+    {
+      "index": 41,
+      "id": "ch42",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XVIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/42_ch42.json",
+      "verseCount": 216
+    },
+    {
+      "index": 42,
+      "id": "ch43",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XIX",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/43_ch43.json",
+      "verseCount": 237
+    },
+    {
+      "index": 43,
+      "id": "ch44",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XX",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/44_ch44.json",
+      "verseCount": 150
+    },
+    {
+      "index": 44,
+      "id": "ch45",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XXI",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/45_ch45.json",
+      "verseCount": 226
+    },
+    {
+      "index": 45,
+      "id": "ch46",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XXII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/46_ch46.json",
+      "verseCount": 176
+    },
+    {
+      "index": 46,
+      "id": "ch47",
+      "nativeName": "Vingt mille lieues sous les mers · CHAPITRE XXIII",
+      "enName": "Twenty Thousand Leagues Under the Seas",
+      "chunkFile": "chunks/47_ch47.json",
+      "verseCount": 30
+    }
+  ]
+}

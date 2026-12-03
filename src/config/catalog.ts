@@ -12,12 +12,16 @@ export const CZECH_ALPHABET =
 export const SPANISH_ALPHABET =
   'aábcdeéfghiíjklmnñoópqrstuúüvwxyzAÁBCDEÉFGHIÍJKLMNÑOÓPQRSTUÚÜVWXYZ';
 
+export const FRENCH_ALPHABET =
+  'aàâæbcçdeéèêëfghiîïjklmnoôœpqrstuùûüvwxyÿzAÀÂÆBCÇDEÉÈÊËFGHIÎÏJKLMNOÔŒPQRSTUÙÛÜVWXYŸZ';
+
 /**
  * Keyboard shortcut keys assigned in order to each language's diacritics:
  * - Polish  (9):  1–9
  * - German  (4):  1–4
  * - Czech   (15): 1–9, 0, -, =, [, ], ;
  * - Spanish (7):  1–7
+ * - French  (13): 1–9, 0, -, =, [
  */
 export const DIACRITIC_SHORTCUT_KEYS = [
   '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '[', ']', ';',
@@ -62,6 +66,16 @@ export const LANGUAGES: LanguageOption[] = [
     diacritics: ['á', 'é', 'í', 'ñ', 'ó', 'ú', 'ü'],
     specimen: 'Entonces Jehová Dios dijo — 3:13',
     wordFormCategories: ['v', 'p', 'g', 'd', 'n', 'a', 'r'],
+    available: true,
+  },
+  {
+    code: 'fr',
+    name: 'French',
+    nativeName: 'Français',
+    alphabet: FRENCH_ALPHABET,
+    diacritics: ['é', 'è', 'ê', 'à', 'ç', 'ù', 'â', 'î', 'ô', 'û', 'ë', 'ï', 'œ'],
+    specimen: "Et l'Éternel Dieu dit — 3:13",
+    wordFormCategories: ['v', 'p', 'd', 'n', 'a', 'r'],
     available: true,
   },
 ];
@@ -545,6 +559,119 @@ export const CORPORA: CorpusOption[] = [
     shortLabel: 'UNAMUNO',
     description: 'Miguel de Unamuno · Mist',
     manifestUrl: '/data/es-unamuno-niebla/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  // French (10)
+  {
+    id: 'fr-bible-lsg1910',
+    language: 'fr',
+    name: 'Bible (Louis Segond 1910)',
+    shortLabel: 'BIBLE',
+    description: 'Louis Segond 1910 · Direct English',
+    manifestUrl: '/data/fr-bible-lsg1910/manifest.json',
+    unit: 'verse',
+    exampleRef: { bookId: 'gn', chapter: 3, verse: 13, label: 'Gen 3:13' },
+    available: true,
+  },
+  {
+    id: 'fr-verne-20k',
+    language: 'fr',
+    name: 'Vingt mille lieues sous les mers (Verne)',
+    shortLabel: 'VERNE',
+    description: 'Jules Verne · Twenty Thousand Leagues Under the Seas',
+    manifestUrl: '/data/fr-verne-20k/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  {
+    id: 'fr-verne-80days',
+    language: 'fr',
+    name: 'Le Tour du monde en quatre-vingts jours (Verne)',
+    shortLabel: 'VERNE',
+    description: 'Jules Verne · Around the World in Eighty Days',
+    manifestUrl: '/data/fr-verne-80days/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  {
+    id: 'fr-verne-center',
+    language: 'fr',
+    name: 'Voyage au centre de la Terre (Verne)',
+    shortLabel: 'VERNE',
+    description: 'Jules Verne · Journey to the Center of the Earth',
+    manifestUrl: '/data/fr-verne-center/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  {
+    id: 'fr-dumas-musketeers',
+    language: 'fr',
+    name: 'Les Trois Mousquetaires (Dumas)',
+    shortLabel: 'DUMAS',
+    description: 'Alexandre Dumas · The Three Musketeers',
+    manifestUrl: '/data/fr-dumas-musketeers/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  {
+    id: 'fr-flaubert-bovary',
+    language: 'fr',
+    name: 'Madame Bovary (Flaubert)',
+    shortLabel: 'FLAUBERT',
+    description: 'Gustave Flaubert · Madame Bovary',
+    manifestUrl: '/data/fr-flaubert-bovary/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  {
+    id: 'fr-leblanc-lupin',
+    language: 'fr',
+    name: 'Arsène Lupin, gentleman-cambrioleur (Leblanc)',
+    shortLabel: 'LUPIN',
+    description: 'Maurice Leblanc · Arsène Lupin, Gentleman-Burglar',
+    manifestUrl: '/data/fr-leblanc-lupin/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  {
+    id: 'fr-leroux-phantom',
+    language: 'fr',
+    name: "Le Fantôme de l'Opéra (Leroux)",
+    shortLabel: 'OPÉRA',
+    description: 'Gaston Leroux · The Phantom of the Opera',
+    manifestUrl: '/data/fr-leroux-phantom/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    available: true,
+  },
+  {
+    id: 'fr-voltaire-candide',
+    language: 'fr',
+    name: "Candide, ou l'optimisme (Voltaire)",
+    shortLabel: 'VOLTAIRE',
+    description: 'Voltaire · Candide',
+    manifestUrl: '/data/fr-voltaire-candide/manifest.json',
+    unit: 'sentence',
+    exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
+    archaicLevel: 'dated',
+    archaicNote: '18th-c. literary French (1759) — frequent passé simple, imperfect subjunctive, and classical diction.',
+    available: true,
+  },
+  {
+    id: 'fr-carroll-alice',
+    language: 'fr',
+    name: "Aventures d'Alice au pays des merveilles (Carroll)",
+    shortLabel: 'CARROLL',
+    description: "Lewis Carroll · Alice's Adventures in Wonderland",
+    manifestUrl: '/data/fr-carroll-alice/manifest.json',
     unit: 'sentence',
     exampleRef: { bookId: 'ch1', chapter: 1, verse: 1, label: 'Ch 1:1' },
     available: true,

@@ -40,6 +40,27 @@ const SPANISH_DIACRITIC_MAP: Record<string, string> = {
   ü: 'u',
 };
 
+const FRENCH_DIACRITIC_MAP: Record<string, string> = {
+  à: 'a',
+  â: 'a',
+  ä: 'a',
+  æ: 'ae',
+  ç: 'c',
+  é: 'e',
+  è: 'e',
+  ê: 'e',
+  ë: 'e',
+  î: 'i',
+  ï: 'i',
+  ô: 'o',
+  ö: 'o',
+  œ: 'oe',
+  ù: 'u',
+  û: 'u',
+  ü: 'u',
+  ÿ: 'y',
+};
+
 export function normalizeWord(value: string, language: LanguageCode = 'pl'): string {
   // Handle German capital ẞ cleanly alongside locale lowercase
   const trimmed = value.trim().replace(/ẞ/g, 'ß');
@@ -112,6 +133,13 @@ export function stripSpanishDiacritics(value: string): string {
   );
 }
 
+export function stripFrenchDiacritics(value: string): string {
+  return normalizeWord(value, 'fr').replace(
+    /[àâäæçéèêëîïôöœùûüÿ]/g,
+    (ch) => FRENCH_DIACRITIC_MAP[ch] ?? ch
+  );
+}
+
 function matchesLenient(givenRaw: string, expectedRaw: string, language: LanguageCode): boolean {
   if (language === 'de') {
     const givenForms = foldGermanVariants(givenRaw);
@@ -123,6 +151,9 @@ function matchesLenient(givenRaw: string, expectedRaw: string, language: Languag
   }
   if (language === 'es') {
     return stripSpanishDiacritics(givenRaw) === stripSpanishDiacritics(expectedRaw);
+  }
+  if (language === 'fr') {
+    return stripFrenchDiacritics(givenRaw) === stripFrenchDiacritics(expectedRaw);
   }
   return stripPolishDiacritics(givenRaw) === stripPolishDiacritics(expectedRaw);
 }

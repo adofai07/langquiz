@@ -1,0 +1,293 @@
+{
+  "id": "fr-flaubert-bovary",
+  "language": "fr",
+  "title": "Madame Bovary",
+  "subtitle": "Gustave Flaubert · Madame Bovary",
+  "translationSource": "FLAUBERT → EN",
+  "unit": "sentence",
+  "totalVerses": 5618,
+  "quizVerses": 5605,
+  "totalVerbs": 14586,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Madame Bovary · I",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 137
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Madame Bovary · II",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 128
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Madame Bovary · III",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 84
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Madame Bovary · IV",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 57
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Madame Bovary · V",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 33
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Madame Bovary · VI",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 50
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Madame Bovary · VII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 77
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Madame Bovary · VIII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 153
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Madame Bovary · IX",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 154
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Madame Bovary · I",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 125
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Madame Bovary · II",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 88
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Madame Bovary · III",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 152
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Madame Bovary · IV",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 55
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Madame Bovary · V",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 150
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Madame Bovary · VI",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 236
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Madame Bovary · VII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 149
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Madame Bovary · VIII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 362
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Madame Bovary · IX",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 227
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Madame Bovary · X",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 160
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Madame Bovary · XI",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 204
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Madame Bovary · XII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 249
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Madame Bovary · XIII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 189
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Madame Bovary · XIV",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 131
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Madame Bovary · XV",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 131
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Madame Bovary · I",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 252
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Madame Bovary · II",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 192
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Madame Bovary · III",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 37
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Madame Bovary · IV",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 61
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Madame Bovary · V",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 290
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "Madame Bovary · VI",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 302
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "Madame Bovary · VII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 250
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "Madame Bovary · VIII",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 324
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "Madame Bovary · IX",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 153
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "Madame Bovary · X",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 118
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "Madame Bovary · XI",
+      "enName": "Madame Bovary",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 158
+    }
+  ]
+}

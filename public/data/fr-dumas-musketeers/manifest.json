@@ -1,0 +1,549 @@
+{
+  "id": "fr-dumas-musketeers",
+  "language": "fr",
+  "title": "Les Trois Mousquetaires",
+  "subtitle": "Alexandre Dumas · The Three Musketeers",
+  "translationSource": "DUMAS → EN",
+  "unit": "sentence",
+  "totalVerses": 10470,
+  "quizVerses": 10446,
+  "totalVerbs": 32158,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE PREMIER LES TROIS PRÉSENTS DE M. D’ARTAGNAN PÈRE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 197
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE II. L’ANTICHAMBRE DE M. DE TRÉVILLE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 108
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE III. L’AUDIENCE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 171
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE IV. L’ÉPAULE D’ATHOS, LE BAUDRIER DE PORTHOS ET LE MOUCHOIR D’ARAMIS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 131
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE V. LES MOUSQUETAIRES DU ROI ET LES GARDES DE M. LE CARDINAL",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 184
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE VI. SA MAJESTÉ LE ROI LOUIS TREIZIÈME",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 295
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE VII. L’INTÉRIEUR DES MOUSQUETAIRES",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 108
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE VIII. UNE INTRIGUE DE COEUR",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 139
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE IX. D’ARTAGNAN SE DESSINE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 136
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE X. UNE SOURICIÈRE AU XVIIe SIÈCLE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 159
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XI. L’INTRIGUE SE NOUE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 297
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XII. GEORGES VILLIERS, DUC DE BUCKINGHAM",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 114
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XIII. MONSIEUR BONACIEUX",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 153
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XIV. L’HOMME DE MEUNG",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 189
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XV. GENS DE ROBE ET GENS D’ÉPÉE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 285
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XVII. LE MÉNAGE BONACIEUX",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 223
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XVIII. L’AMANT ET LE MARI",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 138
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XIX. PLAN DE CAMPAGNE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 170
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XX. VOYAGE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 214
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXI. LA COMTESSE DE WINTER",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 159
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXII. LE BALLET DE LA MERLAISON",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 90
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXIII. LE RENDEZ-VOUS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 191
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXIV. LE PAVILLON",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 151
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXV. PORTHOS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 306
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXVI. LA THÈSE D’ARAMIS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 270
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXVII. LA FEMME D’ATHOS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 336
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXVIII. RETOUR",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 258
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXIX. LA CHASSE À L’ÉQUIPEMENT",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 130
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXX. MILADY",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 129
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXI. ANGLAIS ET FRANÇAIS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 133
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXII. UN DÎNER DE PROCUREUR",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 123
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXIII. SOUBRETTE ET MAÎTRESSE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 167
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXIV. OÙ IL EST TRAITÉ DE L’ÉQUIPEMENT D’ARAMIS ET DE PORTHOS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 141
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXV. LA NUIT TOUS LES CHATS SONT GRIS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 131
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXVI. RÊVE DE VENGEANCE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 149
+    },
+    {
+      "index": 35,
+      "id": "ch36",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXVII. LE SECRET DE MILADY",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/36_ch36.json",
+      "verseCount": 101
+    },
+    {
+      "index": 36,
+      "id": "ch37",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXVIII. COMMENT, SANS SE DÉRANGER, ATHOS TROUVA SON ÉQUIPEMENT",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/37_ch37.json",
+      "verseCount": 186
+    },
+    {
+      "index": 37,
+      "id": "ch38",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XXXIX. UNE VISION",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/38_ch38.json",
+      "verseCount": 130
+    },
+    {
+      "index": 38,
+      "id": "ch39",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XL. LE CARDINAL",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/39_ch39.json",
+      "verseCount": 117
+    },
+    {
+      "index": 39,
+      "id": "ch40",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLI. LE SIÈGE DE LA ROCHELLE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/40_ch40.json",
+      "verseCount": 156
+    },
+    {
+      "index": 40,
+      "id": "ch41",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLII. LE VIN D’ANJOU",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/41_ch41.json",
+      "verseCount": 118
+    },
+    {
+      "index": 41,
+      "id": "ch42",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLIII. L’AUBERGE DU COLOMBIER-ROUGE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/42_ch42.json",
+      "verseCount": 84
+    },
+    {
+      "index": 42,
+      "id": "ch43",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLIV. DE L’UTILITÉ DES TUYAUX DE POÊLE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/43_ch43.json",
+      "verseCount": 109
+    },
+    {
+      "index": 43,
+      "id": "ch44",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLV. SCÈNE CONJUGALE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/44_ch44.json",
+      "verseCount": 78
+    },
+    {
+      "index": 44,
+      "id": "ch45",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLVI. LE BASTION SAINT-GERVAIS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/45_ch45.json",
+      "verseCount": 110
+    },
+    {
+      "index": 45,
+      "id": "ch46",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLVII. LE CONSEIL DES MOUSQUETAIRES",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/46_ch46.json",
+      "verseCount": 309
+    },
+    {
+      "index": 46,
+      "id": "ch47",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLVIII. AFFAIRE DE FAMILLE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/47_ch47.json",
+      "verseCount": 235
+    },
+    {
+      "index": 47,
+      "id": "ch48",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE XLIX. FATALITÉ",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/48_ch48.json",
+      "verseCount": 101
+    },
+    {
+      "index": 48,
+      "id": "ch49",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE L. CAUSERIE D’UN FRÈRE AVEC SA SOEUR",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/49_ch49.json",
+      "verseCount": 88
+    },
+    {
+      "index": 49,
+      "id": "ch50",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LI. OFFICIER",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/50_ch50.json",
+      "verseCount": 118
+    },
+    {
+      "index": 50,
+      "id": "ch51",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LII. PREMIERE JOURNÉE DE CAPTIVITÉ",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/51_ch51.json",
+      "verseCount": 99
+    },
+    {
+      "index": 51,
+      "id": "ch52",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LIII. DEUXIÈME JOURNÉE DE CAPTIVITÉ",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/52_ch52.json",
+      "verseCount": 100
+    },
+    {
+      "index": 52,
+      "id": "ch53",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LIV. TROISIÈME JOURNÉE DE CAPTIVITÉ",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/53_ch53.json",
+      "verseCount": 134
+    },
+    {
+      "index": 53,
+      "id": "ch54",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LV. QUATRIÈME JOURNÉE DE CAPTIVITÉ",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/54_ch54.json",
+      "verseCount": 118
+    },
+    {
+      "index": 54,
+      "id": "ch55",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LVI. CINQUIÈME JOURNÉE DE CAPTIVITÉ",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/55_ch55.json",
+      "verseCount": 185
+    },
+    {
+      "index": 55,
+      "id": "ch56",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LVII. UN MOYEN DE TRAGÉDIE CLASSIQUE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/56_ch56.json",
+      "verseCount": 110
+    },
+    {
+      "index": 56,
+      "id": "ch57",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LVIII. ÉVASION",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/57_ch57.json",
+      "verseCount": 170
+    },
+    {
+      "index": 57,
+      "id": "ch58",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LIX. CE QUI SE PASSAIT À PORTSMOUTH LE 23 AOÛT 1628",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/58_ch58.json",
+      "verseCount": 158
+    },
+    {
+      "index": 58,
+      "id": "ch59",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LX. EN FRANCE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/59_ch59.json",
+      "verseCount": 61
+    },
+    {
+      "index": 59,
+      "id": "ch60",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LXI. LE COUVENT DES CARMÉLITES DE BÉTHUNE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/60_ch60.json",
+      "verseCount": 205
+    },
+    {
+      "index": 60,
+      "id": "ch61",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LXII. DEUX VARIÉTÉS DE DÉMONS",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/61_ch61.json",
+      "verseCount": 97
+    },
+    {
+      "index": 61,
+      "id": "ch62",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LXIII. UNE GOUTTE D’EAU",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/62_ch62.json",
+      "verseCount": 255
+    },
+    {
+      "index": 62,
+      "id": "ch63",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LXIV. L’HOMME AU MANTEAU ROUGE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/63_ch63.json",
+      "verseCount": 81
+    },
+    {
+      "index": 63,
+      "id": "ch64",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LXV. LE JUGEMENT",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/64_ch64.json",
+      "verseCount": 135
+    },
+    {
+      "index": 64,
+      "id": "ch65",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LXVI. L’EXÉCUTION",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/65_ch65.json",
+      "verseCount": 73
+    },
+    {
+      "index": 65,
+      "id": "ch66",
+      "nativeName": "Les Trois Mousquetaires · CHAPITRE LXVII. CONCLUSION",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/66_ch66.json",
+      "verseCount": 153
+    },
+    {
+      "index": 66,
+      "id": "ch67",
+      "nativeName": "Les Trois Mousquetaires · ÉPILOGUE",
+      "enName": "The Three Musketeers",
+      "chunkFile": "chunks/67_ch67.json",
+      "verseCount": 21
+    }
+  ]
+}

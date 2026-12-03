@@ -1,0 +1,85 @@
+{
+  "id": "fr-leblanc-lupin",
+  "language": "fr",
+  "title": "Arsène Lupin, gentleman-cambrioleur",
+  "subtitle": "Maurice Leblanc · Arsène Lupin, Gentleman-Burglar",
+  "translationSource": "LUPIN → EN",
+  "unit": "sentence",
+  "totalVerses": 3714,
+  "quizVerses": 3706,
+  "totalVerbs": 7286,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · L'ARRESTATION D'ARSÈNE LUPIN",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 283
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · ARSÈNE LUPIN EN PRISON",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 450
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · L'ÉVASION D'ARSÈNE LUPIN",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 458
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · LE MYSTÉRIEUX VOYAGEUR",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 367
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · LE COLLIER DE LA REINE",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 336
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · LE SEPT DE COEUR",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 729
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · LE COFFRE-FORT DE MADAME IMBERT",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 254
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · LA PERLE NOIRE",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 324
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Arsène Lupin, gentleman-cambrioleur · HERLOCK SHOLMÈS ARRIVE TROP TARD",
+      "enName": "Arsène Lupin, Gentleman-Burglar",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 513
+    }
+  ]
+}

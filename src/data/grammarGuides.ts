@@ -1539,4 +1539,383 @@ export const GRAMMAR_GUIDES: Record<LanguageCode, LanguageGrammarGuide> = {
       },
     ],
   },
+
+  fr: {
+    language: 'fr',
+    title: 'French Inflection Reference',
+    subtitle: 'Français · Verbs, Passé Simple, Gender, Pronouns, Negation & Accents',
+    sections: [
+      {
+        num: '01',
+        id: 'present',
+        category: 'verbs',
+        title: 'Present Indicative & Three Verb Groups',
+        nativeTitle: "Présent de l'indicatif",
+        summary:
+          'French verbs divide into Group 1 (-er, ~90% of all verbs), Group 2 (-ir with -iss- infix), and Group 3 (-re, -oir, and irregular -ir verbs). Notice how 1sg–3sg and 3pl -er forms sound identical in speech while differing in spelling.',
+        tables: [
+          {
+            caption: 'Regular Present Indicative (-er / -ir / -re)',
+            headers: ['Subject', 'Cue', 'Group 1 (-er: parler)', 'Group 2 (-ir: finir)', 'Group 3 (-re: vendre)'],
+            rows: [
+              ["je / j' (1sg)", '—', 'parl**e**', 'fin**is**', 'vend**s**'],
+              ['tu (2sg informal)', 'sg.', 'parl**es**', 'fin**is**', 'vend**s**'],
+              ['il / elle / on (3sg)', '—', 'parl**e**', 'fin**it**', 'vend**—** (romp**t**)'],
+              ['nous (1pl)', '—', 'parl**ons**', 'fin**issons**', 'vend**ons**'],
+              ['vous (2pl / formal)', 'pl.', 'parl**ez**', 'fin**issez**', 'vend**ez**'],
+              ['ils / elles (3pl)', '—', 'parl**ent**', 'fin**issent**', 'vend**ent**'],
+            ],
+          },
+          {
+            caption: 'Spelling-Change Patterns in -er Verbs',
+            headers: ['Infinitive Type', 'Spelling Rule', 'Examples'],
+            rows: [
+              ['**-cer** / **-ger**', 'Before **a / o** (nous, imparfait, passé simple): **c → ç**, **g → ge**', 'commen**cer** → nous commen**çons** · man**ger** → nous mange**ons**, je mange**ais**'],
+              ['**-yer** (-oyer, -uyer)', '**y → i** before silent **-e** (boot forms & future/cond.); optional for **-ayer**', 'envo**yer** → j’envo**ie** (nous envoyons) · essa**yer** → j’essa**ie** / j’essa**ye**'],
+              ['**e / é** + cons. + **-er**', 'Stem vowel becomes **è** before silent **-e** (boot forms; also future for e+C+er)', 'ach**e**ter → j’ach**è**te · l**e**ver → je l**è**ve · préf**é**rer → je préf**è**re (fut. préf**é**rerai)'],
+              ['**-eler / -eter** (appeler, jeter)', 'Double **l / t** before silent **-e** (appeler, jeter); most others use **è** (geler → gèle)', 'appe**ler** → j’appe**lle**, j’appe**llerai** · je**ter** → je je**tte**, je je**tterai**'],
+            ],
+          },
+        ],
+        notes: [
+          'Silent endings: **-e, -es, -ent** are silent in spoken French, so *parle*, *parles*, and *parlent* sound identical — written spelling distinguishes person and number.',
+          'Verbs ending in **-dre** (vendre, attendre, répondre) take NO **-t** in 3sg (*il vend*); verbs in **-indre / -soudre** drop the **d** instead (*craindre → il craint*, *résoudre → il résout*).',
+        ],
+      },
+      {
+        num: '02',
+        id: 'past',
+        category: 'verbs',
+        title: 'Passé Composé, Imparfait & Passé Simple',
+        nativeTitle: 'Temps du passé',
+        summary:
+          'Spoken French pairs Passé composé (completed events) with Imparfait (ongoing background). Literature, novels, and the Bible use the single-word Passé simple for narrative completed events.',
+        tables: [
+          {
+            caption: 'Imparfait & Literary Passé Simple',
+            headers: ['Subject', 'Imparfait (nous-stem +)', 'Passé simple (-er)', 'Passé simple (-ir/-re)', 'Passé simple (-u- / venir)'],
+            rows: [
+              ["je / j'", 'parl**ais**', 'parl**ai**', 'fin**is**', 'voul**us** / v**ins**'],
+              ['tu', 'parl**ais**', 'parl**as**', 'fin**is**', 'voul**us** / v**ins**'],
+              ['il / elle / on', 'parl**ait**', 'parl**a**', 'fin**it**', 'voul**ut** / v**int**'],
+              ['nous', 'parl**ions**', 'parl**âmes**', 'fin**îmes**', 'voul**ûmes** / v**înmes**'],
+              ['vous', 'parl**iez**', 'parl**âtes**', 'fin**îtes**', 'voul**ûtes** / v**întes**'],
+              ['ils / elles', 'parl**aient**', 'parl**èrent**', 'fin**irent**', 'voul**urent** / v**inrent**'],
+            ],
+          },
+          {
+            caption: 'Passé Composé: avoir vs. être & Participle Agreement',
+            headers: ['Auxiliary', 'Which Verbs Take It', 'Past Participle Agreement Rule'],
+            rows: [
+              ['**avoir** (default)', 'All transitive verbs + most intransitive verbs (*j’ai parlé, elle a vu*)', 'Invariable by default — EXCEPT agrees with a **preceding direct object** (*la lettre qu’il a écrit**e***, *le serpent m’a séduit**e***)'],
+              ['**être** (movement / change)', '**DR MRS VANDERTRAMP**: devenir, revenir, monter, rester, sortir, venir, aller, naître, descendre, entrer, rentrer, tomber, retourner, arriver, mourir, partir (plus passer)', 'ALWAYS agrees in gender & number with the **subject**: *elle est venu**e***, *ils sont part**is***, *elles sont né**es***'],
+              ['**être** (pronominal)', 'All reflexive / reciprocal verbs (*se lever, se souvenir, s’appeler*)', 'Agrees with the reflexive pronoun when it is a **direct object** (*elle s’est levé**e***), NOT when indirect (*elle s’est lavé les mains*)'],
+            ],
+          },
+        ],
+        notes: [
+          'Only ONE verb in all of French has an irregular Imparfait stem: **être → ét-** (*j’étais, tu étais, il était, nous étions, vous étiez, ils étaient*). Every other verb uses its *nous* present stem!',
+          'Watch the circumflex in **nous/vous** passé simple (**-âmes/-âtes, -îmes/-îtes, -ûmes/-ûtes**) and 3sg imperfect subjunctive (**-ât, -ît, -ût**).',
+        ],
+      },
+      {
+        num: '03',
+        id: 'future-subj',
+        category: 'verbs',
+        title: 'Future, Conditional & Subjunctive',
+        nativeTitle: 'Futur simple · Conditionnel · Subjonctif',
+        summary:
+          'Futur simple and Conditionnel share the exact same stem (infinitive minus final -e for -re verbs). Subjonctif présent expresses will, doubt, emotion, or necessity after que.',
+        tables: [
+          {
+            caption: 'Futur simple, Conditionnel & Subjonctif',
+            headers: ['Subject', 'Futur simple (stem +)', 'Conditionnel (stem +)', 'Subjonctif présent', 'Subj. imparfait (literary)'],
+            rows: [
+              ["je / j'", 'parler**ai**', 'parler**ais**', 'que je parl**e**', 'que je parl**asse** / fin**isse**'],
+              ['tu', 'parler**as**', 'parler**ais**', 'que tu parl**es**', 'que tu parl**asses** / fin**isses**'],
+              ['il / elle / on', 'parler**a**', 'parler**ait**', 'qu’il parl**e**', 'qu’il parl**ât** / fin**ît** / f**ût**'],
+              ['nous', 'parler**ons**', 'parler**ions**', 'que nous parl**ions**', 'que nous parl**assions**'],
+              ['vous', 'parler**ez**', 'parler**iez**', 'que vous parl**iez**', 'que vous parl**assiez**'],
+              ['ils / elles', 'parler**ont**', 'parler**aient**', 'qu’ils parl**ent**', 'qu’ils parl**assent** / fin**issent**'],
+            ],
+          },
+          {
+            caption: 'Key Irregular Future / Conditional Stems',
+            headers: ['Verb', 'Future / Cond. Stem', 'Verb', 'Future / Cond. Stem'],
+            rows: [
+              ['être / avoir', '**ser-** / **aur-**', 'aller / faire', '**ir-** / **fer-**'],
+              ['pouvoir / vouloir', '**pourr-** / **voudr-**', 'devoir / savoir', '**devr-** / **saur-**'],
+              ['voir / envoyer', '**verr-** / **enverr-**', 'venir / tenir', '**viendr-** / **tiendr-**'],
+              ['courir / mourir', '**courr-** / **mourr-**', 'falloir / valoir', '**faudr-** / **vaudr-**'],
+            ],
+          },
+        ],
+        notes: [
+          'Present Subjunctive rule: take the **ils** present stem for *je/tu/il/ils* + **-e, -es, -e, -ent**, and the **nous** present stem for *nous/vous* + **-ions, -iez** (e.g. *prendre → que je prenn**e*** vs. *que nous pren**ions***).',
+          'Irregular subjunctives to know: **être** (*sois, soit, soyons, soient*), **avoir** (*aie, ait, ayons, aient*), **aller** (*aille / allions*), **faire** (*fasse*), **pouvoir** (*puisse*), **savoir** (*sache*), **vouloir** (*veuille / voulions*).',
+          'In classic novels (Voltaire, Dumas, Verne, Flaubert), the 3sg Imperfect Subjunctive (**fût, eût, parlât, vînt, prît**) appears frequently after past-tense triggers (*il fallait qu’il **fût** prêt*).',
+        ],
+      },
+      {
+        num: '04',
+        id: 'imp-part-passive',
+        category: 'verbs',
+        title: 'Imperative, Participles & Passive Voice',
+        nativeTitle: 'Impératif · Participes · Voix passive',
+        summary:
+          'French imperatives have three forms (tu, nous, vous) without subject pronouns. Present participles end in -ant; passive voice uses être + agreed past participle.',
+        tables: [
+          {
+            caption: 'Imperative Forms & Key Irregulars',
+            headers: ['Verb / Group', 'tu (sg.)', 'nous ("let’s")', 'vous (pl. / formal)'],
+            rows: [
+              ['-er (parler) & aller', 'parl**e** · **va** (drop **-s**!)', 'parl**ons** · all**ons**', 'parl**ez** · all**ez**'],
+              ['-ir (finir) / -re (vendre)', 'fin**is** · vend**s**', 'fin**issons** · vend**ons**', 'fin**issez** · vend**ez**'],
+              ['être / avoir', '**sois** / **aie**', '**soyons** / **ayons**', '**soyez** / **ayez**'],
+              ['savoir / vouloir', '**sache** / **veuille**', '**sachons** / —', '**sachez** / **veuillez**'],
+            ],
+          },
+          {
+            caption: 'Participles & Passive Constructions',
+            headers: ['Form / Structure', 'Formation', 'Examples'],
+            rows: [
+              ['Present participle (-ant)', '*nous* present stem + **-ant** (3 irregulars: **étant, ayant, sachant**)', 'en parl**ant** ("while speaking"), un homme sach**ant** tout'],
+              ['Past participle (P)', '-er → **-é**, -ir → **-i**, -re → **-u** (plus strong irregulars)', 'parl**é**, fin**i**, vend**u** · **fait, dit, écrit, pris, mis, vu, su, pu, ouvert, mort, né**'],
+              ['Passive Voice (**être** + P)', '**être** in any tense + agreed past participle (+ **par** / **de**)', 'La lettre **est écrite** par lui. Les portes **furent ouvertes**.'],
+              ['Active **on** / reflexive', 'Everyday French often avoids passive with **on** or **se**', '**On parle** français ici. Cela **se dit** souvent.'],
+            ],
+          },
+        ],
+        notes: [
+          'Keep the **-s** on **-er** and **aller** *tu* imperatives ONLY before **y** or **en** for pronunciation: **vas-y** ("go ahead"), **parles-en** ("talk about it"), **manges-en**.',
+        ],
+      },
+      {
+        num: '05',
+        id: 'irregulars',
+        category: 'verbs',
+        title: 'Essential Irregular Verbs',
+        nativeTitle: 'Verbes irréguliers',
+        summary: 'Core French irregular verbs across Présent, Passé simple, Futur, Subjonctif présent, and Past Participle.',
+        tables: [
+          {
+            caption: 'Key French Irregular Paradigms',
+            headers: ['Infinitive', 'Présent (je / il / nous / ils)', 'Passé simple (je / il)', 'Futur', 'Participe passé'],
+            rows: [
+              ['être (to be)', '**suis / est / sommes / sont**', '**fus / fut** (furent)', 'ser**ai**', '**été**'],
+              ['avoir (to have)', '**ai / a / avons / ont**', '**eus / eut** (eurent)', 'aur**ai**', '**eu**'],
+              ['aller (to go)', '**vais / va / allons / vont**', 'all**ai** / all**a**', '**irai**', 'all**é** (être)'],
+              ['faire (to do/make)', 'fai**s** / fai**t** / fais**ons** / **font**', '**fis / fit** (firent)', '**ferai**', '**fait**'],
+              ['pouvoir (can)', '**peux (puis) / peut / pouvons / peuvent**', '**pus / put**', '**pourrai**', '**pu**'],
+              ['vouloir (to want)', '**veux / veut / voulons / veulent**', 'voul**us** / voul**ut**', '**voudrai**', 'voul**u**'],
+              ['devoir (must)', '**dois / doit / devons / doivent**', '**dus / dut**', '**devrai**', '**dû** (due, dus)'],
+              ['savoir (to know)', '**sais / sait / savons / savent**', '**sus / sut**', '**saurai**', '**su**'],
+              ['voir (to see)', 'voi**s** / voi**t** / voy**ons** / voi**ent**', '**vis / vit** (virent)', '**verrai**', '**vu**'],
+              ['venir / tenir', 'vien**s** / vien**t** / ven**ons** / vienn**ent**', '**vins / vint** (vinrent)', '**viendrai**', 'ven**u** (être) / ten**u**'],
+              ['prendre (to take)', 'prend**s** / prend / pren**ons** / prenn**ent**', '**pris / prit** (prirent)', 'prendr**ai**', '**pris** (prise)'],
+              ['mettre (to put)', 'met**s** / met / mett**ons** / mett**ent**', '**mis / mit** (mirent)', 'mettr**ai**', '**mis** (mise)'],
+              ['dire (to say)', 'di**s** / di**t** / dis**ons** / vous **dites** / dis**ent**', '**dis / dit** (dirent)', 'dir**ai**', '**dit** (dite)'],
+              ['lire / écrire', 'li**s**·lis**ent** / écri**s**·écriv**ent**', '**lus** / écriv**is**', 'lir**ai** / écrir**ai**', '**lu** / écri**t**'],
+              ['boire / croire', 'boi**s**·buv**ons**·boiv**ent** / croi**s**·croy**ons**', '**bus** / **crus**', 'boir**ai** / croir**ai**', '**bu** / **cru**'],
+              ['naître / mourir', 'nai**s**·naiss**ent** / meur**s**·mour**ons**·meur**ent**', 'naqu**is** / mour**us**', 'naîtr**ai** / **mourrai**', '**né** / **mort** (être)'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '06',
+        id: 'articles-nouns',
+        category: 'nouns',
+        title: 'Articles, Partitives, Gender & Plurals',
+        nativeTitle: 'Articles · Genre · Pluriel',
+        summary:
+          'Every French noun is masculine (le) or feminine (la), eliding to l’ before a vowel or mute h. Partitive articles (du / de la / des) express unspecified quantities and simplify to de after negation.',
+        tables: [
+          {
+            caption: 'Definite, Indefinite, Partitive & Contracted Articles',
+            headers: ['Category', 'Masc. sg.', 'Fem. sg.', 'Before Vowel / Mute h', 'Plural (m. & f.)'],
+            rows: [
+              ['Definite ("the")', '**le**', '**la**', "**l'**", '**les**'],
+              ['Indefinite ("a / some")', '**un**', '**une**', 'un / une', '**des**'],
+              ['Partitive ("some / any")', '**du**', '**de la**', "**de l'**", '**des** (neg. → **de / d’**)'],
+              ['Contraction with **à**', '**au** (à + le)', 'à la', "à l'", '**aux** (à + les)'],
+              ['Contraction with **de**', '**du** (de + le)', 'de la', "de l'", '**des** (de + les)'],
+            ],
+          },
+          {
+            caption: 'Noun Gender Signals & Plural Rules',
+            headers: ['Pattern', 'Rule / Gender', 'Examples & Key Exceptions'],
+            rows: [
+              ['**-ment, -age, -eau, -isme, -oir, -et, -phone**', 'Usually **Masculine (le)**', 'le gouverne**ment**, le voy**age**, le bat**eau** (exc. *la page, la plage, l’image, la cage, l’eau, la peau*)'],
+              ['**-tion, -sion, -té, -ure, -ance, -ence, -ie, -ette**', 'Usually **Feminine (la)**', 'la na**tion**, la liber**té**, la nat**ure**, la v**ie** (exc. *le côté, l’été, le silence, le génie*)'],
+              ['Default plural · **-s / -x / -z**', 'Add **-s** (silent); **-s/-x/-z** stay invariable', 'livre → livre**s** · le **fils** → les **fils**, le **nez** → les **nez**, la **voix** → les **voix**'],
+              ['**-eau / -au / -eu** · **-al**', 'Add **-x**; **-al → -aux** (plus 7 **-ou → -oux**)', 'bat**eau** → bate**aux**, chev**al** → chev**aux**, trav**ail** → trav**aux**, **œil → yeux**, **ciel → cieux**'],
+            ],
+          },
+        ],
+        notes: [
+          'Negation rule: **un, une, du, de la, de l’, des** all become **de / d’** after *ne… pas* (except with **être**!): *J’ai **du** pain* → *Je n’ai pas **de** pain*, but *Ce n’est pas **un** livre*.',
+          'Before a plural adjective preceding a noun, **des** formally becomes **de**: *des livres* → ***de** beaux livres*.',
+        ],
+      },
+      {
+        num: '07',
+        id: 'adjectives',
+        category: 'adj-pron',
+        title: 'Adjectives, Pre-Vowel Forms & Comparatives',
+        nativeTitle: 'Adjectifs · Accord · Comparatifs',
+        summary:
+          'Most French adjectives follow the noun and agree in gender and number. Five high-frequency adjectives have a special masculine singular form before a vowel or mute h.',
+        tables: [
+          {
+            caption: 'Regular & Irregular Adjective Agreement',
+            headers: ['Masc. sg. Pattern', 'Fem. sg.', 'Masc. pl.', 'Examples'],
+            rows: [
+              ['Default / already ends in **-e**', '+ **-e** (or invariable)', '+ **-s**', 'grand → grand**e**, grand**s** · rouge → rouge, rouge**s**'],
+              ['**-eux** / **-if** / **-er**', '**-euse** / **-ive** / **-ère**', '-eux / -ifs / -ers', 'heur**eux** → heur**euse** · v**if** → v**ive** · premi**er** → premi**ère**'],
+              ['**-el, -eil, -ien, -on, -et**', 'Double cons. + **-e** (or **-ète**)', '+ **-s**', 'anci**en** → anci**enne** · b**on** → b**onne** · secr**et** → secr**ète**'],
+              ['**-c** / **-g**', '**-che** / **-que** / **-gue**', '+ **-s**', 'blan**c** → blan**che**, publi**c** → publi**que**, lon**g** → lon**gue**'],
+              ['Pre-vowel **5** (before m.sg. vowel/mute h)', '**bel, nouvel, vieil, fol, mol**', 'beaux, nouveaux, vieux…', 'un **beau** livre vs. un **bel** homme (**belle** femme) · un **vieil** ami'],
+            ],
+          },
+          {
+            caption: 'Placement (BAGS) & Irregular Comparatives',
+            headers: ['Rule / Positive', 'Comparative / Form', 'Superlative / Example'],
+            rows: [
+              ['BAGS precede the noun', 'Beauty, Age, Goodness, Size (*beau, joli, jeune, vieux, nouveau, bon, mauvais, grand, petit, gros, long, premier, dernier, autre*)', 'une **grande** maison **blanche** · un **vieux** château'],
+              ['Regular comparison', '**plus / moins / aussi** + adj. + **que**', '**le / la / les plus** + adj. (*la plus belle ville*)'],
+              ['**bon** (adj.) · **bien** (adv.)', '**meilleur(e)** · **mieux**', 'le **meilleur** · le **mieux**'],
+              ['**mauvais** · **petit** (abstract)', '**pire** (or *plus mauvais*) · **moindre**', 'le **pire** · le **moindre**'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '08',
+        id: 'pronouns',
+        category: 'adj-pron',
+        title: 'Personal, Object, y / en, Possessive & Relative Pronouns',
+        nativeTitle: 'Pronoms',
+        summary:
+          'French object pronouns stand directly BEFORE the conjugated verb (or infinitive) in a fixed slot order. Two unique adverbial pronouns — y (to/in it) and en (of/from it, some) — replace prepositional phrases.',
+        tables: [
+          {
+            caption: 'Personal, Object & Disjunctive (Stressed) Pronouns',
+            headers: ['Subject', 'Direct Obj.', 'Indirect Obj.', 'Reflexive', 'Stressed (after prep.)'],
+            rows: [
+              ["je / j'", '**me** (m’)', '**me** (m’)', '**me** (m’)', '**moi**'],
+              ['tu', '**te** (t’)', '**te** (t’)', '**te** (t’)', '**toi**'],
+              ['il / elle / on', '**le** / **la** (l’)', '**lui**', '**se** (s’)', '**lui** / **elle** / **soi**'],
+              ['nous', '**nous**', '**nous**', '**nous**', '**nous**'],
+              ['vous', '**vous**', '**vous**', '**vous**', '**vous**'],
+              ['ils / elles', '**les**', '**leur**', '**se** (s’)', '**eux** / **elles**'],
+            ],
+          },
+          {
+            caption: 'Pre-Verb Pronoun Order + Possessives, Demonstratives & Relatives',
+            headers: ['Category', 'Forms / Order', 'Key Rules & Examples'],
+            rows: [
+              ['Pre-verb order (5 slots)', '1. **me/te/se/nous/vous** → 2. **le/la/les** → 3. **lui/leur** → 4. **y** → 5. **en**', '*Il **me le** donne.* · *Je **le lui** ai dit.* · *Il **y en** a.*'],
+              ['**y** & **en**', '**y** replaces *à / dans / sur* + thing; **en** replaces *de* + thing or partitive', '*J’**y** vais* (to Paris) · *J’**en** veux trois* (of them)'],
+              ['Possessives', '**mon/ma/mes, ton/ta/tes, son/sa/ses, notre/nos, votre/vos, leur/leurs**', 'Agree with the POSSESSED noun; use **mon/ton/son** before fem. vowel/mute h: ***mon** amie, **son** histoire*'],
+              ['Demonstratives', 'Det.: **ce / cet / cette / ces** · Pron.: **celui / celle / ceux / celles** (+ *-ci/-là*)', '**cet** before masc. sg. vowel/mute h: ***cet** homme, **cet** arbre*'],
+              ['Relatives', '**qui** (subj.) · **que** (obj.) · **dont** (*de* / "whose") · **où** (place/time) · **lequel**', '*l’homme **qui** parle* · *le livre **que** je lis* · *la femme **dont** je parle*'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '09',
+        id: 'negation-questions',
+        category: 'rules',
+        title: 'Negation & Questions',
+        nativeTitle: 'Négation · Interrogation',
+        summary:
+          'Standard French wraps the conjugated verb in a two-part negation (ne… pas). Questions take three registers: rising intonation, est-ce que, or subject-verb inversion.',
+        tables: [
+          {
+            caption: 'Two-Part Negation Patterns',
+            headers: ['Structure', 'Meaning', 'Example'],
+            rows: [
+              ['**ne … pas** / **ne … point** (lit.)', 'not', 'Je **ne** sais **pas**. Il **n’**a **point** peur.'],
+              ['**ne … plus** / **ne … jamais**', 'no longer / never', 'Il **ne** parle **plus**. Elle **n’**est **jamais** venue.'],
+              ['**ne … rien** / **ne … personne**', 'nothing / nobody', 'Je **n’**ai **rien** vu. Je **n’**ai vu **personne** (*personne* follows participle!).'],
+              ['**ne … que** / **ne … ni … ni**', 'only / neither… nor', 'Il **n’**a **que** deux francs. **Ni** l’un **ni** l’autre.'],
+              ['Literary **ne** alone', 'Formal/literary negation with *pouvoir, savoir, oser, cesser*', 'Je **ne puis** le croire. Il **n’ose** parler.'],
+            ],
+          },
+          {
+            caption: 'Three Question Registers',
+            headers: ['Register', 'Pattern', 'Example'],
+            rows: [
+              ['Spoken (intonation)', 'Statement + rising tone', 'Tu viens demain ?'],
+              ['Standard (**est-ce que**)', '**Est-ce que** + normal word order', '**Est-ce que** tu viens ? **Qu’est-ce que** tu fais ?'],
+              ['Formal / Literary (inversion)', 'Verb-pronoun with hyphen; insert **-t-** after vowel', 'Viens**-tu** ? Parle**-t-il** ? A**-t-elle** fini ? Où **vont-ils** ?'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '10',
+        id: 'savoir-connaitre',
+        category: 'rules',
+        title: "Savoir vs. Connaître · C'est vs. Il est",
+        nativeTitle: 'Nuances essentielles',
+        summary:
+          'Two classic French distinctions that English collapses into "to know" and "it is / he is".',
+        tables: [
+          {
+            caption: 'Savoir vs. Connaître ("to know")',
+            headers: ['Use **savoir** (facts · clauses · skills)', 'Use **connaître** (people · places · familiarity)'],
+            rows: [
+              ['Followed by a clause (*que, si, où, pourquoi*): Je **sais** qu’il vient.', 'ALWAYS followed by a direct noun/pronoun: Je **connais** cet homme.'],
+              ['Followed by an infinitive ("know how to"): Elle **sait** nager.', 'Places, books, music, subjects: Nous **connaissons** bien Paris.'],
+              ['Standalone fact: Je le **sais**. Je ne **sais** pas.', 'Never followed by *que* or an infinitive!'],
+            ],
+          },
+          {
+            caption: "C'est vs. Il / Elle est",
+            headers: ["Use **c'est / ce sont**", 'Use **il / elle est** (ils / elles sont)'],
+            rows: [
+              ['Before a **determiner + noun**: **C’est** un capitaine. **Ce sont** mes amis.', 'Before a **bare profession/nationality/religion** (NO article): **Il est** capitaine. **Elle est** française.'],
+              ['Before a **proper name** or **stressed pronoun**: **C’est** Nemo. **C’est** moi.', 'Before an **adjective** referring to a specific person/thing: **Elle est** grande.'],
+              ['General comment (+ masc. sg. adj.): **C’est** vrai ! **C’est** difficile de partir.', 'Impersonal **il est** + adj. + **de** + inf.: **Il est** difficile de partir.'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '11',
+        id: 'accents-liaison',
+        category: 'rules',
+        title: 'Accents, Elision, Liaison & Homonyms',
+        nativeTitle: 'Accents · Élision · Liaison',
+        summary:
+          'French uses five diacritics plus the ligature œ. Unlike Spanish, French accents mark vowel quality or distinguish homonyms rather than word stress (which always falls on the final pronounced syllable).',
+        tables: [
+          {
+            caption: 'The Five French Diacritics & œ Ligature',
+            headers: ['Mark', 'Letters', 'Role & Examples'],
+            rows: [
+              ['Accent aigu', '**é**', 'Closed /e/ sound (only on **e**): **été**, parl**é**, **é**cole, **É**ternel'],
+              ['Accent grave', '**è, à, ù**', 'Open /ɛ/ on **e** (*p**è**re, tr**è**s*); distinguishes homonyms on **a / u** (**à** vs. *a*, **où** vs. *ou*)'],
+              ['Accent circonflexe', '**â, ê, î, ô, û**', 'Often marks a historical **s** (*for**ê**t* = forest, *h**ô**pital*, *ch**â**teau*) or distinguishes words (**dû, sûr, mûr**)'],
+              ['Tréma', '**ë, ï, ü**', 'Pronounce two adjacent vowels separately: *No**ë**l, na**ï**f, ha**ï**r, aig**ü**e*'],
+              ['Cédille & Ligature', '**ç · œ**', '**ç** makes *c* soft /s/ before a/o/u (*fran**ç**ais, gar**ç**on, re**ç**u*); **œ** in *c**œ**ur, **œ**il, s**œ**ur, **œ**uvre*'],
+            ],
+          },
+          {
+            caption: 'Essential Diacritical Pairs & Elision / h aspiré',
+            headers: ['With Accent / Rule', 'Without Accent / Contrast'],
+            rows: [
+              ['**à** (to/at) · **où** (where) · **là** (there)', '**a** (has) · **ou** (or) · **la** (the, f.)'],
+              ['**dû** (owed, m.sg.) · **sûr** (sure) · **mûr** (ripe) · **crû** (grown)', '**du** (of the) · **sur** (on) · **mur** (wall) · **cru** (believed / raw)'],
+              ['Mute **h** (elides & links): **l’h**omme, **l’h**eure, **l’h**istoire', 'Aspirate **h** (NO elision/liaison): **le h**éros, **la h**aine, **le h**asard, **les** || **h**éros'],
+              ['Mandatory elision before vowel/mute h: **l’, d’, j’, m’, t’, s’, n’, qu’**', '**si** elides ONLY before *il / ils* (**s’il, s’ils** — never *s’elle*!)'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
 };

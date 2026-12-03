@@ -1,0 +1,213 @@
+{
+  "id": "fr-voltaire-candide",
+  "language": "fr",
+  "title": "Candide, ou l'optimisme",
+  "subtitle": "Voltaire · Candide",
+  "translationSource": "CANDIDE → EN",
+  "unit": "sentence",
+  "totalVerses": 1185,
+  "quizVerses": 1185,
+  "totalVerbs": 4191,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE I. Comment Candide fut élevé dans un beau château, et comment il fut ch",
+      "enName": "Candide",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 24
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE II Ce que devint Candide parmi les Bulgares.",
+      "enName": "Candide",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 15
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE III. Comment Candide se sauva d’entre les Bulgares, et ce qu’il devint.",
+      "enName": "Candide",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 96
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE VII Comment une vieille prit soin de Candide, et comment il retrouva ce",
+      "enName": "Candide",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 27
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE VIII. Histoire de Cunégonde.",
+      "enName": "Candide",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 38
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE IX. Ce qui advint de Cunégonde, de Candide, du grand-inquisiteur, et d’",
+      "enName": "Candide",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 44
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XI. Histoire de la vieille.",
+      "enName": "Candide",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 40
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XII. Suite des malheurs de la vieille.",
+      "enName": "Candide",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 37
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XIII. Comment Candide fut obligé de se séparer de la belle Cunégonde et",
+      "enName": "Candide",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 33
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XIV. Comment Candide et Cacambo furent reçus chez les jésuites du Parag",
+      "enName": "Candide",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 53
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XV. Comment Candide tua le frère de sa chère Cunégonde.",
+      "enName": "Candide",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 75
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XVII. Arrivée de Candide et de son valet au pays d’Eldorado, et ce qu’i",
+      "enName": "Candide",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 49
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XVIII Ce qu’ils virent dans le pays d’Eldorado[1].",
+      "enName": "Candide",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 63
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XIX. Ce qui leur arriva à Surinam, et comment Candide fit connaissance ",
+      "enName": "Candide",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 67
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XX. Ce qui arriva sur mer à Candide et à Martin.",
+      "enName": "Candide",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 35
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXI. Candide et Martin approchent des côtes de France, et raisonnent.",
+      "enName": "Candide",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 27
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXII[1]. Ce qui arriva en France à Candide et à Martin.",
+      "enName": "Candide",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 127
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXIII. Candide et Martin vont sur les côtes d’Angleterre; ce qu’ils y v",
+      "enName": "Candide",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 19
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXIV. De Paquette, et de frère Giroflée.",
+      "enName": "Candide",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 69
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXV. Visite chez le seigneur Pococurante, noble vénitien.",
+      "enName": "Candide",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 63
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXVI. D’un souper que Candide et Martin firent avec six étrangers, et q",
+      "enName": "Candide",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 35
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXVII. Voyage de Candide à Constantinople.",
+      "enName": "Candide",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 62
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXVIII. Ce qui arriva à Candide, à Cunégonde, à Pangloss, à Martin, etc",
+      "enName": "Candide",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 26
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXIX. Comment Candide retrouva Cunégonde et la vieille.",
+      "enName": "Candide",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 12
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Candide, ou l'optimisme · CHAPITRE XXX. Conclusion.",
+      "enName": "Candide",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 49
+    }
+  ]
+}

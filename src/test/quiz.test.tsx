@@ -4,6 +4,7 @@ import {
   evaluateAllBlanks,
   evaluateBlank,
   matchOriginalCase,
+  stripFrenchDiacritics,
   stripPolishDiacritics,
   stripSpanishDiacritics,
 } from '../services/answerCheck';
@@ -22,6 +23,7 @@ import {
   CORPORA,
   CZECH_ALPHABET,
   filterAlphabetInput,
+  FRENCH_ALPHABET,
   GERMAN_ALPHABET,
   POLISH_ALPHABET,
   SPANISH_ALPHABET,
@@ -161,6 +163,18 @@ describe('answerCheck', () => {
     expect(evaluateBlank(blank, 'engañó', 'strict', 'es').status).toBe('exact');
     expect(evaluateBlank(blank, 'engano', 'strict', 'es').status).toBe('wrong');
     expect(evaluateBlank(blank, 'engano', 'lenient', 'es').status).toBe('diacritic-close');
+  });
+
+  it('evaluates French diacritics & ligatures (é è ê à ç ù œ) in strict vs lenient mode', () => {
+    expect(stripFrenchDiacritics('Cœur garçon naïve où été')).toBe('coeur garcon naive ou ete');
+    expect(filterAlphabetInput("Cœur123!", FRENCH_ALPHABET)).toBe('Cœur');
+    const blank = { index: 0, start: 0, end: 7, answer: 'séduite', lemma: 'séduire', kind: 'p' as const };
+    expect(evaluateBlank(blank, 'séduite', 'strict', 'fr').status).toBe('exact');
+    expect(evaluateBlank(blank, 'seduite', 'strict', 'fr').status).toBe('wrong');
+    expect(evaluateBlank(blank, 'seduite', 'lenient', 'fr').status).toBe('diacritic-close');
+    const coeurBlank = { index: 0, start: 0, end: 4, answer: 'cœur', lemma: 'cœur', kind: 'n' as const };
+    expect(evaluateBlank(coeurBlank, 'coeur', 'strict', 'fr').status).toBe('wrong');
+    expect(evaluateBlank(coeurBlank, 'coeur', 'lenient', 'fr').status).toBe('diacritic-close');
   });
 
   it('evaluates all 5 Genesis 3:13 blanks correctly', () => {
@@ -658,6 +672,20 @@ describe('SettingsDrawer', () => {
     expect(screen.getByRole('checkbox', { name: /^Articles/i })).toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: /^Transgressives/i })).not.toBeInTheDocument();
 
+    rerender(
+      <SettingsDrawer
+        open={true}
+        settings={{ ...DEFAULT_SETTINGS, language: 'fr', corpusId: 'fr-bible-lsg1910' }}
+        manifest={null}
+        onChange={vi.fn()}
+        onLoadExample={vi.fn()}
+        onClose={vi.fn()}
+      />
+    );
+    expect(screen.getByRole('checkbox', { name: /^Articles/i })).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: /^Gerunds/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: /^Transgressives/i })).not.toBeInTheDocument();
+
     // Base forms toggle filters spans flagged isBase=true cleanly
     const spans: [number, number, string, 'v' | 'n', boolean][] = [
       [0, 5, 'mówić', 'v', true],
@@ -751,13 +779,13 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
     ).toBe('"Listen," he said, "I am coming to you for advice."');
   });
 
-  it('registers all 38 corpora with unique IDs and valid manifest URLs', () => {
-    expect(CORPORA).toHaveLength(38);
+  it('registers all 48 corpora across 5 languages with unique IDs and valid manifest URLs', () => {
+    expect(CORPORA).toHaveLength(48);
     const ids = new Set(CORPORA.map((c) => c.id));
     expect(ids.size).toBe(CORPORA.length);
     for (const c of CORPORA) {
       expect(c.manifestUrl).toBe(`/data/${c.id}/manifest.json`);
-      expect(['pl', 'de', 'cs', 'es']).toContain(c.language);
+      expect(['pl', 'de', 'cs', 'es', 'fr']).toContain(c.language);
     }
   });
 
@@ -892,6 +920,33 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
     };
     expect(resolveBlankCue(dt146.blanks[0], dt146, 'pl')?.label).toBe('pl.');
     expect(resolveBlankCue(dt146.blanks[1], dt146, 'pl')?.label).toBe('inf.');
+
+    // French: visible "tu" / "vous" suppresses 2s/2p on verb; agreed past participle keeps f.
+    const frVisibleTu: QuizQuestion = {
+      ...verne185,
+      original: 'Pourquoi as-tu fait cela?',
+      blanks: [{ index: 0, start: 9, end: 11, answer: 'as', lemma: 'avoir', kind: 'v', cue: '2s' }],
+    };
+    expect(resolveBlankCue(frVisibleTu.blanks[0], frVisibleTu, 'fr')).toBeNull();
+    const frBlankedVous: QuizQuestion = {
+      ...verne185,
+      original: 'Vous parlez français.',
+      blanks: [
+        { index: 0, start: 0, end: 4, answer: 'Vous', lemma: 'vous', kind: 'r', cue: '2p' },
+        { index: 1, start: 5, end: 11, answer: 'parlez', lemma: 'parler', kind: 'v', cue: '2p' },
+      ],
+    };
+    expect(resolveBlankCue(frBlankedVous.blanks[1], frBlankedVous, 'fr')).toEqual({
+      label: 'pl.',
+      title: 'Plural / formal (you)',
+    });
+    expect(
+      resolveBlankCue(
+        { index: 0, start: 15, end: 22, answer: 'séduite', lemma: 'séduire', kind: 'p', cue: 'f' },
+        { ...verne185, original: "Le serpent m'a séduite.", blanks: [] },
+        'fr'
+      )?.label
+    ).toBe('f.');
   });
 
   it('renders Skip in top utility rail above grid, shows grammar cues, and toggles chapter Context', () => {
@@ -1107,7 +1162,7 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
     expect(screen.getByRole('option', { name: 'Bible (Kralická) [Archaic]' })).toBeInTheDocument();
   });
 
-  it('toggles Quiz / Study mode in the Header and renders grammar tables for all 4 languages', () => {
+  it('toggles Quiz / Study mode in the Header and renders grammar tables for all 5 languages', () => {
     const onChangeMode = vi.fn();
     render(
       <Header
@@ -1247,6 +1302,41 @@ describe('Words Dictionary & Paradigm Expansion', () => {
     const esNonFin = esQuerer.find((t) => t.title === 'Non-finite Forms')!;
     expect(esNonFin.rows[2][1]).toBe('querido / querida / queridos / queridas');
 
+    // French: être (all tenses + invariable été), eau (l' elision), beau (pre-vowel bel)
+    const frEtre = expandEntryToTables('fr', 'être', {
+      k: 'v',
+      t: 'irreg.',
+      pr: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
+      ip: ['étais', 'étais', 'était', 'étions', 'étiez', 'étaient'],
+      ps: ['fus', 'fus', 'fut', 'fûmes', 'fûtes', 'furent'],
+      fu: ['serai', 'seras', 'sera', 'serons', 'serez', 'seront'],
+      co: ['serais', 'serais', 'serait', 'serions', 'seriez', 'seraient'],
+      sp: ['sois', 'sois', 'soit', 'soyons', 'soyez', 'soient'],
+      si: ['fusse', 'fusses', 'fût', 'fussions', 'fussiez', 'fussent'],
+      im: ['sois', 'soyons', 'soyez'],
+      ex: ['étant', 'été', 'avoir'],
+    });
+    const frInd = frEtre.find((t) => t.title.includes('Passé simple'))!;
+    expect(frInd.rows[0]).toEqual(["je / j'", 'suis', 'étais', 'fus']);
+    const frNonFin = frEtre.find((t) => t.title === 'Non-finite Forms & Auxiliary')!;
+    expect(frNonFin.rows[2][1]).toBe('été (invariable)');
+    expect(frNonFin.rows[3][1]).toBe('avoir');
+
+    const frEau = expandEntryToTables('fr', 'eau', { k: 'n', t: 'la · f.', f: ['eau', 'eaux'] });
+    expect(frEau[0].rows[0]).toEqual(['Singular', "l'eau"]);
+    expect(frEau[0].rows[1]).toEqual(['Plural', 'les eaux']);
+    expect(cellMatchesSurface("l'eau", 'eau')).toBe(true);
+    expect(cellMatchesSurface("l'eau", 'l')).toBe(false);
+
+    const frBeau = expandEntryToTables('fr', 'beau', {
+      k: 'a',
+      t: 'adj.',
+      f: ['beau', 'belle', 'beaux', 'belles'],
+      ap: 'bel',
+    });
+    expect(frBeau[0].rows[2]).toEqual(['Before masc. sg. vowel / mute h', 'bel', '—']);
+    expect(foldSearchText('Cœur')).toBe('coeur');
+
     // Smart cell highlighting: diacritic-free, slash variants, compounds, no auxiliary false hits
     expect(foldSearchText('Chciałem')).toBe('chcialem');
     expect(cellMatchesSurface('chciałem', 'chcialem')).toBe(true);
@@ -1369,12 +1459,14 @@ describe('Words Dictionary & Paradigm Expansion', () => {
     expect(resolveNounGenderTone('n', 'm.pers.')).toBe('m-pers');
     expect(resolveNounGenderTone('n', 'der · m.')).toBe('m');
     expect(resolveNounGenderTone('n', 'el · m.')).toBe('m');
+    expect(resolveNounGenderTone('n', 'le · m.')).toBe('m');
     expect(resolveNounGenderTone('n', 'n.')).toBe('n');
     expect(resolveNounGenderTone('n', 'das · n.')).toBe('n');
     expect(resolveNounGenderTone('n', 'f.')).toBe('f');
     expect(resolveNounGenderTone('n', 'die · f.')).toBe('f');
     expect(resolveNounGenderTone('n', 'la · f.')).toBe('f');
     expect(resolveNounGenderTone('n', 'el/la')).toBeNull();
+    expect(resolveNounGenderTone('n', 'le/la')).toBeNull();
     expect(resolveNounGenderTone('v', 'impf.')).toBeNull();
     expect(resolveNounGenderTone('a', 'adj.')).toBeNull();
 

@@ -852,6 +852,81 @@ class GermanCueTagger:
         return results
 
 
+# =============================================================================
+# 5. FRENCH (spaCy fr_core_news_lg)
+# =============================================================================
+
+FR_2SG_PRONS = {"tu", "te", "toi", "ton", "ta", "tes", "tien", "tienne", "tiens", "tiennes"}
+FR_2PL_PRONS = {"vous", "votre", "vos"}
+
+
+class FrenchCueTagger:
+    def __init__(self) -> None:
+        import spacy
+        self.nlp = spacy.load("fr_core_news_lg", disable=["ner", "parser"])
+
+    def tag_batch(self, entries: List[dict]) -> List[List[list]]:
+        texts = [e["o"] for e in entries]
+        docs = list(self.nlp.pipe(texts, batch_size=256))
+        results: List[List[list]] = []
+
+        for entry, doc in zip(entries, docs):
+            text: str = entry["o"]
+            trans: str = entry.get("t", "")
+            spans: list = entry["m"]
+            if not spans:
+                results.append(spans)
+                continue
+
+            has_you_en = bool(EN_YOU_RE.search(trans))
+            has_they_en = bool(EN_THEY_RE.search(trans))
+            has_i_we_you_en = bool(re.search(r"\b(?:I|we|me|us|you)\b", trans))
+            tok_by_pos = {(t.idx, t.idx + len(t.text)): t for t in doc}
+
+            out: List[list] = []
+            for sp in spans:
+                s, e, lemma = sp[0], sp[1], sp[2]
+                kind = sp[3] if len(sp) > 3 else "v"
+                is_base = len(sp) > 4 and bool(sp[4])
+                surf = text[s:e]
+                wl = surf.lower()
+                tok = tok_by_pos.get((s, e))
+                cue: Optional[str] = None
+
+                if kind == "v" and not is_base and tok is not None:
+                    pers = tok.morph.get("Person")
+                    num = tok.morph.get("Number")
+                    if "2" in pers and "Sing" in num:
+                        cue = "2s"
+                    elif "2" in pers and "Plur" in num:
+                        cue = "2p"
+
+                elif kind == "p" and tok is not None:
+                    # French past participle agreement when gender/number isn't clear in English (e.g. "m'a séduite", "je suis allée", "elles sont venues")
+                    gen = tok.morph.get("Gender")
+                    num = tok.morph.get("Number")
+                    if "Fem" in gen and (has_i_we_you_en or has_they_en):
+                        cue = "fp" if "Plur" in num else "f"
+                    elif "Masc" in gen and "Plur" in num and has_they_en:
+                        cue = "mp"
+
+                elif kind == "r":
+                    if wl in FR_2SG_PRONS:
+                        cue = "2s"
+                    elif wl in FR_2PL_PRONS:
+                        cue = "2p"
+                    elif wl == "ils" and has_they_en:
+                        cue = "mp"
+                    elif wl == "elles" and has_they_en:
+                        cue = "fp"
+                    elif wl == "eux" and has_they_en:
+                        cue = "mp"
+
+                out.append(set_span_cue(sp, cue))
+            results.append(out)
+        return results
+
+
 def process_corpus(corpus_id: str, taggers: dict, dry_run: bool = False) -> Tuple[str, int, Counter]:
     corpus_dir = DATA_DIR / corpus_id
     manifest = json.loads((corpus_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -869,6 +944,8 @@ def process_corpus(corpus_id: str, taggers: dict, dry_run: bool = False) -> Tupl
             taggers[lang] = SpanishCueTagger()
         elif lang == "de":
             taggers[lang] = GermanCueTagger()
+        elif lang == "fr":
+            taggers[lang] = FrenchCueTagger()
     tagger = taggers[lang]
 
     for book in manifest["books"]:
@@ -876,7 +953,7 @@ def process_corpus(corpus_id: str, taggers: dict, dry_run: bool = False) -> Tupl
         entries = json.loads(chunk_path.read_text(encoding="utf-8"))
         changed = False
 
-        if lang == "de":
+        if lang in ("de", "fr"):
             all_new = tagger.tag_batch(entries)
             for entry, new_m in zip(entries, all_new):
                 if new_m != entry["m"]:

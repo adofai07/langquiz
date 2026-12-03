@@ -1,0 +1,309 @@
+{
+  "id": "fr-verne-80days",
+  "language": "fr",
+  "title": "Le Tour du monde en quatre-vingts jours",
+  "subtitle": "Jules Verne · Around the World in Eighty Days",
+  "translationSource": "80 DAYS → EN",
+  "unit": "sentence",
+  "totalVerses": 3912,
+  "quizVerses": 3909,
+  "totalVerbs": 8579,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · I",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 68
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · II",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 61
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · III",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 109
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · IV",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 82
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · V",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 54
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · VI",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 80
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · VII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 55
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · VIII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 76
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · IX",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 104
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · X",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 63
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XI",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 153
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 131
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XIII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 147
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XIV",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 104
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XV",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 125
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XVI",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 108
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XVII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 118
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XVIII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 95
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XIX",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 147
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XX",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 130
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXI",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 174
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 103
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXIII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 98
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXIV",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 99
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXV",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 125
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXVI",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 82
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXVII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 69
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXVIII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 162
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXIX",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 142
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXX",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 171
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXXI",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 115
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXXII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 69
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXXIII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 169
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXXIV",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 70
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXXV",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 119
+    },
+    {
+      "index": 35,
+      "id": "ch36",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXXVI",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/36_ch36.json",
+      "verseCount": 73
+    },
+    {
+      "index": 36,
+      "id": "ch37",
+      "nativeName": "Le Tour du monde en quatre-vingts jours · XXXVII",
+      "enName": "Around the World in Eighty Days",
+      "chunkFile": "chunks/37_ch37.json",
+      "verseCount": 62
+    }
+  ]
+}

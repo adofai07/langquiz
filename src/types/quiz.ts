@@ -1,4 +1,4 @@
-export type LanguageCode = 'pl' | 'de' | 'cs' | 'es';
+export type LanguageCode = 'pl' | 'de' | 'cs' | 'es' | 'fr';
 
 export interface LanguageOption {
   code: LanguageCode;
