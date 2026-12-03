@@ -1,4 +1,4 @@
-const CACHE_NAME = 'verba-cache-v1';
+const CACHE_NAME = 'verba-cache-v3';
 const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

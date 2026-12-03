@@ -1,7 +1,7 @@
 import React from 'react';
 import type { CorpusOption, LanguageOption } from '../types/quiz';
 
-export type AppViewMode = 'quiz' | 'study';
+export type AppViewMode = 'quiz' | 'study' | 'words';
 
 interface HeaderProps {
   language: LanguageOption;
@@ -63,6 +63,15 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onChangeViewMode('study')}
           >
             Study
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="mode-toggle-btn"
+            aria-selected={viewMode === 'words'}
+            onClick={() => onChangeViewMode('words')}
+          >
+            Words
           </button>
         </div>
 

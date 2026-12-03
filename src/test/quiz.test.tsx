@@ -31,6 +31,16 @@ import { Header } from '../components/Header';
 import { QuizCard } from '../components/QuizCard';
 import { SettingsDrawer } from '../components/SettingsDrawer';
 import { StudyView } from '../components/StudyView';
+import { WordsView } from '../components/WordsView';
+import {
+  cellMatchesSurface,
+  clearDictionaryCache,
+  expandEntryToTables,
+  foldSearchText,
+  resolveEntryPosDisplay,
+  resolveNounGenderTone,
+  searchDictionary,
+} from '../services/dictionaryLoader';
 import { getCorpusOption, getLanguageOption, LANGUAGES } from '../config/catalog';
 import { GRAMMAR_GUIDES } from '../data/grammarGuides';
 import { DEFAULT_SETTINGS, DEFAULT_WORD_FORMS } from '../hooks/usePersistedSettings';
@@ -1116,11 +1126,15 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
 
     const quizTab = screen.getByRole('tab', { name: 'Quiz' });
     const studyTab = screen.getByRole('tab', { name: 'Study' });
+    const wordsTab = screen.getByRole('tab', { name: 'Words' });
     expect(quizTab).toHaveAttribute('aria-selected', 'true');
     expect(studyTab).toHaveAttribute('aria-selected', 'false');
+    expect(wordsTab).toHaveAttribute('aria-selected', 'false');
 
     fireEvent.click(studyTab);
     expect(onChangeMode).toHaveBeenCalledWith('study');
+    fireEvent.click(wordsTab);
+    expect(onChangeMode).toHaveBeenCalledWith('words');
 
     // StudyView renders full verb + non-verb grammar tables across all 4 languages
     for (const lang of LANGUAGES) {
@@ -1155,3 +1169,380 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Words Dictionary & Paradigm Expansion', () => {
+  it('expands compact paradigms accurately across PL, CS, DE, and ES', () => {
+    // Polish: móc distinguishes mogłem (past 1sg agl) vs mógł (3sg) vs mógłbym (conditional)
+    const plMoc = expandEntryToTables('pl', 'móc', {
+      k: 'v',
+      t: 'impf.',
+      pr: ['mogę', 'możesz', 'może', 'możemy', 'możecie', 'mogą'],
+      pa: ['mógł', 'mogł', 'mogła', 'mogło', 'mogli', 'mogły'],
+      im: ['móż', 'móżmy', 'móżcie'],
+      pt: ['mogący', '', 'mogąc', '', 'możono', 'możenie'],
+    });
+    const plPast = plMoc.find((t) => t.title === 'Past Tense')!;
+    const plCond = plMoc.find((t) => t.title === 'Conditional')!;
+    const plFut = plMoc.find((t) => t.title.startsWith('Compound Future'))!;
+    expect(plPast.rows[0][1]).toBe('mogłem');
+    expect(plPast.rows[2][1]).toBe('mógł');
+    expect(plCond.rows[0][1]).toBe('mógłbym');
+    expect(plFut.rows[4][1]).toBe('będziecie móc');
+    expect(plFut.rows[4][2]).toBe('będziecie mogli / mogły');
+
+    // Czech: chtít expands Past including formal vykání & Conditional
+    const csChtit = expandEntryToTables('cs', 'chtít', {
+      k: 'v',
+      t: 'impf.',
+      pr: ['chci', 'chceš', 'chce', 'chceme', 'chcete', 'chtějí'],
+      pa: ['chtěl', 'chtěla', 'chtělo', 'chtěli', 'chtěly'],
+      im: ['chtěj', 'chtějme', 'chtějte'],
+      pt: ['chtěn', 'chtěna', 'chtěno', 'chtějící', 'chtě', ''],
+    });
+    const csPast = csChtit.find((t) => t.title === 'Past Tense')!;
+    expect(csPast.rows[0][1]).toBe('chtěl jsem');
+    expect(csPast.rows[3][1]).toBe('chtěl jste');
+    const csCond = csChtit.find((t) => t.title === 'Conditional')!;
+    expect(csCond.rows[0][1]).toBe('chtěl bych');
+
+    // German: Kind (with article + modern/archaic dative) & gut (weak/mixed/strong + comparison)
+    const deKind = expandEntryToTables('de', 'Kind', {
+      k: 'n',
+      t: 'das · n.',
+      s: ['Kind', 'Kind', 'Kind / Kinde', 'Kindes'],
+      p: ['Kinder', 'Kinder', 'Kindern', 'Kinder'],
+    });
+    expect(deKind[0].rows[0]).toEqual(['Nominative', 'das Kind', 'die Kinder']);
+    expect(deKind[0].rows[2]).toEqual(['Dative', 'dem Kind / Kinde', 'den Kindern']);
+
+    const deGut = expandEntryToTables('de', 'gut', {
+      k: 'a',
+      st: 'gut',
+      cmp: ['besser', 'am besten'],
+    });
+    expect(deGut.map((t) => t.title)).toContain('Weak Declension (after der / die / das)');
+    expect(deGut.map((t) => t.title)).toContain('Strong Declension (no article)');
+    const deCmp = deGut.find((t) => t.title === 'Comparison')!;
+    expect(deCmp.rows[0]).toEqual(['gut', 'besser', 'am besten']);
+
+    // Spanish: querer derives -se imperfect subjunctive, negative commands, and 4 participle forms
+    const esQuerer = expandEntryToTables('es', 'querer', {
+      k: 'v',
+      t: 'irreg.',
+      pr: ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'],
+      pt: ['quise', 'quisiste', 'quiso', 'quisimos', 'quisisteis', 'quisieron'],
+      ip: ['quería', 'querías', 'quería', 'queríamos', 'queríais', 'querían'],
+      fu: ['querré', 'querrás', 'querrá', 'querremos', 'querréis', 'querrán'],
+      co: ['querría', 'querrías', 'querría', 'querríamos', 'querríais', 'querrían'],
+      sp: ['quiera', 'quieras', 'quiera', 'queramos', 'queráis', 'quieran'],
+      si: ['quisiera', 'quisieras', 'quisiera', 'quisiéramos', 'quisierais', 'quisieran'],
+      im: ['quiere', 'quiera', 'quered', 'quieran'],
+      ex: ['queriendo', 'querido'],
+    });
+    const esSubj = esSubjFind(esQuerer);
+    expect(esSubj.rows[0][3]).toBe('quisiese');
+    expect(esSubj.rows[3][3]).toBe('quisiésemos');
+    const esImp = esQuerer.find((t) => t.title === 'Imperative')!;
+    expect(esImp.rows[0]).toEqual(['tú', 'quiere', 'no quieras']);
+    const esNonFin = esQuerer.find((t) => t.title === 'Non-finite Forms')!;
+    expect(esNonFin.rows[2][1]).toBe('querido / querida / queridos / queridas');
+
+    // Smart cell highlighting: diacritic-free, slash variants, compounds, no auxiliary false hits
+    expect(foldSearchText('Chciałem')).toBe('chcialem');
+    expect(cellMatchesSurface('chciałem', 'chcialem')).toBe(true);
+    expect(cellMatchesSurface('dem Kind / Kinde', 'Kinde')).toBe(true);
+    expect(cellMatchesSurface('chtěl jsem', 'chtel')).toBe(true);
+    expect(cellMatchesSurface('chtěl jsem', 'jsem')).toBe(false);
+    expect(cellMatchesSurface('jsem', 'jsem')).toBe(true);
+  });
+
+  it('supports reverse inflected-form search, English gloss search, and post-check Quiz chip lookup', async () => {
+    clearDictionaryCache();
+    const mockIndex = [
+      ['chcieć', 'v', 'to want', 'c', 'impf.'],
+      ['dziecko', 'n', 'child', 'd', 'n.'],
+    ];
+    const mockEntriesC = {
+      'chcieć|v': {
+        k: 'v',
+        t: 'impf.',
+        pr: ['chcę', 'chcesz', 'chce', 'chcemy', 'chcecie', 'chcą'],
+        pa: ['chciał', 'chciał', 'chciała', 'chciało', 'chcieli', 'chciały'],
+        im: ['chciej', 'chciejmy', 'chciejcie'],
+        pt: ['chcący', 'chciany', 'chcąc', '', 'chciano', 'chcenie'],
+      },
+    };
+    const mockEntriesD = {
+      'dziecko|n': {
+        k: 'n',
+        t: 'n.',
+        s: ['dziecko', 'dziecka', 'dziecku', 'dziecko', 'dzieckiem', 'dziecku', 'dziecko'],
+        p: ['dzieci', 'dzieci', 'dzieciom', 'dzieci', 'dziećmi', 'dzieciach', 'dzieci'],
+      },
+    };
+    const mockRevC = { chcialem: ['chcieć|v'] };
+    const mockRevD = { dzieciom: ['dziecko|n'] };
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      const json = (data: unknown) =>
+        new Response(JSON.stringify(data), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      if (url.endsWith('/data/dict/pl/index.json')) return json(mockIndex);
+      if (url.endsWith('/data/dict/pl/entries/c.json')) return json(mockEntriesC);
+      if (url.endsWith('/data/dict/pl/entries/d.json')) return json(mockEntriesD);
+      if (url.endsWith('/data/dict/pl/rev/c.json')) return json(mockRevC);
+      if (url.endsWith('/data/dict/pl/rev/d.json')) return json(mockRevD);
+      return json({});
+    });
+
+    try {
+      // Reverse lookup via diacritic-free inflected form
+      const inflectedHits = await searchDictionary('pl', 'chcialem');
+      expect(inflectedHits[0]).toMatchObject({
+        lemma: 'chcieć',
+        kind: 'v',
+        matchType: 'inflected',
+        matchedForm: 'chcialem',
+      });
+
+      // English gloss lookup
+      const glossHits = await searchDictionary('pl', 'child');
+      expect(glossHits[0]).toMatchObject({ lemma: 'dziecko', kind: 'n', matchType: 'gloss' });
+
+      // WordsView renders full paradigm & highlights matched inflected form when jumped from Quiz
+      const onBack = vi.fn();
+      const { container } = render(
+        <WordsView
+          language={getLanguageOption('pl')}
+          lookupTarget={{ lemma: 'chcieć', kind: 'v', highlightForm: 'Chciałem', nonce: 1 }}
+          onBackToQuiz={onBack}
+        />
+      );
+
+      await waitFor(() => {
+        expect(screen.getByRole('heading', { name: 'chcieć' })).toBeInTheDocument();
+      });
+      const highlighted = container.querySelector('td.dict-cell--match');
+      expect(highlighted).not.toBeNull();
+      expect(highlighted?.textContent).toBe('chciałem');
+
+      // QuizCard lemma chip only invokes onLookupWord AFTER checking/revealing
+      const onLookupWord = vi.fn();
+      const q: QuizQuestion = {
+        ...GENESIS_3_13,
+        original: 'Chciałem go wziąć.',
+        blanks: [{ index: 0, start: 0, end: 8, answer: 'Chciałem', lemma: 'chcieć', kind: 'v', cue: 'm' }],
+      };
+      render(
+        <QuizCard
+          question={q}
+          languageCode="pl"
+          alphabet={POLISH_ALPHABET}
+          diacritics={['ą', 'ć', 'ę', 'ł', 'ń', 'ó', 'ś', 'ź', 'ż']}
+          diacriticMode="strict"
+          wordForms={DEFAULT_WORD_FORMS}
+          onComplete={vi.fn()}
+          onNext={vi.fn()}
+          onLookupWord={onLookupWord}
+        />
+      );
+
+      const chip = screen.getByRole('button', { name: /01\s*chcieć/i });
+      fireEvent.click(chip);
+      expect(onLookupWord).not.toHaveBeenCalled();
+
+      fireEvent.click(screen.getByRole('button', { name: /Reveal/i }));
+      fireEvent.click(screen.getByRole('button', { name: /01\s*chcieć/i }));
+      expect(onLookupWord).toHaveBeenCalledWith('chcieć', 'v', 'Chciałem');
+    } finally {
+      fetchSpy.mockRestore();
+      clearDictionaryCache();
+    }
+  });
+
+  it('maps noun genders and masculine subtypes to distinct accent tones and updates WordsView data-gender', async () => {
+    expect(resolveNounGenderTone('n', 'm.inan.')).toBe('m-inan');
+    expect(resolveNounGenderTone('n', 'm.anim.')).toBe('m-anim');
+    expect(resolveNounGenderTone('n', 'm.pers.')).toBe('m-pers');
+    expect(resolveNounGenderTone('n', 'der · m.')).toBe('m');
+    expect(resolveNounGenderTone('n', 'el · m.')).toBe('m');
+    expect(resolveNounGenderTone('n', 'n.')).toBe('n');
+    expect(resolveNounGenderTone('n', 'das · n.')).toBe('n');
+    expect(resolveNounGenderTone('n', 'f.')).toBe('f');
+    expect(resolveNounGenderTone('n', 'die · f.')).toBe('f');
+    expect(resolveNounGenderTone('n', 'la · f.')).toBe('f');
+    expect(resolveNounGenderTone('n', 'el/la')).toBeNull();
+    expect(resolveNounGenderTone('v', 'impf.')).toBeNull();
+    expect(resolveNounGenderTone('a', 'adj.')).toBeNull();
+
+    clearDictionaryCache();
+    const mockIndex = [
+      ['dom', 'n', 'house', 'd', 'm.inan.'],
+      ['pies', 'n', 'dog', 'p', 'm.anim.'],
+      ['człowiek', 'n', 'human', 'c', 'm.pers.'],
+      ['dziecko', 'n', 'child', 'd', 'n.'],
+      ['kobieta', 'n', 'woman', 'k', 'f.'],
+      ['chcieć', 'v', 'to want', 'c', 'impf.'],
+    ];
+    const shardMap: Record<string, unknown> = {
+      '/data/dict/pl/index.json': mockIndex,
+      '/data/dict/pl/entries/d.json': {
+        'dom|n': { k: 'n', t: 'm.inan.', s: ['dom', 'domu', 'domowi', 'dom', 'domem', 'domu', 'domie'], p: ['domy', 'domów', 'domom', 'domy', 'domami', 'domach', 'domy'] },
+        'dziecko|n': { k: 'n', t: 'n.', s: ['dziecko', 'dziecka', 'dziecku', 'dziecko', 'dzieckiem', 'dziecku', 'dziecko'], p: ['dzieci', 'dzieci', 'dzieciom', 'dzieci', 'dziećmi', 'dzieciach', 'dzieci'] },
+      },
+      '/data/dict/pl/entries/p.json': {
+        'pies|n': { k: 'n', t: 'm.anim.', s: ['pies', 'psa', 'psu', 'psa', 'psem', 'psie', 'psie'], p: ['psy', 'psów', 'psom', 'psy', 'psami', 'psach', 'psy'] },
+      },
+      '/data/dict/pl/entries/c.json': {
+        'człowiek|n': { k: 'n', t: 'm.pers.', s: ['człowiek', 'człowieka', 'człowiekowi', 'człowieka', 'człowiekiem', 'człowieku', 'człowieku'], p: ['ludzie', 'ludzi', 'ludziom', 'ludzi', 'ludźmi', 'ludziach', 'ludzie'] },
+        'chcieć|v': { k: 'v', t: 'impf.', pr: ['chcę', 'chcesz', 'chce', 'chcemy', 'chcecie', 'chcą'], pa: ['chciał', 'chciał', 'chciała', 'chciało', 'chcieli', 'chciały'], im: ['chciej', 'chciejmy', 'chciejcie'], pt: ['chcący', 'chciany', 'chcąc', '', 'chciano', 'chcenie'] },
+      },
+      '/data/dict/pl/entries/k.json': {
+        'kobieta|n': { k: 'n', t: 'f.', s: ['kobieta', 'kobiety', 'kobiecie', 'kobietę', 'kobietą', 'kobiecie', 'kobieto'], p: ['kobiety', 'kobiet', 'kobietom', 'kobiety', 'kobietami', 'kobietach', 'kobiety'] },
+      },
+    };
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      return new Response(JSON.stringify(shardMap[url] ?? {}), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    });
+
+    try {
+      const onGender = vi.fn();
+      const { container } = render(
+        <WordsView
+          language={getLanguageOption('pl')}
+          onActiveGenderChange={onGender}
+          onBackToQuiz={vi.fn()}
+        />
+      );
+      const section = container.querySelector('.words-view')!;
+
+      // Masculine inanimate (dom) -> m-inan (dark blue)
+      fireEvent.click(screen.getByRole('button', { name: /dom\s*N/i }));
+      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'm-inan'));
+      expect(onGender).toHaveBeenLastCalledWith('m-inan');
+
+      // Masculine animate (pies) -> m-anim (light blue)
+      fireEvent.click(screen.getByRole('button', { name: /pies\s*N/i }));
+      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'm-anim'));
+      expect(onGender).toHaveBeenLastCalledWith('m-anim');
+
+      // Masculine personal (człowiek) -> m-pers (royal blue)
+      fireEvent.click(screen.getByRole('button', { name: /człowiek\s*N/i }));
+      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'm-pers'));
+      expect(onGender).toHaveBeenLastCalledWith('m-pers');
+
+      // Neuter (dziecko) -> n (green)
+      fireEvent.click(screen.getByRole('button', { name: /dziecko\s*N/i }));
+      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'n'));
+      expect(onGender).toHaveBeenLastCalledWith('n');
+
+      // Feminine (kobieta) -> f (red)
+      fireEvent.click(screen.getByRole('button', { name: /kobieta\s*N/i }));
+      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'f'));
+      expect(onGender).toHaveBeenLastCalledWith('f');
+
+      // Verb (chcieć) -> resets data-gender
+      fireEvent.click(screen.getByRole('button', { name: /chcieć\s*V/i }));
+      await waitFor(() => expect(section).not.toHaveAttribute('data-gender'));
+      expect(onGender).toHaveBeenLastCalledWith(null);
+
+      // Number shortcut keys type diacritics directly into the Words search box (4 -> ł, 2 -> ć)
+      const searchBox = screen.getByRole('searchbox', { name: /Search Polish dictionary/i }) as HTMLInputElement;
+      expect(screen.getByRole('button', { name: /Insert ł \(key 4\)/i })).toBeInTheDocument();
+      fireEvent.change(searchBox, { target: { value: 'chcia' } });
+      searchBox.setSelectionRange(5, 5);
+      fireEvent.keyDown(searchBox, { key: '4' });
+      expect(searchBox.value).toBe('chciał');
+      fireEvent.change(searchBox, { target: { value: 'chcie' } });
+      searchBox.setSelectionRange(5, 5);
+      fireEvent.keyDown(searchBox, { key: '2' });
+      expect(searchBox.value).toBe('chcieć');
+    } finally {
+      fetchSpy.mockRestore();
+      clearDictionaryCache();
+    }
+  });
+
+  it('supports invariable function words (tylko), gradable adverbs (dobrze), and prepositions (przez / in)', async () => {
+    expect(resolveEntryPosDisplay('b', 'adv.')).toEqual({ label: 'Adverb', shortTag: 'ADV' });
+    expect(resolveEntryPosDisplay('x', 'conj. / particle')).toEqual({ label: 'Conj. / Particle', shortTag: 'CONJ' });
+    expect(resolveEntryPosDisplay('x', 'prep. · + Acc.')).toEqual({ label: 'Preposition', shortTag: 'PREP' });
+    expect(resolveEntryPosDisplay('x', 'particle')).toEqual({ label: 'Particle', shortTag: 'PART' });
+    expect(resolveEntryPosDisplay('x', 'num.')).toEqual({ label: 'Numeral', shortTag: 'NUM' });
+
+    const plDobrze = expandEntryToTables('pl', 'dobrze', {
+      k: 'b',
+      cmp: ['lepiej', 'najlepiej'],
+      t: 'adv.',
+    });
+    expect(plDobrze[0].title).toBe('Comparison');
+    expect(plDobrze[0].rows[0]).toEqual(['dobrze', 'lepiej', 'najlepiej']);
+
+    const plPrzez = expandEntryToTables('pl', 'przez', {
+      k: 'x',
+      inv: 1,
+      gov: ['Acc.'],
+      var: ['przeze'],
+      t: 'prep. · + Acc.',
+    });
+    expect(plPrzez[0].title).toBe('Usage & Variants');
+    expect(plPrzez[0].rows).toEqual([
+      ['Governed case(s)', 'Acc.'],
+      ['Variants / contractions', 'przeze'],
+    ]);
+
+    const plTylko = expandEntryToTables('pl', 'tylko', {
+      k: 'x',
+      inv: 1,
+      t: 'conj. / particle',
+    });
+    expect(plTylko).toEqual([]);
+
+    clearDictionaryCache();
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      const json = (data: unknown) =>
+        new Response(JSON.stringify(data), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      if (url.endsWith('/data/dict/pl/index.json')) {
+        return json([['tylko', 'x', 'only, just; but', 't', 'conj. / particle']]);
+      }
+      if (url.endsWith('/data/dict/pl/entries/t.json')) {
+        return json({ 'tylko|x': { k: 'x', inv: 1, t: 'conj. / particle' } });
+      }
+      return json({});
+    });
+
+    try {
+      render(
+        <WordsView
+          language={getLanguageOption('pl')}
+          lookupTarget={{ lemma: 'tylko', kind: 'x', nonce: 1 }}
+          onBackToQuiz={vi.fn()}
+        />
+      );
+      await waitFor(() => {
+        expect(screen.getByRole('heading', { name: 'tylko' })).toBeInTheDocument();
+      });
+      expect(screen.getByText('only, just; but')).toBeInTheDocument();
+      expect(screen.getByText(/does not change form for case, gender, number, or tense/i)).toBeInTheDocument();
+    } finally {
+      fetchSpy.mockRestore();
+      clearDictionaryCache();
+    }
+  });
+});
+
+function esSubjFind(tables: ReturnType<typeof expandEntryToTables>) {
+  return tables.find((t) => t.title === 'Subjunctive')!;
+}

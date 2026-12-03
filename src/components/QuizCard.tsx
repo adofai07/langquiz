@@ -16,6 +16,7 @@ import {
   type LanguageCode,
   type QuizContextItem,
   type QuizQuestion,
+  type WordFormKind,
 } from '../types/quiz';
 import { PolishKeyboardBar } from './PolishKeyboardBar';
 
@@ -34,6 +35,7 @@ interface QuizCardProps {
   isActive?: boolean;
   onComplete: (allCorrect: boolean) => void;
   onNext: () => void;
+  onLookupWord?: (lemma: string, kind: WordFormKind, surface?: string) => void;
 }
 
 type RoundPhase = 'answering' | 'checked' | 'revealed';
@@ -58,6 +60,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
   isActive = true,
   onComplete,
   onNext,
+  onLookupWord,
 }) => {
   const [inputs, setInputs] = useState<string[]>(() => question.blanks.map(() => ''));
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -554,18 +557,28 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                 const cue = showGrammarCues
                   ? resolveBlankCue(blank, question, languageCode)
                   : null;
-                const chipTitle = [kindMeta?.label, cue?.title].filter(Boolean).join(' · ') || undefined;
+                const canLookup = phase !== 'answering' && Boolean(onLookupWord);
+                const chipTitle =
+                  [
+                    kindMeta?.label,
+                    cue?.title,
+                    canLookup ? 'Inspect all forms in Words' : undefined,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ') || undefined;
 
                 return (
                   <li key={`${blank.start}-${idx}`}>
                     <button
                       type="button"
-                      className={`verb-chip${statusClass}`}
+                      className={`verb-chip${statusClass}${canLookup ? ' verb-chip--lookup' : ''}`}
                       title={chipTitle}
                       onClick={() => {
                         if (phase === 'answering') {
                           setActiveIndex(idx);
                           inputRefs.current[idx]?.focus();
+                        } else if (onLookupWord) {
+                          onLookupWord(blank.lemma, blank.kind, blank.answer);
                         }
                       }}
                     >
@@ -590,6 +603,11 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                       {showKindTags && kindMeta && (
                         <span className="verb-chip-kind tabular" aria-label={kindMeta.label}>
                           {kindMeta.shortTag}
+                        </span>
+                      )}
+                      {canLookup && (
+                        <span className="verb-chip-lookup-arrow" aria-hidden="true">
+                          ↗
                         </span>
                       )}
                     </button>
@@ -686,7 +704,9 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                   ? `Correct — ${correctCount} / ${totalBlanks}`
                   : `${correctCount} / ${totalBlanks} correct`}
             </span>
-            <span className="feedback-hint">Press Enter for next</span>
+            <span className="feedback-hint">
+              {onLookupWord ? 'Click a word for all forms · Enter for next' : 'Press Enter for next'}
+            </span>
           </div>
         )}
       </div>

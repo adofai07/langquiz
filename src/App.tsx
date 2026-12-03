@@ -3,6 +3,7 @@ import { Header, type AppViewMode } from './components/Header';
 import { QuizCard } from './components/QuizCard';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { StudyView } from './components/StudyView';
+import { WordsView, type WordsLookupTarget } from './components/WordsView';
 import { buildFontVariationSettings, clampAxisWeight } from './config/alloAxes';
 import { getCorpusOption, getLanguageOption } from './config/catalog';
 import { usePersistedSettings } from './hooks/usePersistedSettings';
@@ -14,7 +15,8 @@ import {
   matchesVerseRange,
   pickRandomQuestion,
 } from './services/corpusLoader';
-import type { CorpusManifest, QuizQuestion, ThemeMode } from './types/quiz';
+import type { NounGenderTone } from './services/dictionaryLoader';
+import type { CorpusManifest, QuizQuestion, ThemeMode, WordFormKind } from './types/quiz';
 
 function getSystemDark(): boolean {
   return (
@@ -39,6 +41,9 @@ export const App: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<AppViewMode>('quiz');
+  const [wordsVisited, setWordsVisited] = useState<boolean>(false);
+  const [wordsTarget, setWordsTarget] = useState<WordsLookupTarget | null>(null);
+  const [wordsGender, setWordsGender] = useState<NounGenderTone | null>(null);
   const [solvedCount, setSolvedCount] = useState<number>(0);
   const [attemptedCount, setAttemptedCount] = useState<number>(0);
   const recentIdsRef = useRef<Set<string>>(new Set());
@@ -310,6 +315,34 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  const handleChangeViewMode = useCallback((mode: AppViewMode) => {
+    if (mode === 'words') {
+      setWordsVisited(true);
+      setWordsTarget(null);
+    }
+    setViewMode(mode);
+  }, []);
+
+  const handleLookupWord = useCallback(
+    (lemma: string, kind: WordFormKind, surface?: string) => {
+      setWordsVisited(true);
+      setWordsTarget((prev) => ({
+        lemma,
+        kind,
+        highlightForm: surface,
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
+      setViewMode('words');
+    },
+    []
+  );
+
+  // Clear pending dictionary lookup jump when changing active language
+  useEffect(() => {
+    setWordsTarget(null);
+    setWordsGender(null);
+  }, [settings.language]);
+
   const handleToggleTheme = useCallback(() => {
     setSettings((prev) => {
       const currentlyDark = resolveTheme(prev.theme, systemDark) === 'dark';
@@ -343,8 +376,10 @@ export const App: React.FC = () => {
     fontOpticalSizing: settings.fontAxes.opszAuto ? 'auto' : 'none',
   };
 
+  const activeGenderAccent = viewMode === 'words' && wordsGender ? wordsGender : undefined;
+
   return (
-    <div className="app-shell" style={shellFontStyle}>
+    <div className="app-shell" data-gender={activeGenderAccent} style={shellFontStyle}>
       <Header
         language={language}
         corpus={corpus}
@@ -353,12 +388,16 @@ export const App: React.FC = () => {
         attemptedCount={attemptedCount}
         resolvedTheme={resolvedTheme}
         settingsOpen={settingsOpen}
-        onChangeViewMode={setViewMode}
+        onChangeViewMode={handleChangeViewMode}
         onToggleTheme={handleToggleTheme}
         onToggleSettings={() => setSettingsOpen((v) => !v)}
       />
 
-      <main className={`main-stage${viewMode === 'study' ? ' main-stage--study' : ''}`}>
+      <main
+        className={`main-stage${
+          viewMode === 'study' || viewMode === 'words' ? ' main-stage--study' : ''
+        }`}
+      >
         <div className={viewMode === 'quiz' ? 'stage-pane' : 'stage-hidden'}>
           {loading && !question ? (
             <div className="status-panel">
@@ -387,12 +426,25 @@ export const App: React.FC = () => {
               isActive={viewMode === 'quiz' && !settingsOpen}
               onComplete={handleComplete}
               onNext={fetchNextQuestion}
+              onLookupWord={handleLookupWord}
             />
           ) : null}
         </div>
 
         {viewMode === 'study' && (
           <StudyView language={language} onBackToQuiz={() => setViewMode('quiz')} />
+        )}
+
+        {wordsVisited && (
+          <div className={viewMode === 'words' ? 'stage-pane' : 'stage-hidden'}>
+            <WordsView
+              language={language}
+              lookupTarget={wordsTarget}
+              isActive={viewMode === 'words' && !settingsOpen}
+              onActiveGenderChange={setWordsGender}
+              onBackToQuiz={() => setViewMode('quiz')}
+            />
+          </div>
         )}
       </main>
 
