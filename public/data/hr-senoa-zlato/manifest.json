@@ -1,0 +1,229 @@
+{
+  "id": "hr-senoa-zlato",
+  "language": "hr",
+  "title": "Zlatarevo zlato",
+  "subtitle": "August Šenoa · The Goldsmith's Gold",
+  "translationSource": "ŠENOA → EN",
+  "unit": "sentence",
+  "totalVerses": 5340,
+  "quizVerses": 5331,
+  "totalVerbs": 13949,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Zlatarevo zlato · I",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 163
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Zlatarevo zlato · II",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 198
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Zlatarevo zlato · III",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 176
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Zlatarevo zlato · IV",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 118
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Zlatarevo zlato · V",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 332
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Zlatarevo zlato · VI",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 293
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Zlatarevo zlato · VII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 295
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Zlatarevo zlato · VIII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 307
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Zlatarevo zlato · IX (1)",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 200
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Zlatarevo zlato · IX (2)",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 198
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Zlatarevo zlato · X",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 278
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Zlatarevo zlato · XI",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 312
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Zlatarevo zlato · XII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 128
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Zlatarevo zlato · XIII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 252
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Zlatarevo zlato · XIV",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 245
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Zlatarevo zlato · XV",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 123
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Zlatarevo zlato · XVI",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 243
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Zlatarevo zlato · XVII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 280
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Zlatarevo zlato · XVIII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 173
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Zlatarevo zlato · XIX",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 169
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Zlatarevo zlato · XX",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 131
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Zlatarevo zlato · XXI",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 229
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Zlatarevo zlato · XXII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 132
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Zlatarevo zlato · XXIII",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 130
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Zlatarevo zlato · XXIV",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 66
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Zlatarevo zlato · XXV",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 99
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Zlatarevo zlato · XXVI",
+      "enName": "The Goldsmith's Gold",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 70
+    }
+  ]
+}

@@ -1918,4 +1918,690 @@ export const GRAMMAR_GUIDES: Record<LanguageCode, LanguageGrammarGuide> = {
       },
     ],
   },
+
+  hr: {
+    language: 'hr',
+    title: 'Croatian Inflection Reference',
+    subtitle: 'Hrvatski · Verbs, 7 Cases, Clitics, Aspect & Sound Changes',
+    sections: [
+      {
+        num: '01',
+        id: 'present',
+        category: 'verbs',
+        title: 'Present Tense & Verb Classes',
+        nativeTitle: 'Prezent',
+        summary:
+          'Croatian verbs conjugate into four regular present-tense stem vowels (-am, -im, -em, -jem). Subject pronouns are usually omitted because verb endings mark person and number.',
+        tables: [
+          {
+            caption: 'Present Indicative Endings',
+            headers: ['Subject', 'Cue', '-am (čitati)', '-im (raditi)', '-em (pisati)', '-ujem (kupovati)'],
+            rows: [
+              ['ja (1sg)', '—', 'čit**am**', 'rad**im**', 'piš**em**', 'kupuj**em**'],
+              ['ti (2sg inf.)', 'sg.', 'čit**aš**', 'rad**iš**', 'piš**eš**', 'kupuj**eš**'],
+              ['on / ona / ono', '—', 'čit**a**', 'rad**i**', 'piš**e**', 'kupuj**e**'],
+              ['mi (1pl)', '—', 'čit**amo**', 'rad**imo**', 'piš**emo**', 'kupuj**emo**'],
+              ['vi (2pl / formal)', 'pl.', 'čit**ate**', 'rad**ite**', 'piš**ete**', 'kupuj**ete**'],
+              ['oni / one / ona', '—', 'čit**aju**', 'rad**e**', 'piš**u**', 'kupuj**u**'],
+            ],
+          },
+          {
+            caption: 'Recognizing Conjugation Class from the Infinitive',
+            headers: ['Infinitive Pattern', 'Present Class', 'Examples'],
+            rows: [
+              ['**-ati** (default)', '**-am / -aju**', 'čit**ati** (čitam), zn**ati** (znam), gled**ati** (gledam), pit**ati** (pitam)'],
+              ['**-ati** (palatal shift)', '**-em / -u** (s→š, t→ć, k→č, z→ž)', 'pi**s**ati (pi**š**em), ka**z**ati (ka**ž**em), pla**k**ati (pla**č**em)'],
+              ['**-iti / -jeti**', '**-im / -e**', 'rad**iti** (radim), govor**iti** (govorim), vid**jeti** (vidim), vol**jeti** (volim)'],
+              ['**-ovati / -evati / -ivati**', '**-ujem / -uju**', 'kup**ovati** (kupujem), put**ovati** (putujem), vjer**ovati** (vjerujem)'],
+              ['**-nuti / -sti / -ći**', '**-em / -u**', 'kren**uti** (krenem), je**sti** (jedem), mo**ći** (mogu / može), re**ći** (rečem)'],
+            ],
+          },
+        ],
+        notes: [
+          'Notice 3pl endings: **-am → -aju** (*čitaju*), **-im → -e** (*rade*), **-em → -u** (*pišu, kupuju*).',
+          'Negation attaches **ne** separately before the verb (*ne znam, ne radim*), EXCEPT three fused negatives: **nisam** (*ne + sam*), **neću** (*ne + hoću*), and **nemam** (*ne + imam*).',
+        ],
+      },
+      {
+        num: '02',
+        id: 'past',
+        category: 'verbs',
+        title: 'Past Tense, Aorist & Imperfect',
+        nativeTitle: 'Perfekt · Aorist · Imperfekt',
+        summary:
+          'Everyday Croatian forms the past (Perfekt) with the enclitic present of biti (sam/si/je/smo/ste/su) + the gender-agreeing active l-participle. Literary novels and the Bible also use single-word Aorist (completed) and Imperfect (ongoing).',
+        tables: [
+          {
+            caption: 'Perfekt (Active l-Participle + biti Enclitic)',
+            headers: ['Person', 'Masculine', 'Feminine', 'Neuter'],
+            rows: [
+              ['1sg (ja)', 'radi**o** sam', 'radi**la** sam', '—'],
+              ['2sg (ti)', 'radi**o** si', 'radi**la** si', '—'],
+              ['3sg', 'radi**o** je', 'radi**la** je', 'radi**lo** je'],
+              ['1pl (mi)', 'radi**li** smo', 'radi**le** smo', '—'],
+              ['2pl / formal (vi)', 'radi**li** ste', 'radi**le** ste', '—'],
+              ['3pl', 'radi**li** su', 'radi**le** su', 'radi**la** su'],
+            ],
+          },
+          {
+            caption: 'Literary Aorist & Imperfect (Common in Novels & Bible)',
+            headers: ['Person', 'Aorist (vowel stem: čitati)', 'Aorist (cons. stem: reći)', 'Imperfect (biti / raditi)'],
+            rows: [
+              ['1sg', 'čita**h**', 'rek**oh**', 'bija**h** / rađa**h**'],
+              ['2sg', 'čita**—**', 'reč**e**', 'bija**še** / rađa**še**'],
+              ['3sg', 'čita**—**', 'reč**e**', 'bija**še** / rađa**še**'],
+              ['1pl', 'čita**smo**', 'rek**osmo**', 'bija**smo** / rađa**smo**'],
+              ['2pl', 'čita**ste**', 'rek**oste**', 'bija**ste** / rađa**ste**'],
+              ['3pl', 'čita**še**', 'rek**oše**', 'bija**hu** / rađa**hu**'],
+            ],
+          },
+        ],
+        notes: [
+          'In masculine singular past, final **-l** vocalizes to **-o**: *radil → radi**o***, *bil → bi**o***, *rekal → reka**o*** (*htio, došao, išao, mogao*).',
+          'Formal singular **Vi** always uses the **masculine plural** participle even when addressing one person: *Jeste li vidje**li**?* (Wait: with a woman in everyday speech you may hear *bili ste*, strictly standard takes masc. pl. *ste bili*).',
+        ],
+      },
+      {
+        num: '03',
+        id: 'future-cond',
+        category: 'verbs',
+        title: 'Future I, Future II & Conditional',
+        nativeTitle: 'Futur I · Futur II · Kondicional',
+        summary:
+          'Croatian Future I pairs the enclitic of htjeti (ću, ćeš, će, ćemo, ćete, će) with the infinitive. When a -ti infinitive precedes ću, final -i is dropped in Croatian spelling (pisat ću, radit ćeš).',
+        tables: [
+          {
+            caption: 'Future I, Future II & Conditional',
+            headers: ['Person', 'Future I (inf. first / clitic first)', 'Future II (in kad/ako clauses)', 'Conditional (Kondicional I)'],
+            rows: [
+              ['1sg (ja)', 'pisa**t ću** · ja **ću** pisati', '**budem** pisao/la', 'pisao/la **bih**'],
+              ['2sg (ti)', 'pisa**t ćeš** · ti **ćeš** pisati', '**budeš** pisao/la', 'pisao/la **bi**'],
+              ['3sg', 'pisa**t će** · on **će** pisati', '**bude** pisao/la/lo', 'pisao/la/lo **bi**'],
+              ['1pl (mi)', 'pisa**t ćemo** · mi **ćemo** pisati', '**budemo** pisali/le', 'pisali/le **bismo**'],
+              ['2pl / formal (vi)', 'pisa**t ćete** · vi **ćete** pisati', '**budete** pisali/le', 'pisali/le **biste**'],
+              ['3pl', 'pisa**t će** · oni **će** pisati', '**budu** pisali/le/la', 'pisali/le/la **bi**'],
+            ],
+          },
+        ],
+        notes: [
+          'Infinitives ending in **-ći** NEVER drop **-i** before *ću*: **doći ću**, **reći ću**, **ići ćemo**.',
+          'Future II (*budem + l-participle*) is used inside subordinate conditional/time clauses (*ako / kad / čim*): *Kad **budeš došao**, razgovarat ćemo.*',
+          'Standard Croatian strongly prefers the **infinitive** after modal/control verbs (*želim čitati*, *moram ići*, *mogu raditi*).',
+        ],
+      },
+      {
+        num: '04',
+        id: 'imp-part-adv',
+        category: 'verbs',
+        title: 'Imperative, Passive Participle & Verbal Adverbs',
+        nativeTitle: 'Imperativ · Glagolski pridjev trpni · Prilozi',
+        summary:
+          'Imperatives have 2sg, 1pl, and 2pl forms. Passive participles (-n / -t) form the passive voice with biti; invariable verbal adverbs (-ći / -vši) express simultaneous or prior actions.',
+        tables: [
+          {
+            caption: 'Imperative, Passive Participle & Verbal Adverbs (Transgressives)',
+            headers: ['Form', 'Formation', 'Examples'],
+            rows: [
+              ['Imperative (ti / mi / vi)', '-j / -jmo / -jte (after vowel) · -i / -imo / -ite (after cons.)', 'čit**aj** · rad**i** · piš**i** · re**ci** · do**đi** · **budi**'],
+              ['Negative imperative', '**ne** + imperative OR **nemoj(te)** + infinitive', '**Ne** brini! · **Nemoj** ići! · **Nemojte** čekati!'],
+              ['Passive Participle (P)', '-n / -en / -jen / -t (+ gender/number endings)', 'pisa**n** (pisana/o), otvore**n**, rađ**en**, reče**n**, uze**t**'],
+              ['Present Verbal Adverb (T)', '3pl present + **-ći** (imperfective verbs only)', 'rad**eći** ("while working"), id**ući**, čitaj**ući**, govor**eći**'],
+              ['Past Verbal Adverb (T)', 'Past stem + **-(a)vši** (usually perfective)', 'reka**vši** ("having said"), doša**vši**, vidje**vši**, uze**vši**'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '05',
+        id: 'irregulars',
+        category: 'verbs',
+        title: 'Essential Irregular Verbs',
+        nativeTitle: 'Nepravilni glagoli',
+        summary: 'High-frequency Croatian verbs with stem alternations across Present, Past (l-participle), Aorist, and Imperative.',
+        tables: [
+          {
+            caption: 'Core Croatian Verb Paradigms',
+            headers: ['Infinitive', 'Present (1sg / 3sg / 3pl)', 'Past (m. / f. / m.pl.)', 'Aorist (1sg / 3sg)', 'Imperative (2sg)'],
+            rows: [
+              ['biti (to be)', '**sam**·**je**·**su** (perf. **budem**)', '**bio** / bila / bili', '**bih** / **bi**', '**budi**'],
+              ['htjeti (want/fut.)', '**hoću (ću)** · **hoće (će)**', '**htio** / htjela / htjeli', 'htjed**oh** / htjed**e**', '—'],
+              ['moći (can)', '**mogu** · mož**e** · **mogu**', 'mog**ao** / mog**la** / mog**li**', 'mog**oh** / mož**e**', '—'],
+              ['reći (to say)', 'reč**em** · reč**e** · rek**u**', 'rek**ao** / rek**la** / rek**li**', 'rek**oh** / reč**e**', 're**ci**'],
+              ['ići (to go)', 'id**em** · id**e** · id**u**', '**išao** / išla / išli', 'id**oh** / id**e**', 'id**i**'],
+              ['doći (to come)', 'dođ**em** · dođ**e** · dođ**u**', 'doš**ao** / doš**la** / doš**li**', 'dođ**oh** / dođ**e**', 'dođ**i**'],
+              ['otići (to leave)', 'od**em** · od**e** · od**u**', 'otiš**ao** / otiš**la** / otiš**li**', 'otid**oh** / otid**e**', 'od**i**'],
+              ['jesti (to eat)', 'jed**em** · jed**e** · jed**u**', '**jeo** / jela / jeli', 'jed**oh** / jed**e**', 'jed**i**'],
+              ['dati (to give)', 'da**m** · da**—** · da**ju**', 'da**o** / da**la** / da**li**', 'dad**oh** / dad**e**', 'da**j**'],
+              ['uzeti (to take)', 'uzm**em** · uzm**e** · uzm**u**', 'uze**o** / uze**la** / uze**li**', 'uze**h** / uze**—**', 'uzm**i**'],
+              ['vidjeti (to see)', 'vid**im** · vid**i** · vid**e**', 'vid**io** / vid**jela** / vid**jeli**', 'vidj**eh** / vidj**e**', 'vid**i**'],
+              ['smjeti (may/dare)', 'smij**em** · smij**e** · smij**u**', 'sm**io** / sm**jela** / sm**jeli**', 'smj**eh** / smj**e**', '—'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '06',
+        id: 'nouns',
+        category: 'nouns',
+        title: 'Noun Gender, Animacy & 7 Cases',
+        nativeTitle: 'Sklonidba imenica (7 padeža)',
+        summary:
+          'Croatian has no articles and declines nouns across 7 cases (N-G-D-A-V-L-I). Masculine singular Accusative distinguishes animate (Acc = Gen: vidim čovjeka) from inanimate (Acc = Nom: vidim vlak).',
+        tables: [
+          {
+            caption: 'Singular Declension (7 Cases)',
+            headers: ['Case', 'Masc. inan. (vlak)', 'Masc. anim. (čovjek)', 'Fem. -a (kuća)', 'Fem. cons. (noć)', 'Neuter (selo / polje)'],
+            rows: [
+              ['1. Nom', 'vlak', 'čovjek', 'kuć**a**', 'noć', 'sel**o** / polj**e**'],
+              ['2. Gen', 'vlak**a**', 'čovjek**a**', 'kuć**e**', 'noć**i**', 'sel**a** / polj**a**'],
+              ['3. Dat', 'vlak**u**', 'čovjek**u**', 'kuć**i**', 'noć**i**', 'sel**u** / polj**u**'],
+              ['4. Acc', 'vlak (=Nom)', 'čovjek**a** (=Gen)', 'kuć**u**', 'noć', 'sel**o** / polj**e**'],
+              ['5. Voc', 'vlač**e**', 'čovječ**e**', 'kuć**o**', 'noć**i**', 'sel**o** / polj**e**'],
+              ['6. Loc', 'vlak**u**', 'čovjek**u**', 'kuć**i**', 'noć**i**', 'sel**u** / polj**u**'],
+              ['7. Inst', 'vlak**om**', 'čovjek**om**', 'kuć**om**', 'noć**i** / noć**u**', 'sel**om** / polj**em**'],
+            ],
+          },
+          {
+            caption: 'Plural Declension (7 Cases)',
+            headers: ['Case', 'Masc. (vlakovi)', 'Fem. -a (kuće)', 'Fem. cons. (noći)', 'Neuter (sela / polja)'],
+            rows: [
+              ['1. Nom / 5. Voc', 'vlakov**i** (ljud**i**)', 'kuć**e**', 'noć**i**', 'sel**a** / polj**a**'],
+              ['2. Gen', 'vlakov**a** (ljud**i**)', 'kuć**a**', 'noć**i**', 'sel**a** / polj**a**'],
+              ['3. Dat / 6. Loc / 7. Inst', 'vlakov**ima** (ljud**ima**)', 'kuć**ama**', 'noć**ima**', 'sel**ima** / polj**ima**'],
+              ['4. Acc', 'vlakov**e** (ljud**e**)', 'kuć**e**', 'noć**i**', 'sel**a** / polj**a**'],
+            ],
+          },
+        ],
+        notes: [
+          'Notice how **Dative, Locative, and Instrumental Plural** ALWAYS share the exact same ending (**-ima** / **-ama**)!',
+          'Short (monosyllabic) masculine nouns usually insert **-ov-** (hard) or **-ev-** (soft) in the plural: *grad → grad**ovi***, *vlak → vlak**ovi***, *muž → muž**evi***, *kralj → kralj**evi***.',
+          'Irregular plural: **čovjek → ljudi** (Gen. *ljudi*), **dijete → djeca** (collective fem. sg. agreement: *djeca su bila*).',
+        ],
+      },
+      {
+        num: '07',
+        id: 'prepositions',
+        category: 'nouns',
+        title: 'Prepositions by Governed Case',
+        nativeTitle: 'Prijedlozi i padeži',
+        summary:
+          'Every Croatian preposition governs one or two specific cases. Motion-into takes Accusative while static location takes Locative or Instrumental.',
+        tables: [
+          {
+            caption: 'Core Prepositions & Cases',
+            headers: ['Case', 'Prepositions', 'Examples'],
+            rows: [
+              ['**Genitive** (most common!)', '**od, do, iz, bez, kod, zbog, prije, poslije, oko, ispred, iza, ispod, iznad, između, protiv, osim**', '**iz** Zagreba · **bez** kruha · **kod** kuće · **zbog** kiše'],
+              ['**Dative**', '**k / ka, prema, nasuprot, usprkos**', '**k** meni · **prema** moru · **usprkos** svemu'],
+              ['**Accusative** (only)', '**kroz, niz, uz**', '**kroz** šumu · **uz** rijeku'],
+              ['**Locative** (always w/ prep.)', '**o, pri, po** (+ static **u, na**)', '**o** knjizi · **pri** ruci · **u** gradu · **na** stolu'],
+              ['**Acc. (motion) ↔ Loc. (static)**', '**u** (in/into), **na** (on/onto)', 'Idem **u grad** (Acc.) vs. Živim **u gradu** (Loc.)'],
+              ['**Acc. (motion) ↔ Inst. (static)**', '**pred, nad, pod, među, za**', 'Stavi **pod stol** (Acc.) vs. Mačka je **pod stolom** (Inst.)'],
+              ['**Instrumental**', '**s / sa** ("with" — accompany only! Bare Inst. for tools)', '**s** prijateljem · **sa** sestrom · pisati **olovkom** (no *s*!)'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '08',
+        id: 'adjectives',
+        category: 'adj-pron',
+        title: 'Definite vs. Indefinite Adjectives & Comparatives',
+        nativeTitle: 'Pridjevi i stupnjevanje',
+        summary:
+          'Croatian adjectives distinguish Indefinite (predicative / "a new...") from Definite (specific / "the new...") forms in masculine and neuter singular.',
+        tables: [
+          {
+            caption: 'Definite Adjective Declension (novi — new)',
+            headers: ['Case', 'Masc. sg.', 'Neut. sg.', 'Fem. sg.', 'Plural (m. / f. / n.)'],
+            rows: [
+              ['1. Nom', 'nov**i** (indef. nov)', 'nov**o**', 'nov**a**', 'nov**i** / nov**e** / nov**a**'],
+              ['2. Gen', 'nov**og(a)**', 'nov**og(a)**', 'nov**e**', 'nov**ih**'],
+              ['3. Dat / 6. Loc', 'nov**om(e)**', 'nov**om(e)**', 'nov**oj**', 'nov**im(a)**'],
+              ['4. Acc', 'nov**i** / nov**og(a)**', 'nov**o**', 'nov**u**', 'nov**e** / nov**e** / nov**a**'],
+              ['7. Inst', 'nov**im**', 'nov**im**', 'nov**om**', 'nov**im(a)**'],
+            ],
+          },
+          {
+            caption: 'Comparatives & Superlatives (naj- + Comparative)',
+            headers: ['Positive', 'Comparative', 'Superlative'],
+            rows: [
+              ['star / nov (regular -iji)', 'star**iji** / nov**iji**', '**naj**stariji / **naj**noviji'],
+              ['mlad / brz / jak (jotacija -ji)', 'mla**đi** / br**ži** / ja**či**', '**naj**mlađi / **naj**brži / **naj**jači'],
+              ['lijep / lak / mek (-ši)', 'ljep**ši** / lak**ši** / mek**ši**', '**naj**ljepši / **naj**lakši / **naj**mekši'],
+              ['dobar / loš / velik / mali (irreg.)', '**bolji / gori / veći / manji**', '**najbolji / najgori / najveći / najmanji**'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '09',
+        id: 'pronouns',
+        category: 'adj-pron',
+        title: 'Personal, Clitic, Possessive & Relative Pronouns',
+        nativeTitle: 'Zamjenice',
+        summary:
+          'Personal pronouns have both stressed (full) forms used after prepositions/for emphasis, and unstressed enclitics (me, te, ga, je, mu, joj, ih) that obey 2nd-position clitic order.',
+        tables: [
+          {
+            caption: 'Personal Pronouns (Full / Clitic)',
+            headers: ['Nom', 'Gen', 'Dat', 'Acc', 'Inst'],
+            rows: [
+              ['ja (I)', 'mene / **me**', 'meni / **mi**', 'mene / **me**', 'mnom(e)'],
+              ['ti (you sg.)', 'tebe / **te**', 'tebi / **ti**', 'tebe / **te**', 'tobom'],
+              ['on / ono', 'njega / **ga**', 'njemu / **mu**', 'njega / **ga**', 'njim(e)'],
+              ['ona (she)', 'nje / **je**', 'njoj / **joj**', 'nju / **je (ju)**', 'njom(e)'],
+              ['mi (we)', 'nas / **nas**', 'nama / **nam**', 'nas / **nas**', 'nama'],
+              ['vi (you pl./form.)', 'vas / **vas**', 'vama / **vam**', 'vas / **vas**', 'vama'],
+              ['oni / one / ona', 'njih / **ih**', 'njima / **im**', 'njih / **ih**', 'njima'],
+              ['— (reflexive)', 'sebe / **se**', 'sebi / **si**', 'sebe / **se**', 'sobom'],
+            ],
+          },
+          {
+            caption: 'Interrogative, Demonstrative & Possessive Highlights',
+            headers: ['Category', 'Croatian Forms', 'Notes'],
+            rows: [
+              ['Who / What', '**tko** (koga, kome, kim) · **što** (čega, čemu, čim)', 'Croatian standard writes **tko, nitko, netko, svatko, što**'],
+              ['Demonstratives (3-way)', '**ovaj** (near me) · **taj** (near you) · **onaj** (far)', 'Neuter sg. **ovo / to / ono** ("this / that")'],
+              ['Reflexive possessive', '**svoj / svoja / svoje**', 'Always refers back to the sentence subject: *Volim **svoju** zemlju.*'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '10',
+        id: 'clitics',
+        category: 'rules',
+        title: "Wackernagel's Law: 2nd-Position Clitic Order",
+        nativeTitle: 'Redoslijed enklitika',
+        summary:
+          'Unstressed clitics can NEVER start a clause — they cluster in the second syntactic position (after the first stressed word or phrase) in a strict 6-slot order.',
+        tables: [
+          {
+            caption: 'The 6 Strict Clitic Slots',
+            headers: ['Slot 1', 'Slot 2 (Verb aux. except je)', 'Slot 3 (Dat.)', 'Slot 4 (Acc./Gen.)', 'Slot 5 (Refl.)', 'Slot 6 (3sg je)'],
+            rows: [
+              ['**li**', '**sam, si, smo, ste, su · ću, ćeš… · bih, bi…**', '**mi, ti, mu, joj, nam, vam, im, si**', '**me, te, ga, je/ju, nas, vas, ih**', '**se**', '**je** (ALWAYS LAST!)'],
+            ],
+          },
+        ],
+        notes: [
+          'Example: *Dao **sam mu ga**.* ("I gave it to him.") · *Jesi **li joj ga** pokazao?* ("Did you show it to her?")',
+          'Special **je** rule: 3sg auxiliary **je** ALWAYS moves to Slot 6 (*Dao **mu ga je***), drops before reflexive **se** (*On **se** vratio* — never *se je*!), and turns feminine Acc. clitic *je* into **ju** right before it (*Vidio **ju je***).',
+        ],
+      },
+      {
+        num: '11',
+        id: 'sound-changes',
+        category: 'rules',
+        title: 'Sound Changes, Diacritics & Croatian Lexicon',
+        nativeTitle: 'Glasovne promjene i hrvatski standard',
+        summary:
+          'Five predictable sound changes explain almost every stem change in Croatian declension and conjugation.',
+        tables: [
+          {
+            caption: 'Five Core Sound Changes',
+            headers: ['Change', 'Rule', 'Examples'],
+            rows: [
+              ['**Sibilarizacija**', '**k → c, g → z, h → s** before **-i** (Dat/Loc sg. fem., Nom pl. masc.)', 'ru**k**a → ru**c**i · knji**g**a → knji**z**i · du**h** → du**s**i · vla**k** → vla**c**i'],
+              ['**Palatalizacija**', '**k → č, g → ž, h → š** before **-e** (Voc sg., Present, Aorist)', 'čovje**k** → čovje**č**e · Bo**g** → Bo**ž**e · du**h** → du**š**e · re**k**oh → re**č**e'],
+              ['**Jotacija**', 'Consonant + **j** fuses (**t→ć, d→đ, k→č, s→š, z→ž, l→lj, n→nj**)', 'pisa + jem → pi**š**em · mlad + ji → mla**đ**i · brz + ji → br**ž**i'],
+              ['**Nepostojano a** (fleeting a)', '**a** drops in inflected stems & returns in Gen. pl.', 'do**bar** → do**br**a · p**a**s → p**s**a · ot**a**c → o**c**a'],
+              ['**vokalizacija (l → o)**', 'Syllable-final **l** becomes **o**', 'bi**l** → bi**o** · anđe**l**a → anđe**o** · to**pl**a → to**pao**'],
+            ],
+          },
+          {
+            caption: 'Distinctive Standard Croatian Vocabulary & Months',
+            headers: ['Domain', 'Standard Croatian'],
+            rows: [
+              ['Everyday nouns', '**kruh** (bread), **vlak** (train), **tisuća** (thousand), **tjedan** (week), **zrak** (air), **nogomet** (football), **kava** (coffee), **kazalište** (theatre), **sveučilište** (university)'],
+              ['Months (Slavic)', '**siječanj, veljača, ožujak, travanj, svibanj, lipanj, srpanj, kolovoz, rujan, listopad, studeni, prosinac**'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  bs: {
+    language: 'bs',
+    title: 'Bosnian Inflection Reference',
+    subtitle: 'Bosanski · Verbs, 7 Cases, Clitics, da + Present, h-Retention & Usage',
+    sections: [
+      {
+        num: '01',
+        id: 'present',
+        category: 'verbs',
+        title: 'Present Tense & Verb Classes',
+        nativeTitle: 'Prezent',
+        summary:
+          'Bosnian verbs conjugate into four regular present-tense classes (-am, -im, -em, -jem). Subject pronouns are usually dropped except for emphasis.',
+        tables: [
+          {
+            caption: 'Present Indicative Endings',
+            headers: ['Subject', 'Cue', '-am (čitati)', '-im (raditi)', '-em (pisati)', '-ujem (putovati)'],
+            rows: [
+              ['ja (1sg)', '—', 'čit**am**', 'rad**im**', 'piš**em**', 'putuj**em**'],
+              ['ti (2sg inf.)', 'sg.', 'čit**aš**', 'rad**iš**', 'piš**eš**', 'putuj**eš**'],
+              ['on / ona / ono', '—', 'čit**a**', 'rad**i**', 'piš**e**', 'putuj**e**'],
+              ['mi (1pl)', '—', 'čit**amo**', 'rad**imo**', 'piš**emo**', 'putuj**emo**'],
+              ['vi (2pl / formal)', 'pl.', 'čit**ate**', 'rad**ite**', 'piš**ete**', 'putuj**ete**'],
+              ['oni / one / ona', '—', 'čit**aju**', 'rad**e**', 'piš**u**', 'putuj**u**'],
+            ],
+          },
+          {
+            caption: 'Recognizing Conjugation Class from the Infinitive',
+            headers: ['Infinitive Pattern', 'Present Class', 'Examples'],
+            rows: [
+              ['**-ati** (default)', '**-am / -aju**', 'čit**ati** (čitam), zn**ati** (znam), gled**ati** (gledam), prič**ati** (pričam)'],
+              ['**-ati** (palatal shift)', '**-em / -u** (s→š, t→ć, k→č, z→ž)', 'pi**s**ati (pi**š**em), ka**z**ati (ka**ž**em), pla**k**ati (pla**č**em)'],
+              ['**-iti / -jeti**', '**-im / -e**', 'rad**iti** (radim), govor**iti** (govorim), vid**jeti** (vidim), vol**jeti** (volim)'],
+              ['**-ovati / -evati / -ivati**', '**-ujem / -uju**', 'put**ovati** (putujem), kup**ovati** (kupujem), vjer**ovati** (vjerujem)'],
+              ['**-nuti / -sti / -ći**', '**-em / -u**', 'kren**uti** (krenem), je**sti** (jedem), mo**ći** (mogu / može), re**ći** (rečem)'],
+            ],
+          },
+        ],
+        notes: [
+          'In Bosnian, modal and control verbs freely use **either the infinitive OR da + present**: *Želim **čitati*** / *Želim **da čitam*** ("I want to read"), *Moram **ići*** / *Moram **da idem***.',
+          'Three verbs fuse with **ne**: **nisam** (*ne + sam*), **neću** (*ne + hoću*), **nemam** (*ne + imam*). All others write *ne* separately (*ne znam, ne radim*).',
+        ],
+      },
+      {
+        num: '02',
+        id: 'past',
+        category: 'verbs',
+        title: 'Past Tense (Perfekt), Aorist & Imperfect',
+        nativeTitle: 'Perfekt · Aorist · Imperfekt',
+        summary:
+          'Standard spoken and written Bosnian builds the past tense with the enclitic of biti (sam, si, je, smo, ste, su) + the gender-agreeing active l-participle. Bosnian everyday speech AND classic literature also keep the Aorist alive for sudden or vivid past events!',
+        tables: [
+          {
+            caption: 'Perfekt (Active l-Participle + biti Enclitic)',
+            headers: ['Person', 'Masculine', 'Feminine', 'Neuter'],
+            rows: [
+              ['1sg (ja)', 'radi**o** sam', 'radi**la** sam', '—'],
+              ['2sg (ti)', 'radi**o** si', 'radi**la** si', '—'],
+              ['3sg', 'radi**o** je', 'radi**la** je', 'radi**lo** je'],
+              ['1pl (mi)', 'radi**li** smo', 'radi**le** smo', '—'],
+              ['2pl / formal (vi)', 'radi**li** ste', 'radi**le** ste', '—'],
+              ['3pl', 'radi**li** su', 'radi**le** su', 'radi**la** su'],
+            ],
+          },
+          {
+            caption: 'Aorist & Imperfect (Vivid Speech, Novels & Daničić–Karadžić)',
+            headers: ['Person', 'Aorist (vowel stem: čitati)', 'Aorist (cons. stem: reći)', 'Imperfect (biti / raditi)'],
+            rows: [
+              ['1sg', 'čita**h**', 'rek**oh**', 'bje**h** / rađa**h**'],
+              ['2sg', 'čita**—**', 'reč**e**', 'bje**še** / rađa**še**'],
+              ['3sg', 'čita**—**', 'reč**e**', 'bje**še** / rađa**še**'],
+              ['1pl', 'čita**smo**', 'rek**osmo**', 'bje**smo** / rađa**smo**'],
+              ['2pl', 'čita**ste**', 'rek**oste**', 'bje**ste** / rađa**ste**'],
+              ['3pl', 'čita**še**', 'rek**oše**', 'bje**hu** / rađa**hu**'],
+            ],
+          },
+        ],
+        notes: [
+          'Unlike Croatian where Aorist is mostly literary, Bosnian speakers frequently use the Aorist in everyday conversation too: ***Dođoh** odmah!* ("I came right away!"), ***Rekoh** ti!* ("I told you!"), ***Ode** voz!* ("There goes the train!").',
+          'Masculine singular past vocalizes final **-l → -o**: *radi**o***, *bi**o***, *reka**o***, *doša**o***, *ht**io***.',
+        ],
+      },
+      {
+        num: '03',
+        id: 'future-cond',
+        category: 'verbs',
+        title: 'Future I (pisat ću / pisaću), Future II & Conditional',
+        nativeTitle: 'Futur I · Futur II · Kondicional',
+        summary:
+          'Bosnian Future I uses the enclitic of htjeti (ću, ćeš, će, ćemo, ćete, će) + infinitive. When a -ti infinitive comes first, Bosnian standard orthography accepts BOTH separated (pisat ću) and fused (pisaću) spellings!',
+        tables: [
+          {
+            caption: 'Future I, Future II & Conditional',
+            headers: ['Person', 'Future I (inf. first / clitic first)', 'Future II (kad / ako)', 'Conditional'],
+            rows: [
+              ['1sg (ja)', 'pisa**t ću** / pisa**ću** · ja **ću** pisati', '**budem** pisao/la', 'pisao/la **bih**'],
+              ['2sg (ti)', 'pisa**t ćeš** / pisa**ćeš** · ti **ćeš** pisati', '**budeš** pisao/la', 'pisao/la **bi**'],
+              ['3sg', 'pisa**t će** / pisa**će** · on **će** pisati', '**bude** pisao/la/lo', 'pisao/la/lo **bi**'],
+              ['1pl (mi)', 'pisa**t ćemo** / pisa**ćemo** · mi **ćemo** pisati', '**budemo** pisali/le', 'pisali/le **bismo**'],
+              ['2pl / formal (vi)', 'pisa**t ćete** / pisa**ćete** · vi **ćete** pisati', '**budete** pisali/le', 'pisali/le **biste**'],
+              ['3pl', 'pisa**t će** / pisa**će** · oni **će** pisati', '**budu** pisali/le/la', 'pisali/le/la **bi**'],
+            ],
+          },
+        ],
+        notes: [
+          'Verbs ending in **-ći** NEVER drop **-i** and NEVER fuse: **doći ću**, **reći ćeš**, **ići ćemo**.',
+          'Future II (*budem + l-participle*) expresses conditional/future time clauses: *Ako **budeš imao** vremena, svrati na kahvu.*',
+        ],
+      },
+      {
+        num: '04',
+        id: 'imp-part-adv',
+        category: 'verbs',
+        title: 'Imperative, Passive Participle & Verbal Adverbs',
+        nativeTitle: 'Imperativ · Glagolski pridjev trpni · Prilozi',
+        summary:
+          'Imperatives mark 2sg (ti), 1pl (mi), and 2pl/formal (vi). Passive participles (-n / -t) agree like adjectives; verbal adverbs (-ći / -vši) are invariable.',
+        tables: [
+          {
+            caption: 'Imperative, Passive Participle & Verbal Adverbs',
+            headers: ['Form', 'Formation', 'Examples'],
+            rows: [
+              ['Imperative (ti / mi / vi)', '-j / -jmo / -jte (after vowel) · -i / -imo / -ite (after cons.)', 'čit**aj** · rad**i** · piš**i** · re**ci** · do**đi** · **budi**'],
+              ['Negative imperative', '**ne** + imperative OR **nemoj(te)** + inf. / *da + pres.*', '**Ne** brini! · **Nemoj** ići! · **Nemoj da** brineš!'],
+              ['Passive Participle (P)', '-n / -en / -jen / -t (+ gender/number)', 'pisa**n** (pisana/o), otvore**n**, rađ**en**, reče**n**, uze**t**'],
+              ['Present Verbal Adverb (T)', '3pl present + **-ći** (imperfective)', 'rad**eći** ("while working"), id**ući**, piju**ći**, sjede**ći**'],
+              ['Past Verbal Adverb (T)', 'Past stem + **-(a)vši** (perfective)', 'reka**vši** ("having said"), doša**vši**, vidje**vši**, uze**vši**'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '05',
+        id: 'irregulars',
+        category: 'verbs',
+        title: 'Essential Irregular Verbs',
+        nativeTitle: 'Nepravilni glagoli',
+        summary: 'Core Bosnian irregular verbs across Present, Past (l-participle), Aorist, and Imperative.',
+        tables: [
+          {
+            caption: 'Core Bosnian Verb Paradigms',
+            headers: ['Infinitive', 'Present (1sg / 3sg / 3pl)', 'Past (m. / f. / m.pl.)', 'Aorist (1sg / 3sg)', 'Imperative (2sg)'],
+            rows: [
+              ['biti (to be)', '**sam**·**je**·**su** (perf. **budem**)', '**bio** / bila / bili', '**bih** / **bi**', '**budi**'],
+              ['htjeti (want/fut.)', '**hoću (ću)** · **hoće (će)**', '**htio** / htjela / htjeli', 'htjed**oh** / htjed**e**', '—'],
+              ['moći (can)', '**mogu** · mož**e** · **mogu**', 'mog**ao** / mog**la** / mog**li**', 'mog**oh** / mož**e**', '—'],
+              ['reći (to say)', 'reč**em** · reč**e** · rek**u**', 'rek**ao** / rek**la** / rek**li**', 'rek**oh** / reč**e**', 're**ci**'],
+              ['ići (to go)', 'id**em** · id**e** · id**u**', '**išao** / išla / išli', 'id**oh** / id**e**', 'id**i**'],
+              ['doći (to come)', 'dođ**em** · dođ**e** · dođ**u**', 'doš**ao** / doš**la** / doš**li**', 'dođ**oh** / dođ**e**', 'dođ**i**'],
+              ['otići (to leave)', 'od**em** · od**e** · od**u**', 'otiš**ao** / otiš**la** / otiš**li**', 'otid**oh** / otid**e**', 'od**i**'],
+              ['jesti (to eat)', 'jed**em** · jed**e** · jed**u**', '**jeo** / jela / jeli', 'jed**oh** / jed**e**', 'jed**i**'],
+              ['dati (to give)', 'da**m** · da**—** · da**ju**', 'da**o** / da**la** / da**li**', 'dad**oh** / dad**e**', 'da**j**'],
+              ['uzeti (to take)', 'uzm**em** · uzm**e** · uzm**u**', 'uze**o** / uze**la** / uze**li**', 'uze**h** / uze**—**', 'uzm**i**'],
+              ['vidjeti (to see)', 'vid**im** · vid**i** · vid**e**', 'vid**io** / vid**jela** / vid**jeli**', 'vidj**eh** / vidj**e**', 'vid**i**'],
+              ['smjeti (may/dare)', 'smij**em** · smij**e** · smij**u**', 'sm**io** / sm**jela** / sm**jeli**', 'smj**eh** / smj**e**', '—'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '06',
+        id: 'nouns',
+        category: 'nouns',
+        title: 'Noun Gender, Animacy & 7 Cases',
+        nativeTitle: 'Promjena imenica (7 padeža)',
+        summary:
+          'Bosnian has no articles and declines nouns across 7 cases (N-G-D-A-V-L-I). Masculine singular Accusative splits into animate (Acc = Gen: vidim čovjeka) vs. inanimate (Acc = Nom: vidim voz).',
+        tables: [
+          {
+            caption: 'Singular Declension (7 Cases)',
+            headers: ['Case', 'Masc. inan. (voz)', 'Masc. anim. (čovjek)', 'Fem. -a (kahva)', 'Fem. cons. (noć)', 'Neuter (selo / polje)'],
+            rows: [
+              ['1. Nom', 'voz', 'čovjek', 'kahv**a**', 'noć', 'sel**o** / polj**e**'],
+              ['2. Gen', 'voz**a**', 'čovjek**a**', 'kahv**e**', 'noć**i**', 'sel**a** / polj**a**'],
+              ['3. Dat', 'voz**u**', 'čovjek**u**', 'kahv**i**', 'noć**i**', 'sel**u** / polj**u**'],
+              ['4. Acc', 'voz (=Nom)', 'čovjek**a** (=Gen)', 'kahv**u**', 'noć', 'sel**o** / polj**e**'],
+              ['5. Voc', 'voz**e**', 'čovječ**e**', 'kahv**o**', 'noć**i**', 'sel**o** / polj**e**'],
+              ['6. Loc', 'voz**u**', 'čovjek**u**', 'kahv**i**', 'noć**i**', 'sel**u** / polj**u**'],
+              ['7. Inst', 'voz**om**', 'čovjek**om**', 'kahv**om**', 'noć**i** / noć**u**', 'sel**om** / polj**em**'],
+            ],
+          },
+          {
+            caption: 'Plural Declension (7 Cases)',
+            headers: ['Case', 'Masc. (vozovi)', 'Fem. -a (avlije)', 'Fem. cons. (noći)', 'Neuter (sela / polja)'],
+            rows: [
+              ['1. Nom / 5. Voc', 'vozov**i** (ljud**i**)', 'avlij**e**', 'noć**i**', 'sel**a** / polj**a**'],
+              ['2. Gen', 'vozov**a** (ljud**i**)', 'avlij**a**', 'noć**i**', 'sel**a** / polj**a**'],
+              ['3. Dat / 6. Loc / 7. Inst', 'vozov**ima** (ljud**ima**)', 'avlij**ama**', 'noć**ima**', 'sel**ima** / polj**ima**'],
+              ['4. Acc', 'vozov**e** (ljud**e**)', 'avlij**e**', 'noć**i**', 'sel**a** / polj**a**'],
+            ],
+          },
+        ],
+        notes: [
+          'Masculine animate nouns ending in **-a** (very common in Bosnian: **komšija** "neighbor", **aga**, **paša**, **hodža**, **efendija**, **sudija**) decline like feminine **-a** nouns in singular (*komšije, komšiji, komšiju*) while taking **masculine** adjectives (*dobar komšija*)!',
+          'Dative, Locative, and Instrumental Plural ALWAYS share one form (**-ima** / **-ama**).',
+        ],
+      },
+      {
+        num: '07',
+        id: 'prepositions',
+        category: 'nouns',
+        title: 'Prepositions by Governed Case',
+        nativeTitle: 'Prijedlozi i padeži',
+        summary:
+          'Prepositions determine the case of the following noun phrase. Motion toward a place uses Accusative; static location uses Locative or Instrumental.',
+        tables: [
+          {
+            caption: 'Core Bosnian Prepositions & Cases',
+            headers: ['Case', 'Prepositions', 'Examples'],
+            rows: [
+              ['**Genitive** (largest group)', '**od, do, iz, bez, kod, zbog, prije, poslije, oko, ispred, iza, ispod, iznad, između, protiv, osim**', '**iz** Sarajeva · **bez** hljeba · **kod** komšije · **poslije** iftara'],
+              ['**Dative**', '**k / ka, prema, nasuprot, uprkos**', '**k** njoj · **prema** Mostaru · **uprkos** kiši'],
+              ['**Accusative** (only)', '**kroz, niz, uz**', '**kroz** čaršiju · **niz** Neretvu'],
+              ['**Locative** (always w/ prep.)', '**o, pri, po** (+ static **u, na**)', '**o** Bosni · **u** avliji · **na** ćupriji'],
+              ['**Acc. (motion) ↔ Loc. (static)**', '**u** (in/into), **na** (on/onto)', 'Idem **u čaršiju** (Acc.) vs. Šetam **u čaršiji** (Loc.)'],
+              ['**Acc. (motion) ↔ Inst. (static)**', '**pred, nad, pod, među, za**', 'Sjedi **za sto** (Acc.) vs. Sjedi **za stolom** (Inst.)'],
+              ['**Instrumental**', '**s / sa** ("with" a person; bare Inst. for tools/transport)', '**s** prijateljem · **sa** ženom · putovati **vozom** (no *s*!)'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '08',
+        id: 'adjectives',
+        category: 'adj-pron',
+        title: 'Definite vs. Indefinite Adjectives & Comparatives',
+        nativeTitle: 'Pridjevi i komparacija',
+        summary:
+          'Bosnian adjectives agree in gender, number, and case, distinguishing indefinite (nov, dobar) from definite (novi, dobri) forms in masculine and neuter singular.',
+        tables: [
+          {
+            caption: 'Definite Adjective Declension (lijepi — beautiful)',
+            headers: ['Case', 'Masc. sg.', 'Neut. sg.', 'Fem. sg.', 'Plural (m. / f. / n.)'],
+            rows: [
+              ['1. Nom', 'lijep**i** (indef. lijep)', 'lijep**o**', 'lijep**a**', 'lijep**i** / lijep**e** / lijep**a**'],
+              ['2. Gen', 'lijep**og(a)**', 'lijep**og(a)**', 'lijep**e**', 'lijep**ih**'],
+              ['3. Dat / 6. Loc', 'lijep**om(e)**', 'lijep**om(e)**', 'lijep**oj**', 'lijep**im(a)**'],
+              ['4. Acc', 'lijep**i** / lijep**og(a)**', 'lijep**o**', 'lijep**u**', 'lijep**e** / lijep**e** / lijep**a**'],
+              ['7. Inst', 'lijep**im**', 'lijep**im**', 'lijep**om**', 'lijep**im(a)**'],
+            ],
+          },
+          {
+            caption: 'Comparatives & Superlatives (naj- + Comparative)',
+            headers: ['Positive', 'Comparative', 'Superlative'],
+            rows: [
+              ['star / nov (regular -iji)', 'star**iji** / nov**iji**', '**naj**stariji / **naj**noviji'],
+              ['mlad / brz / jak (jotacija -ji)', 'mla**đi** / br**ži** / ja**či**', '**naj**mlađi / **naj**brži / **naj**jači'],
+              ['lijep / lahak (lak) / mehak (-ši)', 'ljep**ši** / lak**ši** / mek**ši**', '**naj**ljepši / **naj**lakši / **naj**mekši'],
+              ['dobar / loš / velik / mali (irreg.)', '**bolji / gori / veći / manji**', '**najbolji / najgori / najveći / najmanji**'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '09',
+        id: 'pronouns',
+        category: 'adj-pron',
+        title: 'Personal, Clitic, Possessive & Relative Pronouns',
+        nativeTitle: 'Zamjenice',
+        summary:
+          'Personal pronouns have stressed full forms and unstressed clitics. Bosnian uses ko, šta, niko, neko, svako (compared to Croatian tko, što, nitko, netko, svatko).',
+        tables: [
+          {
+            caption: 'Personal Pronouns (Full / Clitic)',
+            headers: ['Nom', 'Gen', 'Dat', 'Acc', 'Inst'],
+            rows: [
+              ['ja (I)', 'mene / **me**', 'meni / **mi**', 'mene / **me**', 'mnom(e)'],
+              ['ti (you sg.)', 'tebe / **te**', 'tebi / **ti**', 'tebe / **te**', 'tobom'],
+              ['on / ono', 'njega / **ga**', 'njemu / **mu**', 'njega / **ga**', 'njim(e)'],
+              ['ona (she)', 'nje / **je**', 'njoj / **joj**', 'nju / **je (ju)**', 'njom(e)'],
+              ['mi (we)', 'nas / **nas**', 'nama / **nam**', 'nas / **nas**', 'nama'],
+              ['vi (you pl./form.)', 'vas / **vas**', 'vama / **vam**', 'vas / **vas**', 'vama'],
+              ['oni / one / ona', 'njih / **ih**', 'njima / **im**', 'njih / **ih**', 'njima'],
+              ['— (reflexive)', 'sebe / **se**', 'sebi / **si**', 'sebe / **se**', 'sobom'],
+            ],
+          },
+          {
+            caption: 'Interrogative, Demonstrative & Possessive Highlights',
+            headers: ['Category', 'Bosnian Forms', 'Notes'],
+            rows: [
+              ['Who / What', '**ko** (koga, kome, kim) · **šta** (čega, čemu, čim)', 'Bosnian uses **ko, niko, neko, svako, šta** (relative *što* still used in clauses)'],
+              ['Demonstratives (3-way)', '**ovaj** (near me) · **taj** (near you) · **onaj** (far)', 'Neuter sg. **ovo / to / ono** ("this / that")'],
+              ['Reflexive possessive', '**svoj / svoja / svoje**', 'Always refers back to the clause subject: *Čuvam **svoju** kuću.*'],
+            ],
+          },
+        ],
+      },
+      {
+        num: '10',
+        id: 'clitics',
+        category: 'rules',
+        title: "Wackernagel's Law & da + Present Constructions",
+        nativeTitle: 'Redoslijed enklitika i konstrukcija da + prezent',
+        summary:
+          'Bosnian enclitics cluster in 2nd position in a strict 6-slot sequence. Subordinate clauses with da ("that") place clitics right after da (Želim da ti ga dam).',
+        tables: [
+          {
+            caption: 'The 6 Strict Clitic Slots',
+            headers: ['Slot 1', 'Slot 2 (Verb aux. except je)', 'Slot 3 (Dat.)', 'Slot 4 (Acc./Gen.)', 'Slot 5 (Refl.)', 'Slot 6 (3sg je)'],
+            rows: [
+              ['**li**', '**sam, si, smo, ste, su · ću, ćeš… · bih, bi…**', '**mi, ti, mu, joj, nam, vam, im, si**', '**me, te, ga, je/ju, nas, vas, ih**', '**se**', '**je** (ALWAYS LAST!)'],
+            ],
+          },
+        ],
+        notes: [
+          'After **da** ("that / to"), enclitics attach immediately to *da*: *Hoću **da ti kažem*** ("I want to tell you"), *Rekao je **da mu se sviđa*** ("He said that he likes it").',
+          '3sg **je** drops before reflexive **se** (*On **se** vratio*), and moves to Slot 6 (*Dao **joj ga je***).',
+        ],
+      },
+      {
+        num: '11',
+        id: 'bosnian-features',
+        category: 'rules',
+        title: 'h-Retention, Sound Changes & Bosnian vs. Croatian',
+        nativeTitle: 'Glas h, glasovne promjene i bosanski standard',
+        summary:
+          'Standard Bosnian shares Ijekavian phonology and all five Slavic sound changes with Croatian, while preserving the consonant h in traditional words and rich Ottoman-era cultural vocabulary.',
+        tables: [
+          {
+            caption: 'Characteristic Bosnian h-Retention & Heritage Vocabulary',
+            headers: ['Feature', 'Bosnian Examples'],
+            rows: [
+              ['**h**-retention', '**lahko** (easily), **mehko** (softly), **kahva** (coffee), **mahana** (flaw), **duhan** (tobacco), **hljeb** (bread), **hvala** (thanks), **horoz** (rooster)'],
+              ['Cultural / everyday nouns', '**avlija** (courtyard), **čaršija** (bazaar / old town), **komšija** (neighbor), **mahala** (neighborhood), **pendžer** (window), **ćuprija** (bridge), **sevdah** (longing / song), **bujrum** (welcome!)'],
+            ],
+          },
+          {
+            caption: 'Key Everyday Bosnian vs. Croatian Equivalents',
+            headers: ['English', 'Bosnian (Bosanski)', 'Croatian (Hrvatski)'],
+            rows: [
+              ['what / who', '**šta** / **ko**', '**što** / **tko**'],
+              ['bread / train / thousand', '**hljeb** / **voz** / **hiljada**', '**kruh** / **vlak** / **tisuća**'],
+              ['week / theatre / university', '**sedmica** / **pozorište** / **univerzitet**', '**tjedan** / **kazalište** / **sveučilište**'],
+              ['coffee / football', '**kahva** (kafa) / **fudbal** (nogomet)', '**kava** / **nogomet**'],
+              ['Months', '**januar, februar, mart, april, maj, juni, juli, august, septembar, oktobar, novembar, decembar**', '**siječanj, veljača, ožujak, travanj, svibanj, lipanj, srpanj, kolovoz, rujan, listopad, studeni, prosinac**'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
 };

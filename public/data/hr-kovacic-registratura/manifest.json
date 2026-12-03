@@ -1,0 +1,437 @@
+{
+  "id": "hr-kovacic-registratura",
+  "language": "hr",
+  "title": "U registraturi",
+  "subtitle": "Ante Kovačić · In the Registry",
+  "translationSource": "KOVAČIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 10261,
+  "quizVerses": 10216,
+  "totalVerbs": 23012,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "U registraturi · Prvi dio (1)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 200
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "U registraturi · Prvi dio (2)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 200
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "U registraturi · Prvi dio (3)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 200
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "U registraturi · Prvi dio (4)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 200
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "U registraturi · Prvi dio (5)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 200
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "U registraturi · Prvi dio (6)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 200
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "U registraturi · Prvi dio (7)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 200
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "U registraturi · Prvi dio (8)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 200
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "U registraturi · Prvi dio (9)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 200
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "U registraturi · Prvi dio (10)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 200
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "U registraturi · Prvi dio (11)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 200
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "U registraturi · Prvi dio (12)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 200
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "U registraturi · Prvi dio (13)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 200
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "U registraturi · Prvi dio (14)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 200
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "U registraturi · Prvi dio (15)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 200
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "U registraturi · Prvi dio (16)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 200
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "U registraturi · Prvi dio (17)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 200
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "U registraturi · Prvi dio (18)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 200
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "U registraturi · Prvi dio (19)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 200
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "U registraturi · Prvi dio (20)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 200
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "U registraturi · Prvi dio (21)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 200
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "U registraturi · Prvi dio (22)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 200
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "U registraturi · Prvi dio (23)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 200
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "U registraturi · Prvi dio (24)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 200
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "U registraturi · Prvi dio (25)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 200
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "U registraturi · Prvi dio (26)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 87
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "U registraturi · Drugi dio (1)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 200
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "U registraturi · Drugi dio (2)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 200
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "U registraturi · Drugi dio (3)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 200
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "U registraturi · Drugi dio (4)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 200
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "U registraturi · Drugi dio (5)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 200
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "U registraturi · Drugi dio (6)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 200
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "U registraturi · Drugi dio (7)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 200
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "U registraturi · Drugi dio (8)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 200
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "U registraturi · Drugi dio (9)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 200
+    },
+    {
+      "index": 35,
+      "id": "ch36",
+      "nativeName": "U registraturi · Drugi dio (10)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/36_ch36.json",
+      "verseCount": 200
+    },
+    {
+      "index": 36,
+      "id": "ch37",
+      "nativeName": "U registraturi · Drugi dio (11)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/37_ch37.json",
+      "verseCount": 200
+    },
+    {
+      "index": 37,
+      "id": "ch38",
+      "nativeName": "U registraturi · Drugi dio (12)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/38_ch38.json",
+      "verseCount": 200
+    },
+    {
+      "index": 38,
+      "id": "ch39",
+      "nativeName": "U registraturi · Drugi dio (13)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/39_ch39.json",
+      "verseCount": 200
+    },
+    {
+      "index": 39,
+      "id": "ch40",
+      "nativeName": "U registraturi · Drugi dio (14)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/40_ch40.json",
+      "verseCount": 200
+    },
+    {
+      "index": 40,
+      "id": "ch41",
+      "nativeName": "U registraturi · Drugi dio (15)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/41_ch41.json",
+      "verseCount": 200
+    },
+    {
+      "index": 41,
+      "id": "ch42",
+      "nativeName": "U registraturi · Drugi dio (16)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/42_ch42.json",
+      "verseCount": 200
+    },
+    {
+      "index": 42,
+      "id": "ch43",
+      "nativeName": "U registraturi · Drugi dio (17)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/43_ch43.json",
+      "verseCount": 149
+    },
+    {
+      "index": 43,
+      "id": "ch44",
+      "nativeName": "U registraturi · Treći dio (1)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/44_ch44.json",
+      "verseCount": 200
+    },
+    {
+      "index": 44,
+      "id": "ch45",
+      "nativeName": "U registraturi · Treći dio (2)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/45_ch45.json",
+      "verseCount": 200
+    },
+    {
+      "index": 45,
+      "id": "ch46",
+      "nativeName": "U registraturi · Treći dio (3)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/46_ch46.json",
+      "verseCount": 200
+    },
+    {
+      "index": 46,
+      "id": "ch47",
+      "nativeName": "U registraturi · Treći dio (4)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/47_ch47.json",
+      "verseCount": 200
+    },
+    {
+      "index": 47,
+      "id": "ch48",
+      "nativeName": "U registraturi · Treći dio (5)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/48_ch48.json",
+      "verseCount": 200
+    },
+    {
+      "index": 48,
+      "id": "ch49",
+      "nativeName": "U registraturi · Treći dio (6)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/49_ch49.json",
+      "verseCount": 200
+    },
+    {
+      "index": 49,
+      "id": "ch50",
+      "nativeName": "U registraturi · Treći dio (7)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/50_ch50.json",
+      "verseCount": 200
+    },
+    {
+      "index": 50,
+      "id": "ch51",
+      "nativeName": "U registraturi · Treći dio (8)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/51_ch51.json",
+      "verseCount": 200
+    },
+    {
+      "index": 51,
+      "id": "ch52",
+      "nativeName": "U registraturi · Treći dio (9)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/52_ch52.json",
+      "verseCount": 200
+    },
+    {
+      "index": 52,
+      "id": "ch53",
+      "nativeName": "U registraturi · Treći dio (10)",
+      "enName": "In the Registry",
+      "chunkFile": "chunks/53_ch53.json",
+      "verseCount": 25
+    }
+  ]
+}

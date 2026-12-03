@@ -4,6 +4,7 @@ import {
   evaluateAllBlanks,
   evaluateBlank,
   matchOriginalCase,
+  stripBhsDiacritics,
   stripFrenchDiacritics,
   stripPolishDiacritics,
   stripSpanishDiacritics,
@@ -20,6 +21,7 @@ import {
 import { resolveBlankCue } from '../services/grammarCue';
 import { buildFontVariationSettings, DEFAULT_FONT_AXES } from '../config/alloAxes';
 import {
+  BHS_ALPHABET,
   CORPORA,
   CZECH_ALPHABET,
   filterAlphabetInput,
@@ -175,6 +177,17 @@ describe('answerCheck', () => {
     const coeurBlank = { index: 0, start: 0, end: 4, answer: 'cœur', lemma: 'cœur', kind: 'n' as const };
     expect(evaluateBlank(coeurBlank, 'coeur', 'strict', 'fr').status).toBe('wrong');
     expect(evaluateBlank(coeurBlank, 'coeur', 'lenient', 'fr').status).toBe('diacritic-close');
+  });
+
+  it('evaluates Croatian & Bosnian diacritics (č ć đ š ž, including đ -> d/dj) in strict vs lenient mode', () => {
+    expect(stripBhsDiacritics('Čovjek dođe kući sa željom')).toBe('covjek dode kuci sa zeljom');
+    expect(filterAlphabetInput('Đul-beg123!', BHS_ALPHABET)).toBe('Đulbeg');
+    const blank = { index: 0, start: 0, end: 5, answer: 'dođeš', lemma: 'doći', kind: 'v' as const };
+    expect(evaluateBlank(blank, 'dođeš', 'strict', 'hr').status).toBe('exact');
+    expect(evaluateBlank(blank, 'dodes', 'strict', 'hr').status).toBe('wrong');
+    expect(evaluateBlank(blank, 'dodes', 'lenient', 'hr').status).toBe('diacritic-close');
+    expect(evaluateBlank(blank, 'dodjes', 'lenient', 'bs').status).toBe('diacritic-close');
+    expect(evaluateBlank(blank, 'dodjes', 'strict', 'bs').status).toBe('wrong');
   });
 
   it('evaluates all 5 Genesis 3:13 blanks correctly', () => {
@@ -686,6 +699,32 @@ describe('SettingsDrawer', () => {
     expect(screen.queryByRole('checkbox', { name: /^Gerunds/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: /^Transgressives/i })).not.toBeInTheDocument();
 
+    rerender(
+      <SettingsDrawer
+        open={true}
+        settings={{ ...DEFAULT_SETTINGS, language: 'hr', corpusId: 'hr-bible-cro' }}
+        manifest={null}
+        onChange={vi.fn()}
+        onLoadExample={vi.fn()}
+        onClose={vi.fn()}
+      />
+    );
+    expect(screen.getByRole('checkbox', { name: /^Transgressives/i })).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: /^Articles/i })).not.toBeInTheDocument();
+
+    rerender(
+      <SettingsDrawer
+        open={true}
+        settings={{ ...DEFAULT_SETTINGS, language: 'bs', corpusId: 'bs-bible-dk1867' }}
+        manifest={null}
+        onChange={vi.fn()}
+        onLoadExample={vi.fn()}
+        onClose={vi.fn()}
+      />
+    );
+    expect(screen.getByRole('checkbox', { name: /^Transgressives/i })).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: /^Articles/i })).not.toBeInTheDocument();
+
     // Base forms toggle filters spans flagged isBase=true cleanly
     const spans: [number, number, string, 'v' | 'n', boolean][] = [
       [0, 5, 'mówić', 'v', true],
@@ -779,13 +818,13 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
     ).toBe('"Listen," he said, "I am coming to you for advice."');
   });
 
-  it('registers all 48 corpora across 5 languages with unique IDs and valid manifest URLs', () => {
-    expect(CORPORA).toHaveLength(48);
+  it('registers all 65 corpora across 7 languages with unique IDs and valid manifest URLs', () => {
+    expect(CORPORA).toHaveLength(65);
     const ids = new Set(CORPORA.map((c) => c.id));
     expect(ids.size).toBe(CORPORA.length);
     for (const c of CORPORA) {
       expect(c.manifestUrl).toBe(`/data/${c.id}/manifest.json`);
-      expect(['pl', 'de', 'cs', 'es', 'fr']).toContain(c.language);
+      expect(['pl', 'de', 'cs', 'es', 'fr', 'hr', 'bs']).toContain(c.language);
     }
   });
 
@@ -947,6 +986,28 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
         'fr'
       )?.label
     ).toBe('f.');
+
+    // Croatian & Bosnian: ti/vi suppression, f.pl. vs m.pl., and Plural / formal (you)
+    const hrVisibleTi: QuizQuestion = {
+      ...verne185,
+      original: 'Ti radiš dobro.',
+      blanks: [{ index: 0, start: 3, end: 8, answer: 'radiš', lemma: 'raditi', kind: 'v', cue: '2s' }],
+    };
+    expect(resolveBlankCue(hrVisibleTi.blanks[0], hrVisibleTi, 'hr')).toBeNull();
+    expect(
+      resolveBlankCue(
+        { index: 0, start: 0, end: 6, answer: 'radite', lemma: 'raditi', kind: 'v', cue: '2p' },
+        { ...verne185, original: 'Radite dobro.', blanks: [] },
+        'bs'
+      )
+    ).toEqual({ label: 'pl.', title: 'Plural / formal (you)' });
+    expect(
+      resolveBlankCue(
+        { index: 0, start: 0, end: 6, answer: 'radile', lemma: 'raditi', kind: 'v', cue: 'fp' },
+        { ...verne185, original: 'Radile su.', blanks: [] },
+        'bs'
+      )?.label
+    ).toBe('f.pl.');
   });
 
   it('renders Skip in top utility rail above grid, shows grammar cues, and toggles chapter Context', () => {
@@ -1162,7 +1223,7 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
     expect(screen.getByRole('option', { name: 'Bible (Kralická) [Archaic]' })).toBeInTheDocument();
   });
 
-  it('toggles Quiz / Study mode in the Header and renders grammar tables for all 5 languages', () => {
+  it('toggles Quiz / Study mode in the Header and renders grammar tables for all 7 languages', () => {
     const onChangeMode = vi.fn();
     render(
       <Header
@@ -1336,6 +1397,30 @@ describe('Words Dictionary & Paradigm Expansion', () => {
     });
     expect(frBeau[0].rows[2]).toEqual(['Before masc. sg. vowel / mute h', 'bel', '—']);
     expect(foldSearchText('Cœur')).toBe('coeur');
+
+    // Croatian & Bosnian: pisati (Future I HR pisat ću vs BS pisat ću / pisaću + Aorist), čovjek (m.anim.)
+    const bhsPisatiRaw = {
+      k: 'v' as const,
+      t: 'impf.',
+      pr: ['pišem', 'pišeš', 'piše', 'pišemo', 'pišete', 'pišu'],
+      pa: ['pisao', 'pisala', 'pisalo', 'pisali', 'pisale', 'pisala'],
+      fu: ['pisat ću', 'pisat ćeš', 'pisat će', 'pisat ćemo', 'pisat ćete', 'pisat će'],
+      ao: ['pisah', 'pisa', 'pisa', 'pisasmo', 'pisaste', 'pisaše'],
+      im: ['piši', 'pišimo', 'pišite'],
+      pt: ['pisan', 'pisana', 'pisano', 'pišući', 'pisavši'],
+    };
+    const hrPisati = expandEntryToTables('hr', 'pisati', bhsPisatiRaw);
+    expect(hrPisati.find((t) => t.title === 'Past Tense (Perfekt)')!.rows[0][1]).toBe('pisao sam');
+    expect(hrPisati.find((t) => t.title === 'Conditional (Kondicional I)')!.rows[0][1]).toBe('pisao bih');
+    expect(hrPisati.find((t) => t.title.startsWith('Aorist'))!.rows[0][1]).toBe('pisah');
+    const bsPisati = expandEntryToTables('bs', 'pisati', {
+      ...bhsPisatiRaw,
+      fu: ['pisat ću / pisaću', 'pisat ćeš / pisaćeš', 'pisat će / pisaće', 'pisat ćemo / pisaćemo', 'pisat ćete / pisaćete', 'pisat će / pisaće'],
+    });
+    expect(bsPisati[0].subtitle).toContain('pisaću');
+    expect(foldSearchText('Dođeš')).toBe('dodes');
+    expect(cellMatchesSurface('pisao sam', 'pisao')).toBe(true);
+    expect(cellMatchesSurface('pisao sam', 'sam')).toBe(false);
 
     // Smart cell highlighting: diacritic-free, slash variants, compounds, no auxiliary false hits
     expect(foldSearchText('Chciałem')).toBe('chcialem');

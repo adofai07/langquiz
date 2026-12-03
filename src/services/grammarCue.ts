@@ -43,7 +43,10 @@ export function formatCueCode(
       return {
         label: 'pl.',
         title:
-          languageCode === 'cs' || languageCode === 'fr'
+          languageCode === 'cs' ||
+          languageCode === 'fr' ||
+          languageCode === 'hr' ||
+          languageCode === 'bs'
             ? 'Plural / formal (you)'
             : 'Plural (you)',
       };
@@ -98,6 +101,8 @@ const VISIBLE_2SG_PRON: Record<LanguageCode, RegExp> = {
   es: /(?:^|[^\p{L}])tú(?:$|[^\p{L}])/iu,
   de: /(?:^|[^\p{L}])du(?:$|[^\p{L}])/iu,
   fr: /(?:^|[^\p{L}])tu(?:$|[^\p{L}])/iu,
+  hr: /(?:^|[^\p{L}])ti(?:$|[^\p{L}])/iu,
+  bs: /(?:^|[^\p{L}])ti(?:$|[^\p{L}])/iu,
 };
 
 const VISIBLE_2PL_PRON: Record<LanguageCode, RegExp> = {
@@ -106,6 +111,8 @@ const VISIBLE_2PL_PRON: Record<LanguageCode, RegExp> = {
   es: /(?:^|[^\p{L}])vosotr[oa]s(?:$|[^\p{L}])/iu,
   de: /(?:^|[^\p{L}])ihr(?:$|[^\p{L}])/iu,
   fr: /(?:^|[^\p{L}])vous(?:$|[^\p{L}])/iu,
+  hr: /(?:^|[^\p{L}])vi(?:$|[^\p{L}])/iu,
+  bs: /(?:^|[^\p{L}])vi(?:$|[^\p{L}])/iu,
 };
 
 const VISIBLE_FORMAL_SG_PRON: Record<LanguageCode, RegExp> = {
@@ -114,6 +121,8 @@ const VISIBLE_FORMAL_SG_PRON: Record<LanguageCode, RegExp> = {
   es: /(?:^|[^\p{L}])(?:usted|ud\.|vd\.)(?:$|[^\p{L}])/iu,
   de: /(?:^|[^\p{L}])Sie(?:$|[^\p{L}])/u,
   fr: /(?:^|[^\p{L}])vous(?:$|[^\p{L}])/iu,
+  hr: /(?:^|[^\p{L}])vi(?:$|[^\p{L}])/iu,
+  bs: /(?:^|[^\p{L}])vi(?:$|[^\p{L}])/iu,
 };
 
 const VISIBLE_FORMAL_PL_PRON: Record<LanguageCode, RegExp> = {
@@ -122,6 +131,8 @@ const VISIBLE_FORMAL_PL_PRON: Record<LanguageCode, RegExp> = {
   es: /(?:^|[^\p{L}])(?:ustedes|uds\.|vds\.)(?:$|[^\p{L}])/iu,
   de: /(?:^|[^\p{L}])Sie(?:$|[^\p{L}])/u,
   fr: /(?:^|[^\p{L}])vous(?:$|[^\p{L}])/iu,
+  hr: /(?:^|[^\p{L}])vi(?:$|[^\p{L}])/iu,
+  bs: /(?:^|[^\p{L}])vi(?:$|[^\p{L}])/iu,
 };
 
 /**

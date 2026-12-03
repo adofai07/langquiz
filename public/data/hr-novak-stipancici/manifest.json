@@ -1,0 +1,157 @@
+{
+  "id": "hr-novak-stipancici",
+  "language": "hr",
+  "title": "Posljednji Stipančići",
+  "subtitle": "Vjenceslav Novak · The Last Stipančići",
+  "translationSource": "NOVAK → EN",
+  "unit": "sentence",
+  "totalVerses": 3685,
+  "quizVerses": 3677,
+  "totalVerbs": 13908,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Posljednji Stipančići · I",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 272
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Posljednji Stipančići · II",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 104
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Posljednji Stipančići · III",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 211
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Posljednji Stipančići · IV",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 85
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Posljednji Stipančići · V",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 157
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Posljednji Stipančići · VI",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 217
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Posljednji Stipančići · VII",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 276
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Posljednji Stipančići · VIII (1)",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 200
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Posljednji Stipančići · VIII (2)",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 196
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Posljednji Stipančići · IX",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 302
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Posljednji Stipančići · X",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 158
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Posljednji Stipančići · XI",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 292
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Posljednji Stipančići · XII",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 275
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Posljednji Stipančići · XIII (1)",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 200
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Posljednji Stipančići · XIII (2)",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 155
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Posljednji Stipančići · XIV",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 287
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Posljednji Stipančići · XV",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 274
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Posljednji Stipančići · XVI",
+      "enName": "The Last Stipančići",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 24
+    }
+  ]
+}

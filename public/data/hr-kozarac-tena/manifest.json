@@ -1,0 +1,133 @@
+{
+  "id": "hr-kozarac-tena",
+  "language": "hr",
+  "title": "Tena i Mrtvi kapitali",
+  "subtitle": "Josip Kozarac · Tena & Dead Capitals",
+  "translationSource": "KOZARAC → EN",
+  "unit": "sentence",
+  "totalVerses": 2089,
+  "quizVerses": 2087,
+  "totalVerbs": 11142,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Tena i Mrtvi kapitali · Tena · I.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 99
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Tena i Mrtvi kapitali · Tena · II.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 190
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Tena i Mrtvi kapitali · Tena · III.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 186
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Tena i Mrtvi kapitali · Tena · IV.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 193
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · I.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 96
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · II.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 164
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · III.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 121
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · IV.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 186
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · V.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 174
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · VI.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 122
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · VII.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 64
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · VIII.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 141
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · IX.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 88
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · X.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 98
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Tena i Mrtvi kapitali · Mrtvi kapitali · XI.",
+      "enName": "Tena & Dead Capitals",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 167
+    }
+  ]
+}

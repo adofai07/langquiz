@@ -1,0 +1,141 @@
+{
+  "id": "bs-corovic-mahmutbeg",
+  "language": "bs",
+  "title": "Mahmut-beg i priče iz mahale",
+  "subtitle": "Svetozar Ćorović · Mahmut-beg & Mahala Tales",
+  "translationSource": "ĆOROVIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 1600,
+  "quizVerses": 1597,
+  "totalVerbs": 4031,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Mahmut-beg i priče iz mahale · Mahmut-beg",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 85
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Mahmut-beg i priče iz mahale · Na bijelome hljebu",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 124
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Mahmut-beg i priče iz mahale · Osman-begova šargija",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 144
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Mahmut-beg i priče iz mahale · Puštenica",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 133
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Mahmut-beg i priče iz mahale · U mehani",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 136
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Mahmut-beg i priče iz mahale · Šćepan naružnik",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 89
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Mahmut-beg i priče iz mahale · Teferič",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 110
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Mahmut-beg i priče iz mahale · Posvadbica",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 131
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Mahmut-beg i priče iz mahale · U zatvoru",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 131
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Mahmut-beg i priče iz mahale · Na mjesečini",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 83
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Mahmut-beg i priče iz mahale · Na susret",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 105
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Mahmut-beg i priče iz mahale · Prokletstvo",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 76
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Mahmut-beg i priče iz mahale · Tutor",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 76
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Mahmut-beg i priče iz mahale · Stara priča",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 79
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Mahmut-beg i priče iz mahale · San Mehe Fenjerdžije",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 65
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Mahmut-beg i priče iz mahale · Majstor Obren",
+      "enName": "Mahmut-beg & Mahala Tales",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 33
+    }
+  ]
+}

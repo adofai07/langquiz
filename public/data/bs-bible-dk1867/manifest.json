@@ -1,0 +1,541 @@
+{
+  "id": "bs-bible-dk1867",
+  "language": "bs",
+  "title": "Biblija (Daničić–Karadžić, ijekavski)",
+  "subtitle": "Daničić–Karadžić (1867, ijekavski) · Berean Standard Bible",
+  "translationSource": "BSB / DK1867 → EN",
+  "unit": "verse",
+  "totalVerses": 31077,
+  "quizVerses": 30935,
+  "totalVerbs": 98088,
+  "books": [
+    {
+      "index": 0,
+      "id": "gn",
+      "nativeName": "Prva knjiga Mojsijeva (Postanak)",
+      "enName": "Genesis",
+      "chunkFile": "chunks/01_gn.json",
+      "verseCount": 1533
+    },
+    {
+      "index": 1,
+      "id": "ex",
+      "nativeName": "Druga knjiga Mojsijeva (Izlazak)",
+      "enName": "Exodus",
+      "chunkFile": "chunks/02_ex.json",
+      "verseCount": 1213
+    },
+    {
+      "index": 2,
+      "id": "lv",
+      "nativeName": "Treća knjiga Mojsijeva (Levitska)",
+      "enName": "Leviticus",
+      "chunkFile": "chunks/03_lv.json",
+      "verseCount": 859
+    },
+    {
+      "index": 3,
+      "id": "nm",
+      "nativeName": "Četvrta knjiga Mojsijeva (Brojevi)",
+      "enName": "Numbers",
+      "chunkFile": "chunks/04_nm.json",
+      "verseCount": 1288
+    },
+    {
+      "index": 4,
+      "id": "dt",
+      "nativeName": "Peta knjiga Mojsijeva (Ponovljeni zakon)",
+      "enName": "Deuteronomy",
+      "chunkFile": "chunks/05_dt.json",
+      "verseCount": 959
+    },
+    {
+      "index": 5,
+      "id": "js",
+      "nativeName": "Knjiga Isusa Navina",
+      "enName": "Joshua",
+      "chunkFile": "chunks/06_js.json",
+      "verseCount": 658
+    },
+    {
+      "index": 6,
+      "id": "jz",
+      "nativeName": "Knjiga o sudijama",
+      "enName": "Judges",
+      "chunkFile": "chunks/07_jz.json",
+      "verseCount": 618
+    },
+    {
+      "index": 7,
+      "id": "rt",
+      "nativeName": "Knjiga o Ruti",
+      "enName": "Ruth",
+      "chunkFile": "chunks/08_rt.json",
+      "verseCount": 85
+    },
+    {
+      "index": 8,
+      "id": "1sm",
+      "nativeName": "Prva knjiga Samuilova",
+      "enName": "1 Samuel",
+      "chunkFile": "chunks/09_1sm.json",
+      "verseCount": 811
+    },
+    {
+      "index": 9,
+      "id": "2sm",
+      "nativeName": "Druga knjiga Samuilova",
+      "enName": "2 Samuel",
+      "chunkFile": "chunks/10_2sm.json",
+      "verseCount": 695
+    },
+    {
+      "index": 10,
+      "id": "1rs",
+      "nativeName": "Prva knjiga o carevima",
+      "enName": "1 Kings",
+      "chunkFile": "chunks/11_1rs.json",
+      "verseCount": 817
+    },
+    {
+      "index": 11,
+      "id": "2rs",
+      "nativeName": "Druga knjiga o carevima",
+      "enName": "2 Kings",
+      "chunkFile": "chunks/12_2rs.json",
+      "verseCount": 719
+    },
+    {
+      "index": 12,
+      "id": "1cr",
+      "nativeName": "Prva knjiga dnevnika",
+      "enName": "1 Chronicles",
+      "chunkFile": "chunks/13_1cr.json",
+      "verseCount": 942
+    },
+    {
+      "index": 13,
+      "id": "2cr",
+      "nativeName": "Druga knjiga dnevnika",
+      "enName": "2 Chronicles",
+      "chunkFile": "chunks/14_2cr.json",
+      "verseCount": 822
+    },
+    {
+      "index": 14,
+      "id": "ed",
+      "nativeName": "Knjiga Jezdrina",
+      "enName": "Ezra",
+      "chunkFile": "chunks/15_ed.json",
+      "verseCount": 280
+    },
+    {
+      "index": 15,
+      "id": "ne",
+      "nativeName": "Knjiga Nemijina",
+      "enName": "Nehemiah",
+      "chunkFile": "chunks/16_ne.json",
+      "verseCount": 406
+    },
+    {
+      "index": 16,
+      "id": "et",
+      "nativeName": "Knjiga o Jestiri",
+      "enName": "Esther",
+      "chunkFile": "chunks/17_et.json",
+      "verseCount": 167
+    },
+    {
+      "index": 17,
+      "id": "job",
+      "nativeName": "Knjiga o Jovu",
+      "enName": "Job",
+      "chunkFile": "chunks/18_job.json",
+      "verseCount": 1070
+    },
+    {
+      "index": 18,
+      "id": "sl",
+      "nativeName": "Psalmi",
+      "enName": "Psalms",
+      "chunkFile": "chunks/19_sl.json",
+      "verseCount": 2461
+    },
+    {
+      "index": 19,
+      "id": "pv",
+      "nativeName": "Priče Solomonove",
+      "enName": "Proverbs",
+      "chunkFile": "chunks/20_pv.json",
+      "verseCount": 915
+    },
+    {
+      "index": 20,
+      "id": "ec",
+      "nativeName": "Knjiga propovjednikova",
+      "enName": "Ecclesiastes",
+      "chunkFile": "chunks/21_ec.json",
+      "verseCount": 220
+    },
+    {
+      "index": 21,
+      "id": "ct",
+      "nativeName": "Pjesma nad pjesmama",
+      "enName": "Song of Solomon",
+      "chunkFile": "chunks/22_ct.json",
+      "verseCount": 116
+    },
+    {
+      "index": 22,
+      "id": "is",
+      "nativeName": "Knjiga proroka Isaije",
+      "enName": "Isaiah",
+      "chunkFile": "chunks/23_is.json",
+      "verseCount": 1291
+    },
+    {
+      "index": 23,
+      "id": "jr",
+      "nativeName": "Knjiga proroka Jeremije",
+      "enName": "Jeremiah",
+      "chunkFile": "chunks/24_jr.json",
+      "verseCount": 1364
+    },
+    {
+      "index": 24,
+      "id": "lm",
+      "nativeName": "Plač Jeremijin",
+      "enName": "Lamentations",
+      "chunkFile": "chunks/25_lm.json",
+      "verseCount": 154
+    },
+    {
+      "index": 25,
+      "id": "ez",
+      "nativeName": "Knjiga proroka Jezekilja",
+      "enName": "Ezekiel",
+      "chunkFile": "chunks/26_ez.json",
+      "verseCount": 1273
+    },
+    {
+      "index": 26,
+      "id": "dn",
+      "nativeName": "Knjiga proroka Danila",
+      "enName": "Daniel",
+      "chunkFile": "chunks/27_dn.json",
+      "verseCount": 357
+    },
+    {
+      "index": 27,
+      "id": "os",
+      "nativeName": "Knjiga proroka Osije",
+      "enName": "Hosea",
+      "chunkFile": "chunks/28_os.json",
+      "verseCount": 197
+    },
+    {
+      "index": 28,
+      "id": "jl",
+      "nativeName": "Knjiga proroka Joila",
+      "enName": "Joel",
+      "chunkFile": "chunks/29_jl.json",
+      "verseCount": 73
+    },
+    {
+      "index": 29,
+      "id": "am",
+      "nativeName": "Knjiga proroka Amosa",
+      "enName": "Amos",
+      "chunkFile": "chunks/30_am.json",
+      "verseCount": 146
+    },
+    {
+      "index": 30,
+      "id": "ob",
+      "nativeName": "Knjiga proroka Avdije",
+      "enName": "Obadiah",
+      "chunkFile": "chunks/31_ob.json",
+      "verseCount": 21
+    },
+    {
+      "index": 31,
+      "id": "jn",
+      "nativeName": "Knjiga proroka Jone",
+      "enName": "Jonah",
+      "chunkFile": "chunks/32_jn.json",
+      "verseCount": 48
+    },
+    {
+      "index": 32,
+      "id": "mq",
+      "nativeName": "Knjiga proroka Miheja",
+      "enName": "Micah",
+      "chunkFile": "chunks/33_mq.json",
+      "verseCount": 105
+    },
+    {
+      "index": 33,
+      "id": "na",
+      "nativeName": "Knjiga proroka Nauma",
+      "enName": "Nahum",
+      "chunkFile": "chunks/34_na.json",
+      "verseCount": 47
+    },
+    {
+      "index": 34,
+      "id": "hc",
+      "nativeName": "Knjiga proroka Avakuma",
+      "enName": "Habakkuk",
+      "chunkFile": "chunks/35_hc.json",
+      "verseCount": 56
+    },
+    {
+      "index": 35,
+      "id": "sf",
+      "nativeName": "Knjiga proroka Sofonije",
+      "enName": "Zephaniah",
+      "chunkFile": "chunks/36_sf.json",
+      "verseCount": 53
+    },
+    {
+      "index": 36,
+      "id": "ag",
+      "nativeName": "Knjiga proroka Ageja",
+      "enName": "Haggai",
+      "chunkFile": "chunks/37_ag.json",
+      "verseCount": 38
+    },
+    {
+      "index": 37,
+      "id": "zc",
+      "nativeName": "Knjiga proroka Zaharije",
+      "enName": "Zechariah",
+      "chunkFile": "chunks/38_zc.json",
+      "verseCount": 211
+    },
+    {
+      "index": 38,
+      "id": "ml",
+      "nativeName": "Knjiga proroka Malahije",
+      "enName": "Malachi",
+      "chunkFile": "chunks/39_ml.json",
+      "verseCount": 55
+    },
+    {
+      "index": 39,
+      "id": "mt",
+      "nativeName": "Jevanđelje po Mateju",
+      "enName": "Matthew",
+      "chunkFile": "chunks/40_mt.json",
+      "verseCount": 1067
+    },
+    {
+      "index": 40,
+      "id": "mc",
+      "nativeName": "Jevanđelje po Marku",
+      "enName": "Mark",
+      "chunkFile": "chunks/41_mc.json",
+      "verseCount": 673
+    },
+    {
+      "index": 41,
+      "id": "lc",
+      "nativeName": "Jevanđelje po Luki",
+      "enName": "Luke",
+      "chunkFile": "chunks/42_lc.json",
+      "verseCount": 1149
+    },
+    {
+      "index": 42,
+      "id": "jo",
+      "nativeName": "Jevanđelje po Jovanu",
+      "enName": "John",
+      "chunkFile": "chunks/43_jo.json",
+      "verseCount": 878
+    },
+    {
+      "index": 43,
+      "id": "atos",
+      "nativeName": "Djela apostolska",
+      "enName": "Acts",
+      "chunkFile": "chunks/44_atos.json",
+      "verseCount": 1002
+    },
+    {
+      "index": 44,
+      "id": "rm",
+      "nativeName": "Poslanica Rimljanima",
+      "enName": "Romans",
+      "chunkFile": "chunks/45_rm.json",
+      "verseCount": 430
+    },
+    {
+      "index": 45,
+      "id": "1co",
+      "nativeName": "Prva poslanica Korinćanima",
+      "enName": "1 Corinthians",
+      "chunkFile": "chunks/46_1co.json",
+      "verseCount": 436
+    },
+    {
+      "index": 46,
+      "id": "2co",
+      "nativeName": "Druga poslanica Korinćanima",
+      "enName": "2 Corinthians",
+      "chunkFile": "chunks/47_2co.json",
+      "verseCount": 255
+    },
+    {
+      "index": 47,
+      "id": "gl",
+      "nativeName": "Poslanica Galatima",
+      "enName": "Galatians",
+      "chunkFile": "chunks/48_gl.json",
+      "verseCount": 149
+    },
+    {
+      "index": 48,
+      "id": "ef",
+      "nativeName": "Poslanica Efescima",
+      "enName": "Ephesians",
+      "chunkFile": "chunks/49_ef.json",
+      "verseCount": 155
+    },
+    {
+      "index": 49,
+      "id": "fp",
+      "nativeName": "Poslanica Filipljanima",
+      "enName": "Philippians",
+      "chunkFile": "chunks/50_fp.json",
+      "verseCount": 104
+    },
+    {
+      "index": 50,
+      "id": "cl",
+      "nativeName": "Poslanica Kološanima",
+      "enName": "Colossians",
+      "chunkFile": "chunks/51_cl.json",
+      "verseCount": 95
+    },
+    {
+      "index": 51,
+      "id": "1ts",
+      "nativeName": "Prva poslanica Solunjanima",
+      "enName": "1 Thessalonians",
+      "chunkFile": "chunks/52_1ts.json",
+      "verseCount": 89
+    },
+    {
+      "index": 52,
+      "id": "2ts",
+      "nativeName": "Druga poslanica Solunjanima",
+      "enName": "2 Thessalonians",
+      "chunkFile": "chunks/53_2ts.json",
+      "verseCount": 47
+    },
+    {
+      "index": 53,
+      "id": "1tm",
+      "nativeName": "Prva poslanica Timotiju",
+      "enName": "1 Timothy",
+      "chunkFile": "chunks/54_1tm.json",
+      "verseCount": 113
+    },
+    {
+      "index": 54,
+      "id": "2tm",
+      "nativeName": "Druga poslanica Timotiju",
+      "enName": "2 Timothy",
+      "chunkFile": "chunks/55_2tm.json",
+      "verseCount": 83
+    },
+    {
+      "index": 55,
+      "id": "tt",
+      "nativeName": "Poslanica Titu",
+      "enName": "Titus",
+      "chunkFile": "chunks/56_tt.json",
+      "verseCount": 46
+    },
+    {
+      "index": 56,
+      "id": "fm",
+      "nativeName": "Poslanica Filimonu",
+      "enName": "Philemon",
+      "chunkFile": "chunks/57_fm.json",
+      "verseCount": 24
+    },
+    {
+      "index": 57,
+      "id": "hb",
+      "nativeName": "Poslanica Jevrejima",
+      "enName": "Hebrews",
+      "chunkFile": "chunks/58_hb.json",
+      "verseCount": 303
+    },
+    {
+      "index": 58,
+      "id": "tg",
+      "nativeName": "Poslanica Jakovljeva",
+      "enName": "James",
+      "chunkFile": "chunks/59_tg.json",
+      "verseCount": 108
+    },
+    {
+      "index": 59,
+      "id": "1pe",
+      "nativeName": "Prva poslanica Petrova",
+      "enName": "1 Peter",
+      "chunkFile": "chunks/60_1pe.json",
+      "verseCount": 105
+    },
+    {
+      "index": 60,
+      "id": "2pe",
+      "nativeName": "Druga poslanica Petrova",
+      "enName": "2 Peter",
+      "chunkFile": "chunks/61_2pe.json",
+      "verseCount": 61
+    },
+    {
+      "index": 61,
+      "id": "1jo",
+      "nativeName": "Prva poslanica Jovanova",
+      "enName": "1 John",
+      "chunkFile": "chunks/62_1jo.json",
+      "verseCount": 105
+    },
+    {
+      "index": 62,
+      "id": "2jo",
+      "nativeName": "Druga poslanica Jovanova",
+      "enName": "2 John",
+      "chunkFile": "chunks/63_2jo.json",
+      "verseCount": 13
+    },
+    {
+      "index": 63,
+      "id": "3jo",
+      "nativeName": "Treća poslanica Jovanova",
+      "enName": "3 John",
+      "chunkFile": "chunks/64_3jo.json",
+      "verseCount": 15
+    },
+    {
+      "index": 64,
+      "id": "jd",
+      "nativeName": "Poslanica Judina",
+      "enName": "Jude",
+      "chunkFile": "chunks/65_jd.json",
+      "verseCount": 25
+    },
+    {
+      "index": 65,
+      "id": "ap",
+      "nativeName": "Otkrivenje",
+      "enName": "Revelation",
+      "chunkFile": "chunks/66_ap.json",
+      "verseCount": 404
+    }
+  ]
+}

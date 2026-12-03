@@ -49,10 +49,11 @@ export interface RawDictEntry {
   tbl?: [string, string[], string[][]][];
   /** Fallback attested forms when full morphological generation was unavailable */
   att?: string[];
-  // Polish & Czech & German & Spanish & French compact verb fields
+  // Polish & Czech & German & Spanish & French & Croatian & Bosnian compact verb fields
   pr?: string[];
   pa?: string[];
   ps?: string[];
+  ao?: string[];
   fu?: string[];
   im?: string[];
   pt?: string[];
@@ -150,6 +151,8 @@ export const DICT_KINDS_BY_LANG: Record<LanguageCode, DictKind[]> = {
   cs: ['v', 'n', 'a', 'b', 'r', 'x'],
   es: ['v', 'n', 'a', 'b', 'r', 'd', 'x'],
   fr: ['v', 'n', 'a', 'b', 'r', 'd', 'x'],
+  hr: ['v', 'n', 'a', 'b', 'r', 'x'],
+  bs: ['v', 'n', 'a', 'b', 'r', 'x'],
 };
 
 /** Resolve a human-readable POS badge & compact short tag, refining 'x' into Prep/Conj/Part/Num/Interj. */
@@ -229,14 +232,37 @@ export const FEATURED_WORDS: Record<
     { lemma: 'beau', kind: 'a' },
     { lemma: 'le', kind: 'd' },
   ],
+  hr: [
+    { lemma: 'biti', kind: 'v' },
+    { lemma: 'htjeti', kind: 'v' },
+    { lemma: 'pisati', kind: 'v' },
+    { lemma: 'čovjek', kind: 'n', gender: 'm-anim' },
+    { lemma: 'vlak', kind: 'n', gender: 'm-inan' },
+    { lemma: 'kuća', kind: 'n', gender: 'f' },
+    { lemma: 'dijete', kind: 'n', gender: 'n' },
+    { lemma: 'dobar', kind: 'a' },
+    { lemma: 'tko', kind: 'r' },
+  ],
+  bs: [
+    { lemma: 'biti', kind: 'v' },
+    { lemma: 'htjeti', kind: 'v' },
+    { lemma: 'pisati', kind: 'v' },
+    { lemma: 'čovjek', kind: 'n', gender: 'm-anim' },
+    { lemma: 'voz', kind: 'n', gender: 'm-inan' },
+    { lemma: 'kahva', kind: 'n', gender: 'f' },
+    { lemma: 'dijete', kind: 'n', gender: 'n' },
+    { lemma: 'lijep', kind: 'a' },
+    { lemma: 'ko', kind: 'r' },
+  ],
 };
 
-/** Fold diacritics and special Latin letters (ł→l, ß→ss, œ→oe, æ→ae) to lowercase ASCII. */
+/** Fold diacritics and special Latin letters (ł→l, đ→d, ß→ss, œ→oe, æ→ae) to lowercase ASCII. */
 export function foldSearchText(text: string): string {
   return text
     .trim()
     .toLowerCase()
     .replace(/ł/g, 'l')
+    .replace(/đ/g, 'd')
     .replace(/ß|ẞ/g, 'ss')
     .replace(/œ/g, 'oe')
     .replace(/æ/g, 'ae')
@@ -310,6 +336,21 @@ const AUXILIARY_PARTICLES = new Set([
   'ne',
   'pas',
   'en',
+  'sam',
+  'si',
+  'je',
+  'smo',
+  'ste',
+  'su',
+  'cu',
+  'ces',
+  'ce',
+  'cemo',
+  'cete',
+  'bih',
+  'bi',
+  'bismo',
+  'biste',
 ]);
 
 /**
@@ -1126,6 +1167,124 @@ function expandFrenchTables(lemma: string, raw: RawDictEntry): DictTable[] {
   return tables;
 }
 
+function expandBhsTables(lemma: string, raw: RawDictEntry, lang: 'hr' | 'bs'): DictTable[] {
+  const tables: DictTable[] = [];
+  const langLabel = lang === 'bs' ? 'Bosnian' : 'Croatian';
+
+  if (raw.k === 'v') {
+    const pr = raw.pr ?? [];
+    const pa = raw.pa ?? [];
+    const fu = raw.fu ?? [];
+    const ao = raw.ao ?? [];
+    const im = raw.im ?? [];
+    const pt = raw.pt ?? [];
+    const persons = ['1sg (ja)', '2sg (ti)', '3sg (on/ona/ono)', '1pl (mi)', '2pl (vi)', '3pl (oni/one/ona)'];
+
+    if (pr.some(Boolean) || fu.some(Boolean)) {
+      const isBiti = lemma === 'biti';
+      tables.push({
+        title: isBiti ? 'Present (Imperfective & Perfective)' : 'Present & Future I',
+        subtitle:
+          !isBiti && lang === 'bs' && lemma.endsWith('ti')
+            ? 'Both separated (pisat ću) and fused (pisaću) Future I are standard in Bosnian'
+            : undefined,
+        headers: isBiti
+          ? ['Person', 'Present (enclitic / full)', 'Perfective / Fut. II']
+          : ['Person', 'Present (Prezent)', 'Future I (Futur I)'],
+        rows: persons.map((p, i) => [p, dash(pr[i]), dash(fu[i])]),
+      });
+    }
+
+    // Past (Perfekt): pa = [m, f, n, mp, fp, np]
+    const [m = '', f = '', n = '', mp = '', fp = '', np = ''] = pa;
+    if (m || f || mp) {
+      tables.push({
+        title: 'Past Tense (Perfekt)',
+        headers: ['Person', 'Masc.', 'Fem.', 'Neut.'],
+        rows: [
+          ['1sg (ja)', m ? `${m} sam` : '—', f ? `${f} sam` : '—', '—'],
+          ['2sg (ti)', m ? `${m} si` : '—', f ? `${f} si` : '—', '—'],
+          ['3sg', m ? `${m} je` : '—', f ? `${f} je` : '—', n ? `${n} je` : '—'],
+          ['1pl (mi)', mp ? `${mp} smo` : '—', fp ? `${fp} smo` : '—', '—'],
+          ['2pl / formal (vi)', mp ? `${mp} ste` : '—', fp ? `${fp} ste` : '—', '—'],
+          ['3pl', mp ? `${mp} su` : '—', fp ? `${fp} su` : '—', np ? `${np} su` : '—'],
+        ],
+      });
+
+      tables.push({
+        title: 'Conditional (Kondicional I)',
+        headers: ['Person', 'Masc.', 'Fem.', 'Neut.'],
+        rows: [
+          ['1sg (ja)', m ? `${m} bih` : '—', f ? `${f} bih` : '—', '—'],
+          ['2sg (ti)', m ? `${m} bi` : '—', f ? `${f} bi` : '—', '—'],
+          ['3sg', m ? `${m} bi` : '—', f ? `${f} bi` : '—', n ? `${n} bi` : '—'],
+          ['1pl (mi)', mp ? `${mp} bismo` : '—', fp ? `${fp} bismo` : '—', '—'],
+          ['2pl / formal (vi)', mp ? `${mp} biste` : '—', fp ? `${fp} biste` : '—', '—'],
+          ['3pl', mp ? `${mp} bi` : '—', fp ? `${fp} bi` : '—', np ? `${np} bi` : '—'],
+        ],
+      });
+    }
+
+    if (ao.some(Boolean)) {
+      tables.push({
+        title: 'Aorist (Literary / Narrative Past)',
+        headers: ['Person', 'Aorist'],
+        rows: persons.map((p, i) => [p, dash(ao[i])]),
+      });
+    }
+
+    const extraRows: string[][] = [];
+    if (im.some(Boolean)) {
+      extraRows.push(['Imperative (ti / mi / vi)', `${dash(im[0])} · ${dash(im[1])} · ${dash(im[2])}`]);
+    }
+    if (pt[0] || pt[1] || pt[2]) {
+      extraRows.push(['Passive participle (m. / f. / n.)', `${dash(pt[0])} / ${dash(pt[1])} / ${dash(pt[2])}`]);
+    }
+    if (pt[3]) extraRows.push(['Present verbal adverb (gl. prilog sadašnji)', pt[3]]);
+    if (pt[4]) extraRows.push(['Past verbal adverb (gl. prilog prošli)', pt[4]]);
+    if (extraRows.length > 0) {
+      tables.push({
+        title: 'Imperative & Non-finite Forms',
+        headers: ['Form', langLabel],
+        rows: extraRows,
+      });
+    }
+  } else if (raw.k === 'n') {
+    const cases = [
+      '1. Nom (Nominativ)',
+      '2. Gen (Genitiv)',
+      '3. Dat (Dativ)',
+      '4. Acc (Akuzativ)',
+      '5. Voc (Vokativ)',
+      '6. Loc (Lokativ)',
+      '7. Inst (Instrumental)',
+    ];
+    const sg = raw.s ?? [];
+    const pl = raw.p ?? [];
+    tables.push({
+      title: 'Noun Declension (7 Cases)',
+      headers: ['Case', 'Singular (Jednina)', 'Plural (Množina)'],
+      rows: cases.map((label, i) => [label, dash(sg[i]), dash(pl[i])]),
+    });
+  } else if (raw.k === 'a' && raw.c) {
+    const cases = ['1. Nom', '2. Gen', '3. Dat', '4. Acc', '6. Loc', '7. Inst'];
+    tables.push({
+      title: 'Declension (6 Cases × Gender)',
+      headers: ['Case', 'm.sg.', 'n.sg.', 'f.sg.', 'm.pl.', 'f.pl.'],
+      rows: cases.map((c, i) => [c, ...(raw.c?.[i] ?? []).map(dash)]),
+    });
+    if (raw.cmp && raw.cmp.some(Boolean)) {
+      tables.push({
+        title: 'Comparison',
+        headers: ['Positive', 'Comparative', 'Superlative'],
+        rows: [[lemma, dash(raw.cmp[0]), dash(raw.cmp[1])]],
+      });
+    }
+  }
+
+  return tables;
+}
+
 export function expandEntryToTables(
   lang: LanguageCode,
   lemma: string,
@@ -1163,6 +1322,7 @@ export function expandEntryToTables(
   if (lang === 'cs') return expandCzechTables(lemma, raw);
   if (lang === 'de') return expandGermanTables(lemma, raw);
   if (lang === 'fr') return expandFrenchTables(lemma, raw);
+  if (lang === 'hr' || lang === 'bs') return expandBhsTables(lemma, raw, lang);
   return expandSpanishTables(lemma, raw);
 }
 

@@ -1,0 +1,133 @@
+{
+  "id": "bs-corovic-pripovijetke",
+  "language": "bs",
+  "title": "Hercegovačke pripovijetke",
+  "subtitle": "Svetozar Ćorović · Herzegovinian Stories",
+  "translationSource": "ĆOROVIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 2984,
+  "quizVerses": 2974,
+  "totalVerbs": 7639,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Hercegovačke pripovijetke · Majstor-Petrovo srce",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 277
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Hercegovačke pripovijetke · Vladika u Poljicama",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 337
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Hercegovačke pripovijetke · Pop Tandrkalo",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 183
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Hercegovačke pripovijetke · Baba Ainđina slava",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 269
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Hercegovačke pripovijetke · Baba Jovanina smrt",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 251
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Hercegovačke pripovijetke · Markova ostavka",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 256
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Hercegovačke pripovijetke · Stana Rankovićeva",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 231
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Hercegovačke pripovijetke · On",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 310
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Hercegovačke pripovijetke · Događaj",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 153
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Hercegovačke pripovijetke · Drugovi",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 125
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Hercegovačke pripovijetke · Daša",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 161
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Hercegovačke pripovijetke · Jedinac",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 118
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Hercegovačke pripovijetke · Kupovina",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 153
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Hercegovačke pripovijetke · Latinka",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 90
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Hercegovačke pripovijetke · Ispod vrba",
+      "enName": "Herzegovinian Stories",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 70
+    }
+  ]
+}

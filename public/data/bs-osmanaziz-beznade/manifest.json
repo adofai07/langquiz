@@ -1,0 +1,149 @@
+{
+  "id": "bs-osmanaziz-beznade",
+  "language": "bs",
+  "title": "Bez nade",
+  "subtitle": "Osman-Aziz · Without Hope",
+  "translationSource": "OSMAN-AZIZ → EN",
+  "unit": "sentence",
+  "totalVerses": 4117,
+  "quizVerses": 4113,
+  "totalVerbs": 17342,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Bez nade · Glava I",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 184
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Bez nade · Glava II",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 249
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Bez nade · Glava III",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 242
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Bez nade · Glava IV",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 263
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Bez nade · Glava V",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 181
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Bez nade · Glava VI",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 201
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Bez nade · Glava VII",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 268
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Bez nade · Glava VIII",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 332
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Bez nade · Glava IX",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 283
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Bez nade · Glava X",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 295
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Bez nade · Glava XI",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 271
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Bez nade · Glava XII",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 247
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Bez nade · Glava XIII",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 306
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Bez nade · Glava XIV",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 252
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Bez nade · Glava XV",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 283
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Bez nade · Glava XVI",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 144
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Bez nade · Glava XVII",
+      "enName": "Without Hope",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 116
+    }
+  ]
+}

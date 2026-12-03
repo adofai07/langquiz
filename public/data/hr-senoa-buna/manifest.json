@@ -1,0 +1,389 @@
+{
+  "id": "hr-senoa-buna",
+  "language": "hr",
+  "title": "Seljačka buna",
+  "subtitle": "August Šenoa · The Peasants' Revolt",
+  "translationSource": "ŠENOA → EN",
+  "unit": "sentence",
+  "totalVerses": 6976,
+  "quizVerses": 6951,
+  "totalVerbs": 16753,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Seljačka buna · I",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 196
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Seljačka buna · II",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 249
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Seljačka buna · III",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 283
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Seljačka buna · IV (1)",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 200
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Seljačka buna · IV (2)",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 189
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Seljačka buna · V",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 208
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Seljačka buna · VI (1)",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 200
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Seljačka buna · VI (2)",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 174
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Seljačka buna · VII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 93
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Seljačka buna · VIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 155
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Seljačka buna · IX",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 302
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Seljačka buna · X",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 282
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Seljačka buna · XI",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 176
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Seljačka buna · XII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 183
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Seljačka buna · XIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 143
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Seljačka buna · XIV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 122
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Seljačka buna · XV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 42
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Seljačka buna · XVI",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 128
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Seljačka buna · XVII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 131
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Seljačka buna · XVIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 130
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Seljačka buna · XIX",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 130
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Seljačka buna · XX",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 202
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Seljačka buna · XXI",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 66
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Seljačka buna · XXII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 107
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Seljačka buna · XXIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 84
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Seljačka buna · XXIV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 170
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Seljačka buna · XXV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 116
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Seljačka buna · XXVI",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 72
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Seljačka buna · XXVII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 116
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "Seljačka buna · XXVIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 178
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "Seljačka buna · XXIX",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 119
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "Seljačka buna · XXX",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 104
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "Seljačka buna · XXXI",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 58
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "Seljačka buna · XXXII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 326
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "Seljačka buna · XXXIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 243
+    },
+    {
+      "index": 35,
+      "id": "ch36",
+      "nativeName": "Seljačka buna · XXXIV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/36_ch36.json",
+      "verseCount": 83
+    },
+    {
+      "index": 36,
+      "id": "ch37",
+      "nativeName": "Seljačka buna · XXXV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/37_ch37.json",
+      "verseCount": 345
+    },
+    {
+      "index": 37,
+      "id": "ch38",
+      "nativeName": "Seljačka buna · XXXVI",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/38_ch38.json",
+      "verseCount": 139
+    },
+    {
+      "index": 38,
+      "id": "ch39",
+      "nativeName": "Seljačka buna · XXXVII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/39_ch39.json",
+      "verseCount": 146
+    },
+    {
+      "index": 39,
+      "id": "ch40",
+      "nativeName": "Seljačka buna · XXXVIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/40_ch40.json",
+      "verseCount": 152
+    },
+    {
+      "index": 40,
+      "id": "ch41",
+      "nativeName": "Seljačka buna · XXXIX",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/41_ch41.json",
+      "verseCount": 102
+    },
+    {
+      "index": 41,
+      "id": "ch42",
+      "nativeName": "Seljačka buna · XL",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/42_ch42.json",
+      "verseCount": 66
+    },
+    {
+      "index": 42,
+      "id": "ch43",
+      "nativeName": "Seljačka buna · XLI",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/43_ch43.json",
+      "verseCount": 66
+    },
+    {
+      "index": 43,
+      "id": "ch44",
+      "nativeName": "Seljačka buna · XLII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/44_ch44.json",
+      "verseCount": 29
+    },
+    {
+      "index": 44,
+      "id": "ch45",
+      "nativeName": "Seljačka buna · XLIII",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/45_ch45.json",
+      "verseCount": 111
+    },
+    {
+      "index": 45,
+      "id": "ch46",
+      "nativeName": "Seljačka buna · XLIV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/46_ch46.json",
+      "verseCount": 39
+    },
+    {
+      "index": 46,
+      "id": "ch47",
+      "nativeName": "Seljačka buna · XLV",
+      "enName": "The Peasants' Revolt",
+      "chunkFile": "chunks/47_ch47.json",
+      "verseCount": 21
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "hr-simunovic-alkar",
+  "language": "hr",
+  "title": "Alkar",
+  "subtitle": "Dinko Šimunović · Alkar",
+  "translationSource": "ŠIMUNOVIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 1165,
+  "quizVerses": 1163,
+  "totalVerbs": 4391,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Alkar · 1",
+      "enName": "Alkar",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 183
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Alkar · 2",
+      "enName": "Alkar",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 160
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Alkar · 3",
+      "enName": "Alkar",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 176
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Alkar · 4",
+      "enName": "Alkar",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 205
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Alkar · 5",
+      "enName": "Alkar",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 137
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Alkar · 6",
+      "enName": "Alkar",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 242
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Alkar · 7",
+      "enName": "Alkar",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 62
+    }
+  ]
+}

@@ -35,9 +35,9 @@ DICT_ROOT = DATA_DIR / "dict"
 
 
 def fold_ascii(text: str) -> str:
-    """Fold diacritics and special Latin letters (ł->l, ß->ss, œ->oe, æ->ae) to plain lowercase ASCII."""
+    """Fold diacritics and special Latin letters (ł->l, đ->d, ß->ss, œ->oe, æ->ae) to plain lowercase ASCII."""
     s = text.strip().lower()
-    s = s.replace("ł", "l").replace("ß", "ss").replace("ẞ", "ss").replace("œ", "oe").replace("æ", "ae")
+    s = s.replace("ł", "l").replace("đ", "d").replace("ß", "ss").replace("ẞ", "ss").replace("œ", "oe").replace("æ", "ae")
     nfd = unicodedata.normalize("NFD", s)
     return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
 
@@ -176,6 +176,70 @@ CORE_INVARIABLES: Dict[str, Dict[Tuple[str, str], Tuple[str, str, int]]] = {
         ("très", "b"): ("very", "adv.", 400000),
         ("beaucoup", "b"): ("much, a lot, many", "adv.", 350000),
     },
+    "hr": {
+        ("i", "x"): ("and; also", "conj.", 500000),
+        ("a", "x"): ("and, whereas, but", "conj.", 450000),
+        ("ali", "x"): ("but, however", "conj.", 450000),
+        ("ili", "x"): ("or", "conj.", 350000),
+        ("jer", "x"): ("because, for", "conj.", 350000),
+        ("da", "x"): ("that; yes", "conj. / particle", 500000),
+        ("ne", "x"): ("no, not", "particle", 500000),
+        ("li", "x"): ("interrogative particle (whether)", "particle", 400000),
+        ("zar", "x"): ("really? (rhetorical question particle)", "particle", 250000),
+        ("samo", "x"): ("only, just, merely", "particle / conj.", 400000),
+        ("već", "b"): ("already; rather, but", "adv. / conj.", 350000),
+        ("još", "b"): ("still, yet, more", "adv.", 350000),
+        ("uvijek", "b"): ("always", "adv.", 300000),
+        ("nikad", "b"): ("never", "adv.", 250000),
+        ("nikada", "b"): ("never", "adv.", 250000),
+        ("ovdje", "b"): ("here", "adv.", 300000),
+        ("tamo", "b"): ("there", "adv.", 300000),
+        ("gdje", "b"): ("where", "adv.", 350000),
+        ("kada", "b"): ("when", "adv. / conj.", 350000),
+        ("kad", "b"): ("when", "adv. / conj.", 350000),
+        ("kako", "b"): ("how; as", "adv. / conj.", 350000),
+        ("zašto", "b"): ("why", "adv.", 300000),
+        ("zato", "b"): ("therefore, that is why", "adv.", 280000),
+        ("koliko", "b"): ("how much, how many", "adv.", 250000),
+        ("također", "b"): ("also, too", "adv.", 250000),
+        ("ipak", "b"): ("still, nevertheless, yet", "adv.", 250000),
+        ("možda", "b"): ("maybe, perhaps", "adv.", 280000),
+        ("baš", "x"): ("just, really, precisely", "particle", 260000),
+        ("čak", "x"): ("even", "particle", 260000),
+    },
+    "bs": {
+        ("i", "x"): ("and; also", "conj.", 500000),
+        ("a", "x"): ("and, whereas, but", "conj.", 450000),
+        ("ali", "x"): ("but, however", "conj.", 450000),
+        ("ili", "x"): ("or", "conj.", 350000),
+        ("jer", "x"): ("because, for", "conj.", 350000),
+        ("da", "x"): ("that; yes (also forms da + present)", "conj. / particle", 500000),
+        ("ne", "x"): ("no, not", "particle", 500000),
+        ("li", "x"): ("interrogative particle (whether)", "particle", 400000),
+        ("zar", "x"): ("really? (rhetorical question particle)", "particle", 250000),
+        ("samo", "x"): ("only, just, merely", "particle / conj.", 400000),
+        ("već", "b"): ("already; rather, but", "adv. / conj.", 350000),
+        ("još", "b"): ("still, yet, more", "adv.", 350000),
+        ("uvijek", "b"): ("always", "adv.", 300000),
+        ("nikad", "b"): ("never", "adv.", 250000),
+        ("nikada", "b"): ("never", "adv.", 250000),
+        ("ovdje", "b"): ("here", "adv.", 300000),
+        ("tamo", "b"): ("there", "adv.", 300000),
+        ("gdje", "b"): ("where", "adv.", 350000),
+        ("kada", "b"): ("when", "adv. / conj.", 350000),
+        ("kad", "b"): ("when", "adv. / conj.", 350000),
+        ("kako", "b"): ("how; as", "adv. / conj.", 350000),
+        ("zašto", "b"): ("why", "adv.", 300000),
+        ("zato", "b"): ("therefore, that is why", "adv.", 280000),
+        ("koliko", "b"): ("how much, how many", "adv.", 250000),
+        ("također", "b"): ("also, too", "adv.", 250000),
+        ("ipak", "b"): ("still, nevertheless, yet", "adv.", 250000),
+        ("možda", "b"): ("maybe, perhaps", "adv.", 280000),
+        ("baš", "x"): ("just, really, precisely", "particle", 260000),
+        ("čak", "x"): ("even", "particle", 260000),
+        ("lahko", "b"): ("easily, lightly (Bosnian h-form of lako)", "adv.", 220000),
+        ("bujrum", "x"): ("welcome, please come in / help yourself", "interj.", 200000),
+    },
 }
 
 DE_PREP_INFO: Dict[str, Tuple[List[str], List[str]]] = {
@@ -226,6 +290,51 @@ ES_PREP_VARIANTS: Dict[str, List[str]] = {
 FR_PREP_VARIANTS: Dict[str, List[str]] = {
     "à": ["au (à + le)", "aux (à + les)"],
     "de": ["du (de + le)", "des (de + les)", "d' (before vowel/mute h)"],
+}
+
+BHS_PREP_INFO: Dict[str, Tuple[List[str], List[str]]] = {
+    "u": (["Loc. (location)", "Acc. (motion into)", "Gen. (possession/literary)"], []),
+    "na": (["Loc. (location on)", "Acc. (motion onto)"], []),
+    "o": (["Loc. (about)", "Acc. (against)"], []),
+    "po": (["Loc. (around / according to)", "Acc. (for / to fetch)"], []),
+    "pri": (["Loc."], []),
+    "bez": (["Gen."], []),
+    "od": (["Gen."], []),
+    "do": (["Gen."], []),
+    "iz": (["Gen."], []),
+    "kod": (["Gen."], []),
+    "zbog": (["Gen."], []),
+    "radi": (["Gen."], []),
+    "poslije": (["Gen."], []),
+    "prije": (["Gen."], []),
+    "oko": (["Gen."], []),
+    "ispod": (["Gen."], []),
+    "iznad": (["Gen."], []),
+    "ispred": (["Gen."], []),
+    "iza": (["Gen."], []),
+    "između": (["Gen."], []),
+    "protiv": (["Gen."], []),
+    "osim": (["Gen."], []),
+    "pokraj": (["Gen."], []),
+    "pored": (["Gen."], []),
+    "umjesto": (["Gen."], []),
+    "putem": (["Gen."], []),
+    "k": (["Dat."], ["ka (before k/g/h)"]),
+    "ka": (["Dat."], ["k"]),
+    "prema": (["Dat."], []),
+    "nasuprot": (["Dat."], []),
+    "uprkos": (["Dat."], []),
+    "usprkos": (["Dat."], []),
+    "kroz": (["Acc."], ["kroza"]),
+    "niz": (["Acc."], ["niza"]),
+    "uz": (["Acc."], ["uza"]),
+    "za": (["Acc. (for)", "Inst. (behind / during)", "Gen. (during)"], []),
+    "s": (["Inst. (with)", "Gen. (down from)"], ["sa (before s/š/z/ž/clusters)"]),
+    "sa": (["Inst. (with)", "Gen. (down from)"], ["s"]),
+    "pred": (["Acc. (motion)", "Inst. (location)"], ["preda"]),
+    "nad": (["Acc. (motion)", "Inst. (location)"], ["nada"]),
+    "pod": (["Acc. (motion)", "Inst. (location)"], ["poda"]),
+    "među": (["Acc. (motion)", "Inst. (location)"], []),
 }
 
 PL_CASE_LABELS = {"nom": "Nom.", "gen": "Gen.", "dat": "Dat.", "acc": "Acc.", "inst": "Inst.", "loc": "Loc.", "voc": "Voc."}
@@ -2920,6 +3029,853 @@ def build_french(
 
 
 # =============================================================================
+# 6. CROATIAN (hr) & BOSNIAN (bs) BUILDER (UniMorph hbs + Kaikki + Rules)
+# =============================================================================
+
+def _bhs_strip_pitch(s: str) -> str:
+    out: List[str] = []
+    for ch in s:
+        if ch in "čćđšžČĆĐŠŽ":
+            out.append(ch)
+        else:
+            nfd = unicodedata.normalize("NFD", ch)
+            out.append("".join(c for c in nfd if unicodedata.category(c) != "Mn"))
+    return "".join(out)
+
+
+def _bhs_closed_pronouns(lang: str) -> Dict[Tuple[str, str], dict]:
+    who_lem = "ko" if lang == "bs" else "tko"
+    what_lem = "šta" if lang == "bs" else "što"
+    nobody_lem = "niko" if lang == "bs" else "nitko"
+    tbls: Dict[Tuple[str, str], dict] = {
+        ("ja", "r"): {
+            "t": "1sg pron.",
+            "tbl": [["Personal Pronoun (ja — I)", ["Case", "Full", "Clitic"], [
+                ["Nom", "ja", "—"], ["Gen", "mene", "me"], ["Dat", "meni", "mi"],
+                ["Acc", "mene", "me"], ["Voc", "—", "—"], ["Loc", "meni", "—"], ["Inst", "mnom / mnome", "—"],
+            ]]],
+        },
+        ("ti", "r"): {
+            "t": "2sg pron.",
+            "tbl": [["Personal Pronoun (ti — you sg.)", ["Case", "Full", "Clitic"], [
+                ["Nom", "ti", "—"], ["Gen", "tebe", "te"], ["Dat", "tebi", "ti"],
+                ["Acc", "tebe", "te"], ["Voc", "ti", "—"], ["Loc", "tebi", "—"], ["Inst", "tobom", "—"],
+            ]]],
+        },
+        ("on", "r"): {
+            "t": "3rd pron.",
+            "tbl": [["Personal Pronoun (on / ona / ono / oni)", ["Case", "Masc. / Neut.", "Fem.", "Plural"], [
+                ["Nom", "on / ono", "ona", "oni / one / ona"],
+                ["Gen", "njega / ga", "nje / je", "njih / ih"],
+                ["Dat", "njemu / mu", "njoj / joj", "njima / im"],
+                ["Acc", "njega / ga / nj", "nju / je / ju", "njih / ih"],
+                ["Loc", "njemu", "njoj", "njima"],
+                ["Inst", "njim / njime", "njom / njome", "njima"],
+            ]]],
+        },
+        ("mi", "r"): {
+            "t": "1pl pron.",
+            "tbl": [["Personal Pronoun (mi — we)", ["Case", "Full", "Clitic"], [
+                ["Nom", "mi", "—"], ["Gen", "nas", "nas"], ["Dat", "nama", "nam"],
+                ["Acc", "nas", "nas"], ["Loc", "nama", "—"], ["Inst", "nama", "—"],
+            ]]],
+        },
+        ("vi", "r"): {
+            "t": "2pl / formal pron.",
+            "tbl": [["Personal Pronoun (vi — you pl. / formal)", ["Case", "Full", "Clitic"], [
+                ["Nom", "vi", "—"], ["Gen", "vas", "vas"], ["Dat", "vama", "vam"],
+                ["Acc", "vas", "vas"], ["Voc", "vi", "—"], ["Loc", "vama", "—"], ["Inst", "vama", "—"],
+            ]]],
+        },
+        ("sebe", "r"): {
+            "t": "refl. pron.",
+            "tbl": [["Reflexive Pronoun (sebe / se)", ["Case", "Full", "Clitic"], [
+                ["Gen", "sebe", "se"], ["Dat", "sebi", "si"], ["Acc", "sebe", "se"],
+                ["Loc", "sebi", "—"], ["Inst", "sobom", "—"],
+            ]]],
+        },
+        (who_lem, "r"): {
+            "t": "interr. pron.",
+            "tbl": [[f"Interrogative Pronoun ({who_lem} — who)", ["Case", "Form"], [
+                ["Nom", who_lem], ["Gen", "koga"], ["Dat", "kome / komu"],
+                ["Acc", "koga"], ["Loc", "kome / komu"], ["Inst", "kim / kime"],
+            ]]],
+        },
+        (what_lem, "r"): {
+            "t": "interr. pron.",
+            "tbl": [[f"Interrogative Pronoun ({what_lem} — what)", ["Case", "Form"], [
+                ["Nom", what_lem], ["Gen", "čega"], ["Dat", "čemu"],
+                ["Acc", what_lem], ["Loc", "čemu"], ["Inst", "čim / čime"],
+            ]]],
+        },
+        (nobody_lem, "r"): {
+            "t": "neg. pron.",
+            "tbl": [[f"Negative Pronoun ({nobody_lem} — nobody)", ["Case", "Form"], [
+                ["Nom", nobody_lem], ["Gen", "nikoga"], ["Dat", "nikome / nikomu"],
+                ["Acc", "nikoga"], ["Loc", "nikome / nikomu"], ["Inst", "nikim / nikime"],
+            ]]],
+        },
+        ("ništa", "r"): {
+            "t": "neg. pron.",
+            "tbl": [["Negative Pronoun (ništa — nothing)", ["Case", "Form"], [
+                ["Nom", "ništa"], ["Gen", "ničega"], ["Dat", "ničemu"],
+                ["Acc", "ništa"], ["Loc", "ničemu"], ["Inst", "ničim / ničime"],
+            ]]],
+        },
+        ("ovaj", "r"): {
+            "t": "dem. pron.",
+            "tbl": [["Demonstrative (ovaj — this)", ["Case", "m.sg.", "n.sg.", "f.sg.", "pl."], [
+                ["Nom", "ovaj", "ovo", "ova", "ovi / ove / ova"],
+                ["Gen", "ovog(a)", "ovog(a)", "ove", "ovih"],
+                ["Dat", "ovom(e)", "ovom(e)", "ovoj", "ovim(a)"],
+                ["Acc", "ovaj / ovog(a)", "ovo", "ovu", "ove / ova"],
+                ["Loc", "ovom(e)", "ovom(e)", "ovoj", "ovim(a)"],
+                ["Inst", "ovim", "ovim", "ovom", "ovim(a)"],
+            ]]],
+        },
+        ("taj", "r"): {
+            "t": "dem. pron.",
+            "tbl": [["Demonstrative (taj — that)", ["Case", "m.sg.", "n.sg.", "f.sg.", "pl."], [
+                ["Nom", "taj", "to", "ta", "ti / te / ta"],
+                ["Gen", "tog(a)", "tog(a)", "te", "tih"],
+                ["Dat", "tom(e)", "tom(e)", "toj", "tim(a)"],
+                ["Acc", "taj / tog(a)", "to", "tu", "te / ta"],
+                ["Loc", "tom(e)", "tom(e)", "toj", "tim(a)"],
+                ["Inst", "tim(e)", "tim(e)", "tom", "tim(a)"],
+            ]]],
+        },
+        ("onaj", "r"): {
+            "t": "dem. pron.",
+            "tbl": [["Demonstrative (onaj — that over there)", ["Case", "m.sg.", "n.sg.", "f.sg.", "pl."], [
+                ["Nom", "onaj", "ono", "ona", "oni / one / ona"],
+                ["Gen", "onog(a)", "onog(a)", "one", "onih"],
+                ["Dat", "onom(e)", "onom(e)", "onoj", "onim(a)"],
+                ["Acc", "onaj / onog(a)", "ono", "onu", "one / ona"],
+                ["Loc", "onom(e)", "onom(e)", "onoj", "onim(a)"],
+                ["Inst", "onim", "onim", "onom", "onim(a)"],
+            ]]],
+        },
+        ("koji", "r"): {
+            "t": "rel. / interr. pron.",
+            "tbl": [["Relative / Interrogative (koji — which, who)", ["Case", "m.sg.", "n.sg.", "f.sg.", "pl."], [
+                ["Nom", "koji", "koje", "koja", "koji / koje / koja"],
+                ["Gen", "kojeg(a)", "kojeg(a)", "koje", "kojih"],
+                ["Dat", "kojem(u)", "kojem(u)", "kojoj", "kojim(a)"],
+                ["Acc", "koji / kojeg(a)", "koje", "koju", "koje / koja"],
+                ["Loc", "kojem(u)", "kojem(u)", "kojoj", "kojim(a)"],
+                ["Inst", "kojim", "kojim", "kojom", "kojim(a)"],
+            ]]],
+        },
+        ("moj", "r"): {
+            "t": "poss. pron.",
+            "tbl": [["Possessive (moj — my)", ["Case", "m.sg.", "n.sg.", "f.sg.", "pl."], [
+                ["Nom", "moj", "moje", "moja", "moji / moje / moja"],
+                ["Gen", "mog(a) / mojeg(a)", "mog(a) / mojeg(a)", "moje", "mojih"],
+                ["Dat", "mom(e) / mojem(u)", "mom(e) / mojem(u)", "mojoj", "mojim(a)"],
+                ["Acc", "moj / mog(a)", "moje", "moju", "moje / moja"],
+                ["Loc", "mom(e) / mojem(u)", "mom(e) / mojem(u)", "mojoj", "mojim(a)"],
+                ["Inst", "mojim", "mojim", "mojom", "mojim(a)"],
+            ]]],
+        },
+        ("sav", "r"): {
+            "t": "pron.",
+            "tbl": [["Quantifier (sav — all, whole)", ["Case", "m.sg.", "n.sg.", "f.sg.", "pl."], [
+                ["Nom", "sav", "sve", "sva", "svi / sve / sva"],
+                ["Gen", "sveg(a)", "sveg(a)", "sve", "svih"],
+                ["Dat", "svem(u)", "svem(u)", "svoj", "svim(a)"],
+                ["Acc", "sav / sveg(a)", "sve", "svu", "sve / sva"],
+                ["Loc", "svem(u)", "svem(u)", "svoj", "svim(a)"],
+                ["Inst", "svim(e)", "svim(e)", "svom", "svim(a)"],
+            ]]],
+        },
+    }
+    return tbls
+
+
+# Core irregular BHS verbs (not all present in UniMorph hbs.tsv, e.g. biti, moći, reći, ići, jesti)
+# Value: (aspect, pr[6], pa[6], im[3], pt[5], ao[6], fut_stem_mode)
+BHS_IRREG_VERBS: Dict[str, tuple] = {
+    "biti": (
+        "impf./perf.",
+        ["sam / jesam", "si / jesi", "je / jest", "smo / jesmo", "ste / jeste", "su / jesu"],
+        ["bio", "bila", "bilo", "bili", "bile", "bila"],
+        ["budi", "budimo", "budite"],
+        ["", "", "", "budući", "bivši"],
+        ["bih", "bi", "bi", "bismo", "biste", "biše"],
+        ["budem", "budeš", "bude", "budemo", "budete", "budu"],
+    ),
+    "htjeti": (
+        "impf.",
+        ["hoću / ću", "hoćeš / ćeš", "hoće / će", "hoćemo / ćemo", "hoćete / ćete", "hoće / će"],
+        ["htio", "htjela", "htjelo", "htjeli", "htjele", "htjela"],
+        ["htjedni", "htjednimo", "htjednite"],
+        ["", "", "", "htijući", "htjevši"],
+        ["htjedoh", "htjede", "htjede", "htjedosmo", "htjedoste", "htjedoše"],
+        None,
+    ),
+    "moći": (
+        "impf.",
+        ["mogu", "možeš", "može", "možemo", "možete", "mogu"],
+        ["mogao", "mogla", "moglo", "mogli", "mogle", "mogla"],
+        ["", "", ""],
+        ["", "", "", "mogući", "mogavši"],
+        ["mogoh", "može", "može", "mogosmo", "mogoste", "mogoše"],
+        None,
+    ),
+    "reći": (
+        "perf.",
+        ["rečem / reknem", "rečeš / rekneš", "reče / rekne", "rečemo / reknemo", "rečete / reknete", "reku / reknu"],
+        ["rekao", "rekla", "reklo", "rekli", "rekle", "rekla"],
+        ["reci", "recimo", "recite"],
+        ["rečen", "rečena", "rečeno", "", "rekavši"],
+        ["rekoh", "reče", "reče", "rekosmo", "rekoste", "rekoše"],
+        None,
+    ),
+    "ići": (
+        "impf.",
+        ["idem", "ideš", "ide", "idemo", "idete", "idu"],
+        ["išao", "išla", "išlo", "išli", "išle", "išla"],
+        ["idi", "idimo", "idite"],
+        ["", "", "", "idući", "išavši"],
+        ["idoh", "ide", "ide", "idosmo", "idoste", "idoše"],
+        None,
+    ),
+    "doći": (
+        "perf.",
+        ["dođem", "dođeš", "dođe", "dođemo", "dođete", "dođu"],
+        ["došao", "došla", "došlo", "došli", "došle", "došla"],
+        ["dođi", "dođimo", "dođite"],
+        ["", "", "", "", "došavši"],
+        ["dođoh", "dođe", "dođe", "dođosmo", "dođoste", "dođoše"],
+        None,
+    ),
+    "poći": (
+        "perf.",
+        ["pođem", "pođeš", "pođe", "pođemo", "pođete", "pođu"],
+        ["pošao", "pošla", "pošlo", "pošli", "pošle", "pošla"],
+        ["pođi", "pođimo", "pođite"],
+        ["", "", "", "", "pošavši"],
+        ["pođoh", "pođe", "pođe", "pođosmo", "pođoste", "pođoše"],
+        None,
+    ),
+    "otići": (
+        "perf.",
+        ["odem", "odeš", "ode", "odemo", "odete", "odu"],
+        ["otišao", "otišla", "otišlo", "otišli", "otišle", "otišla"],
+        ["odi", "odimo", "odite"],
+        ["", "", "", "", "otišavši"],
+        ["otidoh", "otide", "otide", "otidosmo", "otidoste", "otidoše"],
+        None,
+    ),
+    "naći": (
+        "perf.",
+        ["nađem", "nađeš", "nađe", "nađemo", "nađete", "nađu"],
+        ["našao", "našla", "našlo", "našli", "našle", "našla"],
+        ["nađi", "nađimo", "nađite"],
+        ["nađen", "nađena", "nađeno", "", "našavši"],
+        ["nađoh", "nađe", "nađe", "nađosmo", "nađoste", "nađoše"],
+        None,
+    ),
+    "proći": (
+        "perf.",
+        ["prođem", "prođeš", "prođe", "prođemo", "prođete", "prođu"],
+        ["prošao", "prošla", "prošlo", "prošli", "prošle", "prošla"],
+        ["prođi", "prođimo", "prođite"],
+        ["prođen", "prođena", "prođeno", "", "prošavši"],
+        ["prođoh", "prođe", "prođe", "prođosmo", "prođoste", "prođoše"],
+        None,
+    ),
+    "ući": (
+        "perf.",
+        ["uđem", "uđeš", "uđe", "uđemo", "uđete", "uđu"],
+        ["ušao", "ušla", "ušlo", "ušli", "ušle", "ušla"],
+        ["uđi", "uđimo", "uđite"],
+        ["", "", "", "", "ušavši"],
+        ["uđoh", "uđe", "uđe", "uđosmo", "uđoste", "uđoše"],
+        None,
+    ),
+    "izaći": (
+        "perf.",
+        ["izađem", "izađeš", "izađe", "izađemo", "izađete", "izađu"],
+        ["izašao", "izašla", "izašlo", "izašli", "izašle", "izašla"],
+        ["izađi", "izađimo", "izađite"],
+        ["", "", "", "", "izašavši"],
+        ["izađoh", "izađe", "izađe", "izađosmo", "izađoste", "izađoše"],
+        None,
+    ),
+    "jesti": (
+        "impf.",
+        ["jedem", "jedeš", "jede", "jedemo", "jedete", "jedu"],
+        ["jeo", "jela", "jelo", "jeli", "jele", "jela"],
+        ["jedi", "jedimo", "jedite"],
+        ["jeden", "jedena", "jedeno", "jedući", "jevši"],
+        ["jedoh", "jede", "jede", "jedosmo", "jedoste", "jedoše"],
+        None,
+    ),
+    "dati": (
+        "perf.",
+        ["dam", "daš", "da", "damo", "date", "daju"],
+        ["dao", "dala", "dalo", "dali", "dale", "dala"],
+        ["daj", "dajmo", "dajte"],
+        ["dan / dat", "dana / data", "dano / dato", "", "davši"],
+        ["dadoh", "dade", "dade", "dadosmo", "dadoste", "dadoše"],
+        None,
+    ),
+    "uzeti": (
+        "perf.",
+        ["uzmem", "uzmeš", "uzme", "uzmemo", "uzmete", "uzmu"],
+        ["uzeo", "uzela", "uzelo", "uzeli", "uzele", "uzela"],
+        ["uzmi", "uzmimo", "uzmite"],
+        ["uzet", "uzeta", "uzeto", "", "uzevši"],
+        ["uzeh", "uze", "uze", "uzesmo", "uzeste", "uzeše"],
+        None,
+    ),
+    "vidjeti": (
+        "impf./perf.",
+        ["vidim", "vidiš", "vidi", "vidimo", "vidite", "vide"],
+        ["vidio", "vidjela", "vidjelo", "vidjeli", "vidjele", "vidjela"],
+        ["vidi", "vidimo", "vidite"],
+        ["viđen", "viđena", "viđeno", "videći", "vidjevši"],
+        ["vidjeh", "vidje", "vidje", "vidjesmo", "vidjeste", "vidješe"],
+        None,
+    ),
+    "znati": (
+        "impf.",
+        ["znam", "znaš", "zna", "znamo", "znate", "znaju"],
+        ["znao", "znala", "znalo", "znali", "znale", "znala"],
+        ["znaj", "znajmo", "znajte"],
+        ["znan", "znana", "znano", "znajući", "znavši"],
+        ["znah", "zna", "zna", "znasmo", "znaste", "znaše"],
+        None,
+    ),
+    "imati": (
+        "impf.",
+        ["imam", "imaš", "ima", "imamo", "imate", "imaju"],
+        ["imao", "imala", "imalo", "imali", "imale", "imala"],
+        ["imaj", "imajmo", "imajte"],
+        ["", "", "", "imajući", "imavši"],
+        ["imah", "ima", "ima", "imasmo", "imaste", "imaše"],
+        None,
+    ),
+    "nemati": (
+        "impf.",
+        ["nemam", "nemaš", "nema", "nemamo", "nemate", "nemaju"],
+        ["nemao", "nemala", "nemalo", "nemali", "nemale", "nemala"],
+        ["nemaj", "nemajmo", "nemajte"],
+        ["", "", "", "nemajući", ""],
+        None,
+        None,
+    ),
+}
+
+BHS_ADJ_CMP: Dict[str, List[str]] = {
+    "dobar": ["bolji", "najbolji"],
+    "loš": ["gori", "najgori"],
+    "zao": ["gori", "najgori"],
+    "velik": ["veći", "najveći"],
+    "veliki": ["veći", "najveći"],
+    "mali": ["manji", "najmanji"],
+    "malen": ["manji", "najmanji"],
+    "lijep": ["ljepši", "najljepši"],
+    "dug": ["dulji / duži", "najdulji / najduži"],
+    "kratak": ["kraći", "najkraći"],
+    "lak": ["lakši", "najlakši"],
+    "lahak": ["lakši", "najlakši"],
+    "težak": ["teži", "najteži"],
+    "visok": ["viši", "najviši"],
+    "nizak": ["niži", "najniži"],
+    "širok": ["širi", "najširi"],
+    "uzak": ["uži", "najuži"],
+    "jak": ["jači", "najjači"],
+    "brz": ["brži", "najbrži"],
+    "mlad": ["mlađi", "najmlađi"],
+    "star": ["stariji", "najstariji"],
+    "nov": ["noviji", "najnoviji"],
+    "drag": ["draži", "najdraži"],
+    "skup": ["skuplji", "najskuplji"],
+    "sladak": ["slađi", "najslađi"],
+    "tih": ["tiši", "najtiši"],
+    "suh": ["suši", "najsuši"],
+    "crn": ["crnji", "najcrnji"],
+    "bijel": ["bjelji", "najbjelji"],
+    "živ": ["življi", "najživlji"],
+}
+
+BHS_ADV_CMP: Dict[str, List[str]] = {
+    "dobro": ["bolje", "najbolje"],
+    "loše": ["gore", "najgore"],
+    "mnogo": ["više", "najviše"],
+    "puno": ["više", "najviše"],
+    "malo": ["manje", "najmanje"],
+    "brzo": ["brže", "najbrže"],
+    "lako": ["lakše", "najlakše"],
+    "lahko": ["lakše", "najlakše"],
+    "teško": ["teže", "najteže"],
+    "dugo": ["duže", "najduže"],
+    "blizu": ["bliže", "najbliže"],
+    "daleko": ["dalje", "najdalje"],
+    "rano": ["ranije", "najranije"],
+    "kasno": ["kasnije", "najkasnije"],
+    "često": ["češće", "najčešće"],
+    "lijepo": ["ljepše", "najljepše"],
+}
+
+
+def _bhs_future1_forms(lemma: str, lang: str) -> List[str]:
+    aux = ["ću", "ćeš", "će", "ćemo", "ćete", "će"]
+    if lemma.endswith("ti"):
+        short_inf = lemma[:-1]
+        if lang == "bs":
+            # Bosnian standard recognizes both separated (pisat ću) and fused (pisaću) Future I for -ti verbs
+            fused_stem = lemma[:-2]
+            return [f"{short_inf} {a} / {fused_stem}{a}" for a in aux]
+        return [f"{short_inf} {a}" for a in aux]
+    return [f"{lemma} {a}" for a in aux]
+
+
+def _bhs_verb_from_um(rows: List[Tuple[str, str]], lemma: str, lang: str, aspect: str) -> Optional[dict]:
+    by_feat: Dict[str, str] = {}
+    for form, feat in rows:
+        f_clean = _bhs_strip_pitch(form).lower()
+        if feat not in by_feat:
+            by_feat[feat] = f_clean
+
+    pr = [by_feat.get(f"V;PRS;{p};{n}", "") for n in ("SG", "PL") for p in ("1", "2", "3")]
+    if not any(pr):
+        return None
+    pa = [
+        by_feat.get("V.PTCP;ACT;PST;SG;MASC", ""),
+        by_feat.get("V.PTCP;ACT;PST;SG;FEM", ""),
+        by_feat.get("V.PTCP;ACT;PST;SG;NEUT", ""),
+        by_feat.get("V.PTCP;ACT;PST;PL;MASC", ""),
+        by_feat.get("V.PTCP;ACT;PST;PL;FEM", ""),
+        by_feat.get("V.PTCP;ACT;PST;PL;NEUT", ""),
+    ]
+    im = [by_feat.get("V;IMP;2;SG", ""), by_feat.get("V;IMP;1;PL", ""), by_feat.get("V;IMP;2;PL", "")]
+    ao = [by_feat.get(f"V;PST;{p};{n};LGSPEC2", "") for n in ("SG", "PL") for p in ("1", "2", "3")]
+    pass_m = by_feat.get("V.PTCP;PASS;PST;SG;MASC", "")
+    pass_f = by_feat.get("V.PTCP;PASS;PST;SG;FEM", "")
+    pass_n = by_feat.get("V.PTCP;PASS;PST;SG;NEUT", "")
+    pres_adv = (pr[5] + "ći") if pr[5] and aspect != "perf." else ""
+    past_adv = (lemma[:-2] + "vši") if lemma.endswith(("ati", "iti", "eti", "uti")) else ""
+
+    ent: dict = {
+        "k": "v",
+        "pr": pr,
+        "pa": pa,
+        "fu": _bhs_future1_forms(lemma, lang),
+        "im": im,
+        "pt": [pass_m, pass_f, pass_n, pres_adv, past_adv],
+        "t": aspect or "verb",
+    }
+    if any(ao):
+        ent["ao"] = ao
+    return ent
+
+
+def _bhs_conjugate_regular(lemma: str, lang: str, aspect: str) -> Optional[dict]:
+    if len(lemma) < 4 or not lemma.endswith("ti"):
+        return None
+    if lemma.endswith("ovati"):
+        st = lemma[:-5] + "uj"
+        pr = [st + "em", st + "eš", st + "e", st + "emo", st + "ete", st + "u"]
+        im = [st, st + "mo", st + "te"]
+        l_st = lemma[:-2]
+    elif lemma.endswith("evati"):
+        st = lemma[:-5] + "uj"
+        pr = [st + "em", st + "eš", st + "e", st + "emo", st + "ete", st + "u"]
+        im = [st, st + "mo", st + "te"]
+        l_st = lemma[:-2]
+    elif lemma.endswith("ati"):
+        st = lemma[:-2]
+        pr = [st + "m", st + "š", st, st + "mo", st + "te", st + "ju"]
+        im = [st + "j", st + "jmo", st + "jte"]
+        l_st = st
+    elif lemma.endswith("iti"):
+        st = lemma[:-3]
+        pr = [st + "im", st + "iš", st + "i", st + "imo", st + "ite", st + "e"]
+        im = [st + "i", st + "imo", st + "ite"]
+        l_st = lemma[:-2]
+    elif lemma.endswith("nuti"):
+        st = lemma[:-3]
+        pr = [st + "em", st + "eš", st + "e", st + "emo", st + "ete", st + "u"]
+        im = [st + "i", st + "imo", st + "ite"]
+        l_st = lemma[:-2]
+    else:
+        return None
+
+    pa = [l_st + "o", l_st + "la", l_st + "lo", l_st + "li", l_st + "le", l_st + "la"]
+    pres_adv = (pr[5] + "ći") if aspect != "perf." else ""
+    past_adv = l_st + "vši"
+    return {
+        "k": "v",
+        "pr": pr,
+        "pa": pa,
+        "fu": _bhs_future1_forms(lemma, lang),
+        "im": im,
+        "pt": ["", "", "", pres_adv, past_adv],
+        "t": aspect or "verb",
+    }
+
+
+def _bhs_decline_noun_regular(lemma: str, gender: str) -> Optional[dict]:
+    if len(lemma) < 2:
+        return None
+    soft = lemma.endswith(("č", "ć", "đ", "š", "ž", "j", "lj", "nj"))
+    if gender == "f." or (not gender and lemma.endswith("a")):
+        if lemma.endswith("a"):
+            st = lemma[:-1]
+            # Sibilarization k->c, g->z, h->s in Dat/Loc sg
+            dl_st = st[:-1] + "c" if st.endswith("k") and len(st) > 2 else (st[:-1] + "z" if st.endswith("g") and len(st) > 2 else st)
+            voc = (st + "o") if len(st) >= 3 and not st.endswith(("ic", "k")) else (st + "e" if st.endswith("ic") else lemma)
+            return {
+                "k": "n", "t": "f.",
+                "s": [lemma, st + "e", dl_st + "i", st + "u", voc, dl_st + "i", st + "om"],
+                "p": [st + "e", lemma, st + "ama", st + "e", st + "e", st + "ama", st + "ama"],
+            }
+        # Consonant-ending feminine noun (noć, stvar, ljubav)
+        return {
+            "k": "n", "t": "f.",
+            "s": [lemma, lemma + "i", lemma + "i", lemma, lemma + "i", lemma + "i", lemma + "i"],
+            "p": [lemma + "i", lemma + "i", lemma + "ima", lemma + "i", lemma + "i", lemma + "ima", lemma + "ima"],
+        }
+    if gender == "n." or (not gender and lemma.endswith(("o", "e"))):
+        if lemma.endswith(("o", "e")):
+            st = lemma[:-1]
+            ins = st + ("em" if lemma.endswith("e") else "om")
+            return {
+                "k": "n", "t": "n.",
+                "s": [lemma, st + "a", st + "u", lemma, lemma, st + "u", ins],
+                "p": [st + "a", st + "a", st + "ima", st + "a", st + "a", st + "ima", st + "ima"],
+            }
+    # Masculine (animate vs inanimate)
+    is_anim = gender == "m.anim."
+    tag = "m.anim." if is_anim else "m.inan."
+    if lemma.endswith("a"):
+        # Masculine -a nouns (kolega, komšija, sudija, sluga)
+        st = lemma[:-1]
+        return {
+            "k": "n", "t": "m.anim.",
+            "s": [lemma, st + "e", st + "i", st + "u", st + "o", st + "i", st + "om"],
+            "p": [st + "e", lemma, st + "ama", st + "e", st + "e", st + "ama", st + "ama"],
+        }
+    ins = lemma + ("em" if soft else "om")
+    voc = lemma + ("u" if soft or lemma.endswith(("k", "g", "h")) else "e")
+    acc = (lemma + "a") if is_anim else lemma
+    # Monosyllabic masculine nouns typically take -ov-/-ev- infix in plural (grad -> gradovi, muž -> muževi)
+    vowels = sum(1 for c in lemma if c in "aeiou")
+    pl_st = lemma + ("ev" if soft else "ov") if (vowels == 1 and len(lemma) >= 3) else lemma
+    return {
+        "k": "n", "t": tag,
+        "s": [lemma, lemma + "a", lemma + "u", acc, voc, lemma + "u", ins],
+        "p": [pl_st + "i", pl_st + "a", pl_st + "ima", pl_st + "e", pl_st + "i", pl_st + "ima", pl_st + "ima"],
+    }
+
+
+def _bhs_decline_adj_regular(lemma: str, def_form: str = "") -> Optional[List[List[str]]]:
+    if len(lemma) < 2:
+        return None
+    if def_form and def_form.endswith("i"):
+        st = def_form[:-1]
+    elif lemma.endswith("i"):
+        st = lemma[:-1]
+    elif lemma.endswith(("an", "ar", "ak", "ao")) and len(lemma) >= 4:
+        # Common fleeting-a (dobar -> dobr-, hladan -> hladn-)
+        st = lemma[:-2] + ("l" if lemma.endswith("ao") else lemma[-1])
+    else:
+        st = lemma
+    soft = st.endswith(("č", "ć", "đ", "š", "ž", "j", "lj", "nj"))
+    n_nom = st + ("e" if soft else "o")
+    mg = st + ("eg(a)" if soft else "og(a)")
+    md = st + ("em(u)" if soft else "om(e)")
+    return [
+        [lemma if not lemma.endswith("i") else st + "i", n_nom, st + "a", st + "i", st + "e"],
+        [mg, mg, st + "e", st + "ih", st + "ih"],
+        [md, md, st + "oj", st + "im(a)", st + "im(a)"],
+        [f"{lemma} / {mg}", n_nom, st + "u", st + "e", st + "e"],
+        [md, md, st + "oj", st + "im(a)", st + "im(a)"],
+        [st + "im", st + "im", st + "om", st + "im(a)", st + "im(a)"],
+    ]
+
+
+_BHS_SHARED_CACHE = None
+
+
+def _load_bhs_shared_morph():
+    global _BHS_SHARED_CACHE
+    if _BHS_SHARED_CACHE is not None:
+        return _BHS_SHARED_CACHE
+
+    um_v: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
+    um_n: Dict[str, Dict[str, str]] = defaultdict(dict)
+    um_a: Dict[str, Dict[str, str]] = defaultdict(dict)
+
+    um_path = RAW_DIR / "unimorph" / "hbs.tsv"
+    if um_path.exists():
+        with open(um_path, encoding="utf-8") as f:
+            for line in f:
+                p = line.rstrip("\r\n").split("\t")
+                if len(p) < 3:
+                    continue
+                lem = _bhs_strip_pitch(p[0]).lower()
+                form = _bhs_strip_pitch(p[1]).lower()
+                feat = p[2]
+                if " " in lem:
+                    continue
+                top = feat.split(";", 1)[0]
+                if top in ("V", "V.PTCP"):
+                    um_v[lem].append((form, feat))
+                elif top == "N":
+                    if feat not in um_n[lem]:
+                        um_n[lem][feat] = form
+                elif top == "ADJ":
+                    if feat not in um_a[lem]:
+                        um_a[lem][feat] = form
+
+    ki_path = RAW_DIR / "lexicons" / "bhs_kaikki_infl.json"
+    kaikki_infl: Dict[str, dict] = json.loads(ki_path.read_text(encoding="utf-8")) if ki_path.exists() else {}
+    _BHS_SHARED_CACHE = (um_v, um_n, um_a, kaikki_infl)
+    return _BHS_SHARED_CACHE
+
+
+def build_bhs(
+    lang: str,
+    freq: Counter,
+    attested: Dict[Tuple[str, str], Counter],
+    glossary: Dict[str, str],
+    modern_gloss: Dict[Tuple[str, str], str],
+    modern_gender: Dict[str, str],
+    extra_meta: Dict[Tuple[str, str], dict],
+):
+    um_v, um_n, um_a, kaikki_infl = _load_bhs_shared_morph()
+    closed = _bhs_closed_pronouns(lang)
+
+    # Load verb aspect hints from raw_data/lexicons/{lang}.json
+    verb_aspect: Dict[str, str] = {}
+    lex_path = RAW_DIR / "lexicons" / f"{lang}.json"
+    if lex_path.exists():
+        raw_lex: Dict[str, list] = json.loads(lex_path.read_text(encoding="utf-8"))
+        for k_str, val in raw_lex.items():
+            if k_str.endswith("|v") and len(val) >= 3 and val[2]:
+                verb_aspect[k_str.split("|", 1)[0]] = str(val[2])
+
+    entries: Dict[str, dict] = {}
+    rev: Dict[str, List[str]] = {}
+    index_rows: List[list] = []
+
+    for key in closed:
+        freq[key] = max(freq[key], 5000)
+
+    # Crisp closed pronoun glosses
+    closed_gloss = {
+        ("ja", "r"): "I, me", ("ti", "r"): "you (singular informal)", ("on", "r"): "he, she, it, they",
+        ("mi", "r"): "we, us", ("vi", "r"): "you (plural / formal)", ("sebe", "r"): "oneself",
+        ("tko", "r"): "who", ("ko", "r"): "who", ("što", "r"): "what; that", ("šta", "r"): "what",
+        ("nitko", "r"): "nobody, no one", ("niko", "r"): "nobody, no one", ("ništa", "r"): "nothing",
+        ("ovaj", "r"): "this", ("taj", "r"): "that", ("onaj", "r"): "that (over there)",
+        ("koji", "r"): "which, who, that", ("moj", "r"): "my, mine", ("sav", "r"): "all, whole, entire",
+    }
+    for ck, cg in closed_gloss.items():
+        if ck in closed:
+            modern_gloss[ck] = cg
+
+    # Ensure core verbs & Bosnian/Croatian showcase nouns always have crisp primary glosses
+    modern_gloss[("biti", "v")] = "to be, to exist"
+    modern_gloss[("htjeti", "v")] = "to want; will (future auxiliary)"
+    modern_gloss[("moći", "v")] = "can, to be able to"
+    modern_gloss[("ići", "v")] = "to go"
+    modern_gloss[("reći", "v")] = "to say, to tell"
+    modern_gloss[("raditi", "v")] = "to work; to do"
+    modern_gloss[("pisati", "v")] = "to write"
+    modern_gloss[("čovjek", "n")] = "man, person, human"
+    modern_gloss[("pas", "n")] = "dog"
+    modern_gloss[("kuća", "n")] = "house, home"
+    modern_gloss[("dijete", "n")] = "child"
+
+    um_n_cases = ["NOM", "GEN", "DAT", "ACC", "VOC", "ESS", "INS"]
+
+    for (lemma, kind), cnt in freq.most_common():
+        key_str = f"{lemma}|{kind}"
+        gloss = pick_entry_gloss(lemma, kind, modern_gloss, glossary)
+        att_forms = [w for w, _ in attested.get((lemma, kind), Counter()).most_common(40)]
+        lem_low = lemma.lower()
+
+        if (lemma, kind) in closed:
+            entry = dict(closed[(lemma, kind)])
+            entries[key_str] = entry
+            all_f = list(att_forms)
+            for _, _, rows in entry["tbl"]:
+                for row in rows:
+                    all_f.extend(row[1:])
+            add_rev_forms(rev, key_str, lemma, all_f)
+            index_rows.append([lemma, kind, gloss, bucket_of(lemma), entry.get("t", "")])
+            continue
+
+        entry: Optional[dict] = None
+        rev_forms: List[str] = list(att_forms)
+
+        if kind == "v":
+            asp = verb_aspect.get(lem_low, "")
+            if lem_low in BHS_IRREG_VERBS:
+                i_asp, pr, pa, im, pt, ao, fu_override = BHS_IRREG_VERBS[lem_low]
+                fu = fu_override if fu_override is not None else _bhs_future1_forms(lem_low, lang)
+                entry = {"k": "v", "pr": pr, "pa": pa, "fu": fu, "im": im, "pt": pt, "t": i_asp}
+                if ao:
+                    entry["ao"] = ao
+            elif lem_low in um_v:
+                entry = _bhs_verb_from_um(um_v[lem_low], lem_low, lang, asp)
+            if entry is None:
+                entry = _bhs_conjugate_regular(lem_low, lang, asp)
+            if entry:
+                for arr_k in ("pr", "pa", "im", "pt", "ao"):
+                    for f_val in entry.get(arr_k) or ():
+                        for part in f_val.split("/"):
+                            tok = part.strip()
+                            if tok and " " not in tok:
+                                rev_forms.append(tok)
+                # Register short future infinitive (e.g. "pisat", "radit") & Bosnian fused future ("pisaću", "radiću")
+                if lem_low.endswith("ti"):
+                    rev_forms.append(lem_low[:-1])
+                    if lang == "bs":
+                        st_f = lem_low[:-2]
+                        rev_forms.extend([st_f + a for a in ("ću", "ćeš", "će", "ćemo", "ćete")])
+
+        elif kind == "n":
+            gender = modern_gender.get(lem_low, "")
+            if lem_low in um_n:
+                d = um_n[lem_low]
+                sg = [d.get(f"N;{c};SG", "") for c in um_n_cases]
+                pl = [d.get(f"N;{c};PL", "") for c in um_n_cases]
+                if not gender:
+                    if lem_low.endswith("a"):
+                        gender = "f."
+                    elif lem_low.endswith(("o", "e")):
+                        gender = "n."
+                    elif sg[3] and sg[1] and sg[3] == sg[1] and sg[3] != sg[0]:
+                        gender = "m.anim."
+                    else:
+                        gender = "m.inan."
+                elif gender == "m.inan." and sg[3] and sg[1] and sg[3] == sg[1] and sg[3] != sg[0]:
+                    gender = "m.anim."
+                entry = {"k": "n", "t": gender, "s": sg, "p": pl}
+                rev_forms.extend([x for x in sg + pl if x])
+            elif key_str in kaikki_infl and "s" in kaikki_infl[key_str]:
+                kt = kaikki_infl[key_str]
+                sg, pl = kt["s"], kt["p"]
+                if not gender:
+                    if lem_low.endswith("a"):
+                        gender = "f."
+                    elif lem_low.endswith(("o", "e")):
+                        gender = "n."
+                    elif sg[3] and sg[1] and sg[3] == sg[1] and sg[3] != sg[0]:
+                        gender = "m.anim."
+                    else:
+                        gender = "m.inan."
+                entry = {"k": "n", "t": gender, "s": sg, "p": pl}
+                rev_forms.extend([x for x in sg + pl if x])
+            else:
+                entry = _bhs_decline_noun_regular(lem_low, gender)
+                if entry:
+                    rev_forms.extend([x for x in entry["s"] + entry["p"] if x])
+
+        elif kind == "a":
+            kmeta = kaikki_infl.get(key_str, {})
+            cmp_pair = BHS_ADJ_CMP.get(lem_low)
+            if not cmp_pair and (kmeta.get("cmp") or kmeta.get("sup")):
+                c_f = kmeta.get("cmp", "")
+                s_f = kmeta.get("sup", "") or (f"naj{c_f}" if c_f else "")
+                cmp_pair = [c_f, s_f]
+            if not cmp_pair and lem_low in um_a:
+                c_um = um_a[lem_low].get("ADJ;CMPR;MASC;NOM;SG", "")
+                s_um = um_a[lem_low].get("ADJ;SPRL;MASC;NOM;SG", "")
+                if c_um or s_um:
+                    cmp_pair = [c_um, s_um]
+
+            # Build 6x5 case-by-gender matrix from UniMorph hbs or regular BHS rule
+            c_mat = None
+            if lem_low in um_a:
+                ad = um_a[lem_low]
+                def _ag(case_code: str, gen: str, num: str, anim: str = "") -> str:
+                    for pref in ("DEF", "INDF"):
+                        k1 = f"ADJ;{pref};{gen};{case_code};{num}" + (f";{anim}" if anim else "")
+                        if k1 in ad:
+                            return ad[k1]
+                    return ""
+                nom_row = [lem_low, _ag("NOM", "NEUT", "SG"), _ag("NOM", "FEM", "SG"), _ag("NOM", "MASC", "PL"), _ag("NOM", "FEM", "PL")]
+                if any(nom_row[1:]):
+                    acc_m_in = _ag("ACC", "MASC", "SG", "INAN") or lem_low
+                    acc_m_an = _ag("ACC", "MASC", "SG", "ANIM") or _ag("GEN", "MASC", "SG")
+                    c_mat = [
+                        nom_row,
+                        [_ag("GEN", "MASC", "SG"), _ag("GEN", "NEUT", "SG"), _ag("GEN", "FEM", "SG"), _ag("GEN", "MASC", "PL"), _ag("GEN", "FEM", "PL")],
+                        [_ag("DAT", "MASC", "SG"), _ag("DAT", "NEUT", "SG"), _ag("DAT", "FEM", "SG"), _ag("DAT", "MASC", "PL"), _ag("DAT", "FEM", "PL")],
+                        [f"{acc_m_in} / {acc_m_an}" if acc_m_an and acc_m_an != acc_m_in else acc_m_in, _ag("ACC", "NEUT", "SG"), _ag("ACC", "FEM", "SG"), _ag("ACC", "MASC", "PL"), _ag("ACC", "FEM", "PL")],
+                        [_ag("ESS", "MASC", "SG"), _ag("ESS", "NEUT", "SG"), _ag("ESS", "FEM", "SG"), _ag("ESS", "MASC", "PL"), _ag("ESS", "FEM", "PL")],
+                        [_ag("INS", "MASC", "SG"), _ag("INS", "NEUT", "SG"), _ag("INS", "FEM", "SG"), _ag("INS", "MASC", "PL"), _ag("INS", "FEM", "PL")],
+                    ]
+                    for fv in ad.values():
+                        if " " not in fv:
+                            rev_forms.append(fv)
+            if c_mat is None:
+                c_mat = _bhs_decline_adj_regular(lem_low, kmeta.get("def", ""))
+            if c_mat:
+                entry = {"k": "a", "c": c_mat, "t": "adj."}
+                if cmp_pair and (cmp_pair[0] or cmp_pair[1]):
+                    entry["cmp"] = cmp_pair
+                    for cf in cmp_pair:
+                        for part in cf.split("/"):
+                            if part.strip():
+                                rev_forms.append(part.strip())
+                for row in c_mat:
+                    for cell in row:
+                        for part in cell.split("/"):
+                            tok = re.sub(r"\([^)]*\)", "", part).strip()
+                            if tok:
+                                rev_forms.append(tok)
+
+        elif kind == "b":
+            meta = extra_meta.get((lemma, kind), {})
+            w_cmp = BHS_ADV_CMP.get(lem_low) or meta.get("cmp") or ["", ""]
+            cmp_f = w_cmp[0] if len(w_cmp) > 0 else ""
+            sup_f = w_cmp[1] if len(w_cmp) > 1 else ""
+            if cmp_f or sup_f:
+                entry = {"k": "b", "cmp": [cmp_f, sup_f], "t": "adv."}
+                rev_forms.extend([cmp_f, sup_f])
+            else:
+                entry = {"k": "b", "inv": 1, "t": "adv. · invariable"}
+
+        elif kind == "x":
+            meta = extra_meta.get((lemma, kind), {})
+            subtag = meta.get("subtag") or "invariable"
+            if lem_low in BHS_PREP_INFO:
+                gov, var = BHS_PREP_INFO[lem_low]
+                gov_short = " / ".join(g.split(" ")[0] for g in gov)
+                entry = {"k": "x", "inv": 1, "t": f"prep. · + {gov_short}", "gov": gov}
+                if var:
+                    entry["var"] = var
+            else:
+                entry = {"k": "x", "inv": 1, "t": subtag}
+
+        if entry is None and att_forms:
+            entry = {"k": kind, "att": att_forms[:24]}
+
+        if entry is not None:
+            entries[key_str] = entry
+            add_rev_forms(rev, key_str, lemma, rev_forms)
+            index_rows.append([lemma, kind, gloss, bucket_of(lemma), entry.get("t", "")])
+
+    return index_rows, entries, rev
+
+
+def build_croatian(freq, attested, glossary, modern_gloss, modern_gender, extra_meta):
+    return build_bhs("hr", freq, attested, glossary, modern_gloss, modern_gender, extra_meta)
+
+
+def build_bosnian(freq, attested, glossary, modern_gloss, modern_gender, extra_meta):
+    return build_bhs("bs", freq, attested, glossary, modern_gloss, modern_gender, extra_meta)
+
+
+# =============================================================================
 # SHARD WRITER & CLI
 # =============================================================================
 
@@ -2970,7 +3926,7 @@ def write_sharded_dict(lang: str, index_rows: List[list], entries: Dict[str, dic
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--langs", nargs="*", default=["pl", "de", "cs", "es", "fr"])
+    parser.add_argument("--langs", nargs="*", default=["pl", "de", "cs", "es", "fr", "hr", "bs"])
     args = parser.parse_args()
 
     t0 = time.time()
@@ -2980,6 +3936,8 @@ def main() -> None:
         "cs": build_czech,
         "es": build_spanish,
         "fr": build_french,
+        "hr": build_croatian,
+        "bs": build_bosnian,
     }
     for lang in args.langs:
         t1 = time.time()

@@ -1,0 +1,125 @@
+{
+  "id": "hr-brlic-price",
+  "language": "hr",
+  "title": "Priče iz davnine",
+  "subtitle": "Ivana Brlić-Mažuranić · Croatian Tales of Long Ago",
+  "translationSource": "PRIČE → EN",
+  "unit": "sentence",
+  "totalVerses": 2957,
+  "quizVerses": 2956,
+  "totalVerbs": 8199,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Priče iz davnine · Šuma Striborova",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 186
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Priče iz davnine · Regoč",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 348
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Priče iz davnine · Kako je Potjeh tražio istinu (1)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 200
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Priče iz davnine · Kako je Potjeh tražio istinu (2)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 159
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Priče iz davnine · Ribar Palunko i njegova žena",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 317
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Priče iz davnine · Jagor",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 315
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Priče iz davnine · Bratac Jaglenac i sestrica Rutvica (1)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 200
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Priče iz davnine · Bratac Jaglenac i sestrica Rutvica (2)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 200
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Priče iz davnine · Bratac Jaglenac i sestrica Rutvica (3)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 200
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Priče iz davnine · Bratac Jaglenac i sestrica Rutvica (4)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 60
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Priče iz davnine · Lutonjica Toporko i devet župančića (1)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 200
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Priče iz davnine · Lutonjica Toporko i devet župančića (2)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 200
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Priče iz davnine · Lutonjica Toporko i devet župančića (3)",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 185
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Priče iz davnine · Sunce djever i Neva Nevičica",
+      "enName": "Croatian Tales of Long Ago",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 187
+    }
+  ]
+}

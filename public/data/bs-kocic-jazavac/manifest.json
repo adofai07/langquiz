@@ -1,0 +1,85 @@
+{
+  "id": "bs-kocic-jazavac",
+  "language": "bs",
+  "title": "Jazavac pred sudom i Simeun Đak",
+  "subtitle": "Petar Kočić · The Badger on Trial & Simeun Đak",
+  "translationSource": "KOČIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 1628,
+  "quizVerses": 1621,
+  "totalVerbs": 3323,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Jazavac pred sudom (1)",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 200
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Jazavac pred sudom (2)",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 200
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Jazavac pred sudom (3)",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 200
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Jazavac pred sudom (4)",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 87
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Mejdan Simeuna Đaka",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 312
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Zulum Simeuna Đaka",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 165
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Istiniti zulum Simeuna Đaka",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 188
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Iz starostavne knjige Simeuna Đaka",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 33
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Jazavac pred sudom i Simeun Đak · Jure Piligrap",
+      "enName": "The Badger on Trial & Simeun Đak",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 243
+    }
+  ]
+}

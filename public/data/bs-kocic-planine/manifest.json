@@ -1,0 +1,141 @@
+{
+  "id": "bs-kocic-planine",
+  "language": "bs",
+  "title": "S planine i ispod planine",
+  "subtitle": "Petar Kočić · From the Mountain and Below",
+  "translationSource": "KOČIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 2483,
+  "quizVerses": 2479,
+  "totalVerbs": 5679,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "S planine i ispod planine · Kroz mećavu",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 222
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "S planine i ispod planine · Zmijanje (1)",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 200
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "S planine i ispod planine · Zmijanje (2)",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 200
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "S planine i ispod planine · Zmijanje (3)",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 101
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "S planine i ispod planine · Đurini zapisi (1)",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 200
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "S planine i ispod planine · Đurini zapisi (2)",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 200
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "S planine i ispod planine · Đurini zapisi (3)",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 12
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "S planine i ispod planine · Vukov gaj",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 160
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "S planine i ispod planine · Mračajski proto",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 173
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "S planine i ispod planine · Niz drum",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 180
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "S planine i ispod planine · Kroz maglu",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 123
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "S planine i ispod planine · Grob Slatke Duše",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 160
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "S planine i ispod planine · Mrguda",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 145
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "S planine i ispod planine · Jablan",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 119
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "S planine i ispod planine · „O, proklete večerašnje večeri!”",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 213
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "S planine i ispod planine · Ilica Odalica i Lazica Vucalica",
+      "enName": "From the Mountain and Below",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 75
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "bs-corovic-mostar",
+  "language": "bs",
+  "title": "Đul-begova Zejna i priče iz Mostara",
+  "subtitle": "Svetozar Ćorović · Đul-beg's Zejna & Mostar Tales",
+  "translationSource": "ĆOROVIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 2520,
+  "quizVerses": 2512,
+  "totalVerbs": 6748,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Đul-begova Zejna (1)",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 199
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Đul-begova Zejna (2)",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 200
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Đul-begova Zejna (3)",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 109
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Hodža Salih",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 227
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Adem-beg (1)",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 199
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Adem-beg (2)",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 154
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Iza iftara",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 188
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Iza hamama",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 115
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Avdaga",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 187
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Hadži-Pipun",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 259
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Ptice u kafezu",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 309
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Na vodi",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 166
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Đul-begova Zejna i priče iz Mostara · Čudo",
+      "enName": "Đul-beg's Zejna & Mostar Tales",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 208
+    }
+  ]
+}

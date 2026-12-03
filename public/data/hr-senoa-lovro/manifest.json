@@ -1,0 +1,85 @@
+{
+  "id": "hr-senoa-lovro",
+  "language": "hr",
+  "title": "Prijan Lovro",
+  "subtitle": "August Šenoa · Friend Lovro",
+  "translationSource": "ŠENOA → EN",
+  "unit": "sentence",
+  "totalVerses": 1583,
+  "quizVerses": 1577,
+  "totalVerbs": 3458,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Prijan Lovro · Dio 1",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 204
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Prijan Lovro · Dio 2",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 275
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Prijan Lovro · Dio 3",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 135
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Prijan Lovro · Dio 4",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 104
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Prijan Lovro · Dio 5",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 192
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Prijan Lovro · Dio 6",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 303
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Prijan Lovro · Dio 7",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 169
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Prijan Lovro · Dio 8",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 180
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Prijan Lovro · Dio 9",
+      "enName": "Friend Lovro",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 21
+    }
+  ]
+}

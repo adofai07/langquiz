@@ -1,0 +1,383 @@
+"""
+Extract separate, authentic Croatian (hr) and Bosnian (bs) modern lexicons +
+pitch-stripped morphological tables from raw_data/kaikki/sh.jsonl (English Wiktionary
+Serbo-Croatian dump) ranked by separate Croatian (hr_50k.txt) and Bosnian (bs_50k.txt)
+frequency lists.
+
+Key linguistic filtering:
+  - Strictly Gaj's Latin script only (skips Cyrillic-script headwords).
+  - Strips Serbo-Croatian pitch-accent diacritics (ȁ -> a, ȕ -> u, ā -> a, etc.)
+    while preserving č, ć, đ, š, ž.
+  - Excludes strictly Ekavian headwords (e.g. čovek, mleko, dete, vreme, lep) from
+    both Croatian and Bosnian (both are Ijekavian standards).
+  - Respects regional tags ("Croatia" / "Bosnia" / "Serbia") + language-specific
+    50k frequency lists so Croatian-specific vocabulary (vlak, kruh, tisuća, tjedan,
+    nogomet, što, tko, sveučilište) ranks cleanly in hr, while Bosnian-specific
+    vocabulary (voz, hljeb, hiljada, sedmica, kahva, avlija, čaršija, komšija, šta,
+    ko, lahko, mehko, pozorište) ranks cleanly in bs.
+
+Outputs:
+  - raw_data/lexicons/hr.json             (nouns, verbs, adj, pron)
+  - raw_data/lexicons/hr_extra.json       (adv, prep, conj, particle, num, intj)
+  - raw_data/lexicons/bs.json             (nouns, verbs, adj, pron)
+  - raw_data/lexicons/bs_extra.json       (adv, prep, conj, particle, num, intj)
+  - raw_data/lexicons/bhs_kaikki_infl.json (exact Kaikki noun 14-case & verb/adj forms)
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+import unicodedata
+from pathlib import Path
+from typing import Dict, List, Optional, Set, Tuple
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = ROOT / "raw_data"
+SH_PATH = RAW_DIR / "kaikki" / "sh.jsonl"
+LEX_DIR = RAW_DIR / "lexicons"
+LEX_DIR.mkdir(parents=True, exist_ok=True)
+
+BHS_ALPHA_RE = re.compile(r"^[A-Za-zČčĆćĐđŠšŽž]+$")
+
+POS_MAIN = {
+    "noun": "n",
+    "verb": "v",
+    "adj": "a",
+    "pron": "r",
+    "det": "r",
+}
+POS_EXTRA = {
+    "adv": ("b", "adv."),
+    "prep": ("x", "prep."),
+    "conj": ("x", "conj."),
+    "particle": ("x", "particle"),
+    "num": ("x", "num."),
+    "intj": ("x", "interj."),
+}
+
+SKIP_TAGS = {
+    "form-of", "alt-of", "obsolete", "archaic", "misspelling", "abbreviation",
+    "initialism", "acronym", "rare", "letter", "slang",
+}
+
+FORM_GLOSS_RE = re.compile(
+    r"^(?:inflection|plural|singular|nominative|genitive|dative|accusative|vocative|locative|instrumental|"
+    r"first-person|second-person|third-person|present|past|future|aorist|imperfect|imperative|participle|"
+    r"comparative|superlative|alternative (?:form|spelling)|obsolete (?:form|spelling)|"
+    r"archaic (?:form|spelling)|misspelling|ekavian form|ikavian form|dated form|short form|clipping of)\b",
+    re.I,
+)
+
+
+def strip_pitch(s: str) -> str:
+    """Strip Serbo-Croatian pitch-accent diacritics while strictly preserving č, ć, đ, š, ž."""
+    out: List[str] = []
+    for ch in s:
+        if ch in "čćđšžČĆĐŠŽ":
+            out.append(ch)
+        else:
+            nfd = unicodedata.normalize("NFD", ch)
+            out.append("".join(c for c in nfd if unicodedata.category(c) != "Mn"))
+    return "".join(out)
+
+
+def clean_gloss(raw: str) -> str:
+    g = raw.strip()
+    if not g:
+        return ""
+    g = re.sub(r"^(?:\([^)]{1,45}\)\s*)+", "", g).strip()
+    g = re.sub(r"\s*\([^)]{16,}\)", "", g).strip()
+    g = re.sub(r"\s+", " ", g).strip(" ;,:-")
+    if len(g) > 68:
+        cut = g[:68]
+        for sep in ("; ", ", ", " ("):
+            idx = cut.rfind(sep)
+            if idx >= 18:
+                cut = cut[:idx]
+                break
+        g = cut.rstrip(" ;,:-(")
+    return g
+
+
+def load_freq(path: Path) -> Dict[str, int]:
+    out: Dict[str, int] = {}
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        p = line.split()
+        if len(p) >= 2 and p[1].isdigit():
+            w = p[0].lower()
+            out[w] = max(out.get(w, 0), int(p[1]))
+    return out
+
+
+CASE_SLOTS = ["nominative", "genitive", "dative", "accusative", "vocative", "locative", "instrumental"]
+
+
+def extract_noun_table(forms: list) -> Optional[dict]:
+    """Extract 7-case sg & pl declension arrays from Kaikki Serbo-Croatian forms list."""
+    sg = [""] * 7
+    pl = [""] * 7
+    found = 0
+    for fm in forms:
+        ftags = {t.lower() for t in (fm.get("tags") or ()) if isinstance(t, str)}
+        if "cyrillic" in ftags or "table-tags" in ftags or "inflection-template" in ftags or "ekavian" in ftags:
+            continue
+        val = strip_pitch((fm.get("form") or "").strip())
+        if not val or " " in val or not BHS_ALPHA_RE.match(val):
+            continue
+        is_sg = "singular" in ftags
+        is_pl = "plural" in ftags
+        if not (is_sg or is_pl):
+            continue
+        for ci, cname in enumerate(CASE_SLOTS):
+            if cname in ftags:
+                arr = sg if is_sg else pl
+                if not arr[ci]:
+                    arr[ci] = val.lower()
+                    found += 1
+                break
+    if found >= 5:
+        return {"s": sg, "p": pl}
+    return None
+
+
+def extract_adj_meta(forms: list) -> dict:
+    meta: Dict[str, str] = {}
+    for fm in forms:
+        ftags = {t.lower() for t in (fm.get("tags") or ()) if isinstance(t, str)}
+        if "cyrillic" in ftags or "ekavian" in ftags:
+            continue
+        val = strip_pitch((fm.get("form") or "").strip()).lower()
+        if not val or " " in val or not BHS_ALPHA_RE.match(val):
+            continue
+        if "definite" in ftags and "def" not in meta and len(ftags) <= 2:
+            meta["def"] = val
+        elif "comparative" in ftags and "cmp" not in meta:
+            meta["cmp"] = val
+        elif "superlative" in ftags and "sup" not in meta:
+            meta["sup"] = val
+    return meta
+
+
+def main() -> None:
+    t0 = time.time()
+    hr_freq = load_freq(RAW_DIR / "freq" / "hr_50k.txt")
+    bs_freq = load_freq(RAW_DIR / "freq" / "bs_50k.txt")
+
+    # Separate buckets for hr and bs
+    hr_main: Dict[str, list] = {}
+    bs_main: Dict[str, list] = {}
+    hr_extra: Dict[str, list] = {}
+    bs_extra: Dict[str, list] = {}
+    kaikki_infl: Dict[str, dict] = {}
+
+    lines_read = 0
+    with open(SH_PATH, encoding="utf-8") as f:
+        for raw_line in f:
+            lines_read += 1
+            try:
+                obj = json.loads(raw_line)
+            except Exception:
+                continue
+
+            word_raw = (obj.get("word") or "").strip()
+            if not word_raw or len(word_raw) > 36:
+                continue
+            word = strip_pitch(word_raw)
+            if not BHS_ALPHA_RE.match(word) or word[0].isupper():
+                continue
+            word = word.lower()
+
+            pos = obj.get("pos", "")
+            is_main = pos in POS_MAIN
+            is_extra = pos in POS_EXTRA
+            if not (is_main or is_extra):
+                continue
+
+            if is_main and len(word) < 2:
+                continue
+
+            senses = obj.get("senses") or []
+            if not senses:
+                continue
+
+            forms = obj.get("forms") or []
+
+            # Inspect canonical form tags for gender, animacy, aspect, Ekavian/Ijekavian
+            canon_tags: Set[str] = set()
+            for fm in forms[:6]:
+                ft = {t.lower() for t in (fm.get("tags") or ()) if isinstance(t, str)}
+                if "canonical" in ft:
+                    canon_tags |= ft
+
+            # Collect glosses & regional tags across non-inflection senses
+            good_glosses: List[str] = []
+            valid_senses = 0
+            all_sense_tags: Set[str] = set()
+            ekavian_only = True
+            has_any_non_form_sense = False
+
+            for s in senses:
+                if s.get("form_of") or s.get("alt_of"):
+                    continue
+                stags = {t.lower() for t in (s.get("tags") or ()) if isinstance(t, str)}
+                if stags & SKIP_TAGS:
+                    continue
+                g_list = s.get("glosses") or []
+                if not g_list:
+                    continue
+                g0 = str(g_list[0]).strip()
+                if not g0 or FORM_GLOSS_RE.match(g0):
+                    continue
+                has_any_non_form_sense = True
+                all_sense_tags |= stags
+                if "ekavian" not in stags:
+                    ekavian_only = False
+                elif "ijekavian" in stags:
+                    ekavian_only = False
+                valid_senses += 1
+                cg = clean_gloss(g0)
+                if cg and cg.lower() not in {x.lower() for x in good_glosses} and len(good_glosses) < 2:
+                    good_glosses.append(cg)
+
+            if not has_any_non_form_sense or not good_glosses:
+                continue
+
+            # Exclude purely Ekavian words (e.g. čovek, mleko, dete, vreme, lep) from both hr & bs!
+            if (ekavian_only or "ekavian" in canon_tags) and "ijekavian" not in all_sense_tags:
+                # Allow if genuinely frequent in BOTH modern Croatian/Bosnian (e.g. accidental tag)
+                if hr_freq.get(word, 0) < 5000 and bs_freq.get(word, 0) < 5000:
+                    continue
+
+            # Regional eligibility: Croatia vs Bosnia vs Serbia-only
+            has_hr_tag = "croatia" in all_sense_tags or "croatian" in all_sense_tags
+            has_bs_tag = "bosnia" in all_sense_tags or "bosnian" in all_sense_tags
+            has_sr_tag = "serbia" in all_sense_tags or "serbian" in all_sense_tags
+            has_any_region = has_hr_tag or has_bs_tag or has_sr_tag
+
+            f_hr = hr_freq.get(word, 0)
+            f_bs = bs_freq.get(word, 0)
+
+            # Skip Serbia-only words (not tagged Croatia/Bosnia and not common in hr/bs freq)
+            allow_hr = (not has_any_region) or has_hr_tag or (f_hr >= 80)
+            allow_bs = (not has_any_region) or has_bs_tag or (f_bs >= 80)
+            # If tagged ONLY Serbia (no Bosnia, no Croatia), require stronger attestation
+            if has_sr_tag and not has_hr_tag and not has_bs_tag:
+                allow_hr = f_hr >= 400
+                allow_bs = f_bs >= 300
+
+            gloss = "; ".join(good_glosses)
+            if len(gloss) > 72:
+                gloss = good_glosses[0]
+
+            if is_main:
+                kind = POS_MAIN[pos]
+                tag = ""
+                if kind == "n":
+                    if "masculine" in canon_tags or "masculine" in all_sense_tags:
+                        if "animate" in canon_tags or "animate" in all_sense_tags:
+                            tag = "m.anim."
+                        else:
+                            tag = "m.inan."
+                    elif "feminine" in canon_tags or "feminine" in all_sense_tags:
+                        tag = "f."
+                    elif "neuter" in canon_tags or "neuter" in all_sense_tags:
+                        tag = "n."
+                elif kind == "v":
+                    is_impf = "imperfective" in canon_tags or "imperfective" in all_sense_tags
+                    is_perf = "perfective" in canon_tags or "perfective" in all_sense_tags
+                    if is_impf and is_perf:
+                        tag = "impf./perf."
+                    elif is_perf:
+                        tag = "perf."
+                    elif is_impf:
+                        tag = "impf."
+
+                key = f"{word}|{kind}"
+
+                # Store pitch-stripped inflection tables once for dictionary builder
+                if key not in kaikki_infl:
+                    if kind == "n":
+                        ntbl = extract_noun_table(forms)
+                        if ntbl:
+                            kaikki_infl[key] = ntbl
+                    elif kind == "a":
+                        ameta = extract_adj_meta(forms)
+                        if ameta:
+                            kaikki_infl[key] = ameta
+
+                # Score bump for explicitly tagged regional vocabulary so e.g.
+                # kahva/avlija/čaršija/hljeb/voz/hiljada rank nicely in bs, and
+                # kruh/vlak/tisuća/tjedan/nogomet/sveučilište rank nicely in hr.
+                def _store_main(target: Dict[str, list], f_score: int, is_regional_match: bool) -> None:
+                    score = f_score + (250 if is_regional_match else 0)
+                    prev = target.get(key)
+                    if prev is None:
+                        target[key] = [gloss, score, tag, valid_senses]
+                    else:
+                        # Prefer higher-sense-count / core non-regional entry (e.g. pas "dog" over regional "belt")
+                        if valid_senses > prev[3] or (not prev[2] and tag):
+                            if valid_senses > prev[3]:
+                                prev[0] = gloss
+                            if tag and (not prev[2] or valid_senses > prev[3]):
+                                prev[2] = tag
+                        prev[1] = max(prev[1], score)
+                        prev[3] += valid_senses
+
+                if allow_hr:
+                    _store_main(hr_main, f_hr, has_hr_tag)
+                if allow_bs:
+                    _store_main(bs_main, f_bs, has_bs_tag)
+            else:
+                kind, subtag = POS_EXTRA[pos]
+                cmp_pair = ["", ""]
+                if kind == "b":
+                    am = extract_adj_meta(forms)
+                    if am.get("cmp") or am.get("sup"):
+                        cmp_pair = [am.get("cmp", ""), am.get("sup", "")]
+                key = f"{word}|{kind}"
+
+                def _store_extra(target: Dict[str, list], f_score: int, is_regional_match: bool) -> None:
+                    score = f_score + (200 if is_regional_match else 0)
+                    prev = target.get(key)
+                    if prev is None:
+                        rec = [gloss, score, subtag, valid_senses]
+                        if cmp_pair[0] or cmp_pair[1]:
+                            rec.append(cmp_pair)
+                        target[key] = rec
+                    else:
+                        if subtag not in prev[2]:
+                            prev[2] = f"{prev[2]} / {subtag}"
+                        if gloss.lower() not in prev[0].lower() and len(prev[0]) < 45:
+                            mg = f"{prev[0]}; {good_glosses[0]}"
+                            if len(mg) <= 72:
+                                prev[0] = mg
+                        prev[1] = max(prev[1], score)
+                        prev[3] += valid_senses
+                        if (cmp_pair[0] or cmp_pair[1]) and len(prev) < 5:
+                            prev.append(cmp_pair)
+
+                if allow_hr:
+                    _store_extra(hr_extra, f_hr, has_hr_tag)
+                if allow_bs:
+                    _store_extra(bs_extra, f_bs, has_bs_tag)
+
+    for fname, data in [
+        ("hr.json", hr_main),
+        ("hr_extra.json", hr_extra),
+        ("bs.json", bs_main),
+        ("bs_extra.json", bs_extra),
+        ("bhs_kaikki_infl.json", kaikki_infl),
+    ]:
+        out_p = LEX_DIR / fname
+        out_p.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"  [OK] raw_data/lexicons/{fname:22s}: {len(data):6,d} entries ({out_p.stat().st_size/1e6:.2f} MB)", flush=True)
+
+    print(f"Parsed {lines_read:,} Kaikki sh.jsonl entries in {time.time() - t0:.1f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

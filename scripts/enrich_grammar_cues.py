@@ -927,6 +927,134 @@ class FrenchCueTagger:
         return results
 
 
+# =============================================================================
+# 6. CROATIAN & BOSNIAN (spaCy hr_core_news_lg + Slavic past/2nd-person cues)
+# =============================================================================
+
+BHS_2SG_VERBS = {
+    "si", "jesi", "nisi", "ćeš", "hoćeš", "nećeš", "budeš", "možeš", "ideš",
+    "dođeš", "pođeš", "odeš", "rečeš", "daš", "znaš", "vidiš", "imaš", "nemaš", "jedeš",
+}
+BHS_2PL_VERBS = {
+    "ste", "jeste", "niste", "ćete", "hoćete", "nećete", "budete", "biste", "možete",
+    "idete", "dođete", "pođete", "odete", "rečete", "date", "znate", "vidite", "imate", "nemate", "jedete",
+}
+BHS_2SG_PRONS = {"ti", "tebe", "te", "tebi", "tobom", "tvoj", "tvoja", "tvoje", "tvoji", "tvog", "tvoga", "tvom", "tvome", "tvoju", "tvojom", "tvojim", "tvojih"}
+BHS_2PL_PRONS = {"vi", "vas", "vama", "vam", "vaš", "vaša", "vaše", "vaši", "vašeg", "vašega", "vašem", "vašu", "vašom", "vašim", "vaših"}
+BHS_12_AUX_SG = {"sam", "nisam", "jesam", "si", "nisi", "jesi", "bih"}
+BHS_12_AUX_PL = {"smo", "nismo", "jesmo", "ste", "niste", "jeste", "bismo", "biste"}
+
+
+class BHSCueTagger:
+    def __init__(self) -> None:
+        import spacy
+        self.nlp = spacy.load("hr_core_news_lg", disable=["ner", "parser"])
+
+    def tag_batch(self, entries: List[dict]) -> List[List[list]]:
+        texts = [e["o"] for e in entries]
+        docs = list(self.nlp.pipe(texts, batch_size=256))
+        results: List[List[list]] = []
+
+        for entry, doc in zip(entries, docs):
+            text: str = entry["o"]
+            trans: str = entry.get("t", "")
+            spans: list = entry["m"]
+            if not spans:
+                results.append(spans)
+                continue
+
+            has_you_en = bool(EN_YOU_RE.search(trans))
+            has_they_en = bool(EN_THEY_RE.search(trans))
+            has_i_we_you_en = bool(re.search(r"\b(?:I|we|me|us|you)\b", trans))
+
+            tok_by_pos = {(t.idx, t.idx + len(t.text)): t for t in doc}
+            clause_breaks = {".", "!", "?", ";", ":", '"', "„", "“", "”", "«", "»"}
+
+            def _local_clause_words(tok_obj) -> set:
+                if tok_obj is None:
+                    return set()
+                idx = tok_obj.i
+                lo = idx
+                while lo > 0 and doc[lo - 1].text not in clause_breaks and idx - lo < 6:
+                    lo -= 1
+                hi = idx
+                while hi + 1 < len(doc) and doc[hi + 1].text not in clause_breaks and hi - idx < 6:
+                    hi += 1
+                return {doc[k].text.lower() for k in range(lo, hi + 1) if k != idx and doc[k].is_alpha}
+
+            out: List[list] = []
+            for sp in spans:
+                s, e, lemma = sp[0], sp[1], sp[2]
+                kind = sp[3] if len(sp) > 3 else "v"
+                is_base = len(sp) > 4 and bool(sp[4])
+                surf = text[s:e]
+                wl = surf.lower()
+                tok = tok_by_pos.get((s, e))
+                cue: Optional[str] = None
+
+                if kind == "v" and not is_base:
+                    pers = tok.morph.get("Person") if tok is not None else []
+                    num = tok.morph.get("Number") if tok is not None else []
+                    gen = tok.morph.get("Gender") if tok is not None else []
+                    vf = tok.morph.get("VerbForm") if tok is not None else []
+                    mood = tok.morph.get("Mood") if tok is not None else []
+
+                    # 1. Explicit 2sg / 2pl finite verbs & imperatives
+                    if wl in BHS_2SG_VERBS or ("2" in pers and "Sing" in num) or ("Imp" in mood and "Sing" in num):
+                        cue = "2s"
+                    elif wl in BHS_2PL_VERBS or ("2" in pers and "Plur" in num) or ("Imp" in mood and "Plur" in num):
+                        cue = "2p"
+                    # 2. Active past l-participle with hidden gender/number (scoped to local clause!)
+                    else:
+                        is_l_part = "Part" in vf or wl in (
+                            "bio", "bila", "bilo", "bili", "bile", "htio", "htjela", "htjelo", "htjeli", "htjele",
+                            "rekao", "rekla", "rekli", "mogao", "mogla", "mogli", "išao", "išla", "išli",
+                            "došao", "došla", "došli", "otišao", "otišla", "otišli", "jeo", "jela", "jeli", "dao", "dala", "dali",
+                        )
+                        if is_l_part:
+                            loc_w = _local_clause_words(tok)
+                            loc_1sg = bool(loc_w & {"sam", "nisam", "jesam", "bih", "ja"})
+                            loc_2sg = bool(loc_w & {"si", "nisi", "jesi", "ti"})
+                            loc_1pl = bool(loc_w & {"smo", "nismo", "jesmo", "bismo", "mi"})
+                            loc_2pl = bool(loc_w & {"ste", "niste", "jeste", "biste", "vi"})
+                            loc_3pl = bool(loc_w & {"su", "nisu", "jesu", "oni", "one"})
+                            if ("Sing" in num or wl.endswith(("ao", "io", "eo", "la", "lo"))) and (loc_1sg or loc_2sg):
+                                if "Fem" in gen or wl.endswith("la"):
+                                    cue = "2sf" if (loc_2sg and has_you_en) else "f"
+                                elif "Masc" in gen or wl.endswith(("ao", "io", "eo")):
+                                    cue = "2sm" if (loc_2sg and has_you_en) else "m"
+                                elif "Neut" in gen or wl.endswith("lo"):
+                                    cue = "n"
+                            elif ("Plur" in num or wl.endswith(("li", "le"))) and (loc_1pl or loc_2pl or (loc_3pl and has_they_en)):
+                                if "Fem" in gen or wl.endswith("le"):
+                                    cue = "2pf" if (loc_2pl and has_you_en) else "fp"
+                                elif "Masc" in gen or wl.endswith("li"):
+                                    cue = "2pm" if (loc_2pl and has_you_en) else "mp"
+
+                elif kind == "p" and tok is not None:
+                    gen = tok.morph.get("Gender")
+                    num = tok.morph.get("Number")
+                    if has_i_we_you_en or has_they_en:
+                        if "Fem" in gen:
+                            cue = "fp" if "Plur" in num else "f"
+                        elif "Masc" in gen and "Plur" in num and has_they_en:
+                            cue = "mp"
+
+                elif kind == "r":
+                    if wl in BHS_2SG_PRONS:
+                        cue = "2s"
+                    elif wl in BHS_2PL_PRONS:
+                        cue = "2p"
+                    elif wl == "oni" and has_they_en:
+                        cue = "mp"
+                    elif wl == "one" and has_they_en:
+                        cue = "fp"
+
+                out.append(set_span_cue(sp, cue))
+            results.append(out)
+        return results
+
+
 def process_corpus(corpus_id: str, taggers: dict, dry_run: bool = False) -> Tuple[str, int, Counter]:
     corpus_dir = DATA_DIR / corpus_id
     manifest = json.loads((corpus_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -946,6 +1074,10 @@ def process_corpus(corpus_id: str, taggers: dict, dry_run: bool = False) -> Tupl
             taggers[lang] = GermanCueTagger()
         elif lang == "fr":
             taggers[lang] = FrenchCueTagger()
+        elif lang in ("hr", "bs"):
+            if "bhs" not in taggers:
+                taggers["bhs"] = BHSCueTagger()
+            taggers[lang] = taggers["bhs"]
     tagger = taggers[lang]
 
     for book in manifest["books"]:
@@ -953,7 +1085,7 @@ def process_corpus(corpus_id: str, taggers: dict, dry_run: bool = False) -> Tupl
         entries = json.loads(chunk_path.read_text(encoding="utf-8"))
         changed = False
 
-        if lang in ("de", "fr"):
+        if lang in ("de", "fr", "hr", "bs"):
             all_new = tagger.tag_batch(entries)
             for entry, new_m in zip(entries, all_new):
                 if new_m != entry["m"]:

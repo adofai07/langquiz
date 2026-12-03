@@ -1,0 +1,365 @@
+{
+  "id": "hr-brlic-hlapic",
+  "language": "hr",
+  "title": "Čudnovate zgode šegrta Hlapića",
+  "subtitle": "Ivana Brlić-Mažuranić · The Brave Adventures of Lapitch",
+  "translationSource": "HLAPIĆ → EN",
+  "unit": "sentence",
+  "totalVerses": 1856,
+  "quizVerses": 1855,
+  "totalVerbs": 6467,
+  "books": [
+    {
+      "index": 0,
+      "id": "ch1",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Kod majstora Mrkonje · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/01_ch1.json",
+      "verseCount": 27
+    },
+    {
+      "index": 1,
+      "id": "ch2",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Kod majstora Mrkonje · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/02_ch2.json",
+      "verseCount": 26
+    },
+    {
+      "index": 2,
+      "id": "ch3",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Kod majstora Mrkonje · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/03_ch3.json",
+      "verseCount": 58
+    },
+    {
+      "index": 3,
+      "id": "ch4",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Prvi dan putovanja · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/04_ch4.json",
+      "verseCount": 71
+    },
+    {
+      "index": 4,
+      "id": "ch5",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Prvi dan putovanja · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/05_ch5.json",
+      "verseCount": 33
+    },
+    {
+      "index": 5,
+      "id": "ch6",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Prvi dan putovanja · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/06_ch6.json",
+      "verseCount": 74
+    },
+    {
+      "index": 6,
+      "id": "ch7",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Drugi dan putovanja · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/07_ch7.json",
+      "verseCount": 40
+    },
+    {
+      "index": 7,
+      "id": "ch8",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Drugi dan putovanja · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/08_ch8.json",
+      "verseCount": 56
+    },
+    {
+      "index": 8,
+      "id": "ch9",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Treći dan putovanja · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/09_ch9.json",
+      "verseCount": 25
+    },
+    {
+      "index": 9,
+      "id": "ch10",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Treći dan putovanja · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/10_ch10.json",
+      "verseCount": 48
+    },
+    {
+      "index": 10,
+      "id": "ch11",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Treći dan putovanja · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/11_ch11.json",
+      "verseCount": 51
+    },
+    {
+      "index": 11,
+      "id": "ch12",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Treći dan putovanja · IV",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/12_ch12.json",
+      "verseCount": 66
+    },
+    {
+      "index": 12,
+      "id": "ch13",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Treći dan putovanja · V",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/13_ch13.json",
+      "verseCount": 13
+    },
+    {
+      "index": 13,
+      "id": "ch14",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Četvrti dan putovanja · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/14_ch14.json",
+      "verseCount": 64
+    },
+    {
+      "index": 14,
+      "id": "ch15",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Četvrti dan putovanja · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/15_ch15.json",
+      "verseCount": 23
+    },
+    {
+      "index": 15,
+      "id": "ch16",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Četvrti dan putovanja · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/16_ch16.json",
+      "verseCount": 24
+    },
+    {
+      "index": 16,
+      "id": "ch17",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Četvrti dan putovanja · IV",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/17_ch17.json",
+      "verseCount": 43
+    },
+    {
+      "index": 17,
+      "id": "ch18",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Peti dan putovanja · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/18_ch18.json",
+      "verseCount": 94
+    },
+    {
+      "index": 18,
+      "id": "ch19",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Peti dan putovanja · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/19_ch19.json",
+      "verseCount": 80
+    },
+    {
+      "index": 19,
+      "id": "ch20",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Peti dan putovanja · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/20_ch20.json",
+      "verseCount": 40
+    },
+    {
+      "index": 20,
+      "id": "ch21",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Peti dan putovanja · IV",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/21_ch21.json",
+      "verseCount": 52
+    },
+    {
+      "index": 21,
+      "id": "ch22",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Šesti dan putovanja · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/22_ch22.json",
+      "verseCount": 35
+    },
+    {
+      "index": 22,
+      "id": "ch23",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Šesti dan putovanja · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/23_ch23.json",
+      "verseCount": 44
+    },
+    {
+      "index": 23,
+      "id": "ch24",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Šesti dan putovanja · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/24_ch24.json",
+      "verseCount": 85
+    },
+    {
+      "index": 24,
+      "id": "ch25",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Šesti dan putovanja · IV",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/25_ch25.json",
+      "verseCount": 58
+    },
+    {
+      "index": 25,
+      "id": "ch26",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Šesti dan putovanja · V",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/26_ch26.json",
+      "verseCount": 43
+    },
+    {
+      "index": 26,
+      "id": "ch27",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Zaglavak · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/27_ch27.json",
+      "verseCount": 11
+    },
+    {
+      "index": 27,
+      "id": "ch28",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Zaglavak · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/28_ch28.json",
+      "verseCount": 62
+    },
+    {
+      "index": 28,
+      "id": "ch29",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Zaglavak · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/29_ch29.json",
+      "verseCount": 76
+    },
+    {
+      "index": 29,
+      "id": "ch30",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · I",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/30_ch30.json",
+      "verseCount": 31
+    },
+    {
+      "index": 30,
+      "id": "ch31",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · II",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/31_ch31.json",
+      "verseCount": 43
+    },
+    {
+      "index": 31,
+      "id": "ch32",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · III",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/32_ch32.json",
+      "verseCount": 14
+    },
+    {
+      "index": 32,
+      "id": "ch33",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · IV",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/33_ch33.json",
+      "verseCount": 32
+    },
+    {
+      "index": 33,
+      "id": "ch34",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · V",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/34_ch34.json",
+      "verseCount": 27
+    },
+    {
+      "index": 34,
+      "id": "ch35",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · VI",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/35_ch35.json",
+      "verseCount": 43
+    },
+    {
+      "index": 35,
+      "id": "ch36",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · VII",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/36_ch36.json",
+      "verseCount": 15
+    },
+    {
+      "index": 36,
+      "id": "ch37",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · VIII",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/37_ch37.json",
+      "verseCount": 32
+    },
+    {
+      "index": 37,
+      "id": "ch38",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · IX",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/38_ch38.json",
+      "verseCount": 29
+    },
+    {
+      "index": 38,
+      "id": "ch39",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · X",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/39_ch39.json",
+      "verseCount": 38
+    },
+    {
+      "index": 39,
+      "id": "ch40",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · XI",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/40_ch40.json",
+      "verseCount": 8
+    },
+    {
+      "index": 40,
+      "id": "ch41",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · XII",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/41_ch41.json",
+      "verseCount": 13
+    },
+    {
+      "index": 41,
+      "id": "ch42",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · XIII",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/42_ch42.json",
+      "verseCount": 58
+    },
+    {
+      "index": 42,
+      "id": "ch43",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Sedma noć putovanja · XIV",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/43_ch43.json",
+      "verseCount": 34
+    },
+    {
+      "index": 43,
+      "id": "ch44",
+      "nativeName": "Čudnovate zgode šegrta Hlapića · Svršetak",
+      "enName": "The Brave Adventures of Lapitch",
+      "chunkFile": "chunks/44_ch44.json",
+      "verseCount": 17
+    }
+  ]
+}

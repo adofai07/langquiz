@@ -140,6 +140,29 @@ export function stripFrenchDiacritics(value: string): string {
   );
 }
 
+/**
+ * Fold Croatian & Bosnian diacritics (č/ć→c, š→s, ž→z, đ→d or dj) for lenient comparison:
+ * accepts both plain base letters (dođeš -> dodes) and standard đ→dj digraph (dođeš -> dodjes).
+ */
+export function foldBhsVariants(value: string, language: 'hr' | 'bs' = 'hr'): string[] {
+  const norm = normalizeWord(value, language);
+  const base = norm
+    .replace(/[čć]/g, 'c')
+    .replace(/đ/g, 'd')
+    .replace(/š/g, 's')
+    .replace(/ž/g, 'z');
+  const digraph = norm
+    .replace(/[čć]/g, 'c')
+    .replace(/đ/g, 'dj')
+    .replace(/š/g, 's')
+    .replace(/ž/g, 'z');
+  return base === digraph ? [base] : [base, digraph];
+}
+
+export function stripBhsDiacritics(value: string): string {
+  return foldBhsVariants(value, 'hr')[0];
+}
+
 function matchesLenient(givenRaw: string, expectedRaw: string, language: LanguageCode): boolean {
   if (language === 'de') {
     const givenForms = foldGermanVariants(givenRaw);
@@ -154,6 +177,11 @@ function matchesLenient(givenRaw: string, expectedRaw: string, language: Languag
   }
   if (language === 'fr') {
     return stripFrenchDiacritics(givenRaw) === stripFrenchDiacritics(expectedRaw);
+  }
+  if (language === 'hr' || language === 'bs') {
+    const givenForms = foldBhsVariants(givenRaw, language);
+    const expectedForms = foldBhsVariants(expectedRaw, language);
+    return givenForms.some((g) => expectedForms.includes(g));
   }
   return stripPolishDiacritics(givenRaw) === stripPolishDiacritics(expectedRaw);
 }
