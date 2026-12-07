@@ -1422,6 +1422,69 @@ describe('Words Dictionary & Paradigm Expansion', () => {
     expect(cellMatchesSurface('pisao sam', 'pisao')).toBe(true);
     expect(cellMatchesSurface('pisao sam', 'sam')).toBe(false);
 
+    // 7-case Slavic adjectives include Vocative (5. Voc in CS/HR/BS, Voc in PL) + anim./inan. Acc
+    const csSpatny = expandEntryToTables('cs', 'špatný', {
+      k: 'a',
+      t: 'adj.',
+      c: [
+        ['špatný', 'špatné', 'špatná', 'špatní', 'špatné'],
+        ['špatného', 'špatného', 'špatné', 'špatných', 'špatných'],
+        ['špatnému', 'špatnému', 'špatné', 'špatným', 'špatným'],
+        ['špatného / špatný', 'špatné', 'špatnou', 'špatné', 'špatné'],
+        ['špatný', 'špatné', 'špatná', 'špatní', 'špatné'],
+        ['špatném', 'špatném', 'špatné', 'špatných', 'špatných'],
+        ['špatným', 'špatným', 'špatnou', 'špatnými', 'špatnými'],
+      ],
+      cmp: ['horší / špatnější', 'nejhorší / nejšpatnější'],
+    });
+    expect(csSpatny[0].title).toBe('Declension (7 Cases × Gender)');
+    expect(csSpatny[0].rows.map((r) => r[0])).toEqual([
+      '1. Nom',
+      '2. Gen',
+      '3. Dat',
+      '4. Acc',
+      '5. Voc',
+      '6. Loc',
+      '7. Inst',
+    ]);
+    expect(csSpatny[0].rows[3][1]).toBe('špatného / špatný');
+    expect(csSpatny[0].rows[4]).toEqual(['5. Voc', 'špatný', 'špatné', 'špatná', 'špatní', 'špatné']);
+    expect(cellMatchesSurface('špatného / špatný', 'spatneho')).toBe(true);
+
+    const plDobry = expandEntryToTables('pl', 'dobry', {
+      k: 'a',
+      t: 'adj.',
+      c: [
+        ['dobry', 'dobre', 'dobra', 'dobrzy', 'dobre'],
+        ['dobrego', 'dobrego', 'dobrej', 'dobrych', 'dobrych'],
+        ['dobremu', 'dobremu', 'dobrej', 'dobrym', 'dobrym'],
+        ['dobrego / dobry', 'dobre', 'dobrą', 'dobrych', 'dobre'],
+        ['dobrym', 'dobrym', 'dobrą', 'dobrymi', 'dobrymi'],
+        ['dobrym', 'dobrym', 'dobrej', 'dobrych', 'dobrych'],
+        ['dobry', 'dobre', 'dobra', 'dobrzy', 'dobre'],
+      ],
+      cmp: ['lepszy', 'najlepszy'],
+    });
+    expect(plDobry[0].title).toBe('Declension (7 Cases × Gender)');
+    expect(plDobry[0].rows[6]).toEqual(['Voc', 'dobry', 'dobre', 'dobra', 'dobrzy', 'dobre']);
+
+    const hrDobar = expandEntryToTables('hr', 'dobar', {
+      k: 'a',
+      t: 'adj.',
+      c: [
+        ['dobar', 'dobro', 'dobra', 'dobri', 'dobre'],
+        ['dobroga', 'dobroga', 'dobre', 'dobrih', 'dobrih'],
+        ['dobromu', 'dobromu', 'dobroj', 'dobrima', 'dobrima'],
+        ['dobri / dobroga', 'dobro', 'dobru', 'dobre', 'dobre'],
+        ['dobri', 'dobro', 'dobra', 'dobri', 'dobre'],
+        ['dobrome', 'dobrome', 'dobroj', 'dobrima', 'dobrima'],
+        ['dobrim', 'dobrim', 'dobrom', 'dobrima', 'dobrima'],
+      ],
+      cmp: ['bolji', 'najbolji'],
+    });
+    expect(hrDobar[0].title).toBe('Declension (7 Cases × Gender)');
+    expect(hrDobar[0].rows[4]).toEqual(['5. Voc', 'dobri', 'dobro', 'dobra', 'dobri', 'dobre']);
+
     // Smart cell highlighting: diacritic-free, slash variants, compounds, no auxiliary false hits
     expect(foldSearchText('Chciałem')).toBe('chcialem');
     expect(cellMatchesSurface('chciałem', 'chcialem')).toBe(true);

@@ -722,7 +722,7 @@ for _lem, _stem, _tag in [
 # =============================================================================
 
 PL_CASES = ["nom", "gen", "dat", "acc", "inst", "loc", "voc"]
-PL_ADJ_CASES = ["nom", "gen", "dat", "acc", "inst", "loc"]
+PL_ADJ_CASES = ["nom", "gen", "dat", "acc", "inst", "loc", "voc"]
 
 
 def build_polish(
@@ -939,8 +939,10 @@ def build_polish(
                 rev_forms.extend(sg + pl)
 
         elif kind == "a":
-            # 6 cases [N,G,D,A,I,L] x [m.sg., n.sg., f.sg., m.pl., non-m.pl.]
-            grid = [[""] * 5 for _ in range(6)]
+            # 7 cases [N,G,D,A,I,L,V] x [m.sg., n.sg., f.sg., m.pl., non-m.pl.]
+            grid = [[""] * 5 for _ in range(7)]
+            acc_ms_anim = ""
+            acc_ms_inan = ""
             cmp_form = ""
             sup_form = ""
             for form, _, tag, qualifiers, _ in gen_exact:
@@ -956,65 +958,92 @@ def build_polish(
                     continue
                 if deg != "pos":
                     continue
+                g_set = set(g_str.split("."))
                 g_cols = []
                 if num == "sg":
-                    if "m1" in g_str or "m3" in g_str:
+                    if g_set & {"m1", "m2", "m3"}:
                         g_cols.append(0)
-                    if "n" in g_str.split("."):
+                    if "n" in g_set:
                         g_cols.append(1)
-                    if "f" in g_str.split("."):
+                    if "f" in g_set:
                         g_cols.append(2)
                 elif num == "pl":
-                    if "m1" in g_str.split("."):
+                    if "m1" in g_set:
                         g_cols.append(3)
-                    if "f" in g_str.split(".") or "m2" in g_str.split("."):
+                    if "f" in g_set or "m2" in g_set:
                         g_cols.append(4)
                 for c_name in case_str.split("."):
                     if c_name in PL_ADJ_CASES:
                         ci = PL_ADJ_CASES.index(c_name)
+                        if num == "sg" and c_name == "acc":
+                            if (g_set & {"m1", "m2"}) and not acc_ms_anim:
+                                acc_ms_anim = form
+                            if "m3" in g_set and not acc_ms_inan:
+                                acc_ms_inan = form
                         for col in g_cols:
-                            # Prefer animate/inanimate clean Acc for m.sg (avoid overwriting with only m3 or m1)
                             if not grid[ci][col]:
                                 grid[ci][col] = form
+            if acc_ms_anim and acc_ms_inan and acc_ms_anim != acc_ms_inan:
+                grid[3][0] = f"{acc_ms_anim} / {acc_ms_inan}"
+            elif acc_ms_anim or acc_ms_inan:
+                grid[3][0] = acc_ms_anim or acc_ms_inan
             if any(any(r) for r in grid):
                 entry = {"k": "a", "c": grid, "t": "adj."}
                 if cmp_form or sup_form:
                     entry["cmp"] = [cmp_form, sup_form]
                     rev_forms.extend([cmp_form, sup_form])
                 for r in grid:
-                    rev_forms.extend(r)
+                    for cell in r:
+                        for part in cell.split("/"):
+                            if part.strip():
+                                rev_forms.append(part.strip())
 
         elif kind == "r":
             # Other pronouns (który, jaki, każdy, sam, nasz, wasz, żaden, etc.) decline like adj in Morfeusz2!
-            grid = [[""] * 5 for _ in range(6)]
+            grid = [[""] * 5 for _ in range(7)]
+            acc_ms_anim = ""
+            acc_ms_inan = ""
             for form, _, tag, _, _ in gen_exact:
                 parts = tag.split(":")
                 if parts[0] not in ("adj", "subst", "ppron12", "ppron3") or len(parts) < 4:
                     continue
                 num, case_str, g_str = parts[1], parts[2], parts[3]
+                g_set = set(g_str.split("."))
                 g_cols = []
                 if num == "sg":
-                    if "m1" in g_str or "m3" in g_str:
+                    if g_set & {"m1", "m2", "m3"}:
                         g_cols.append(0)
-                    if "n" in g_str.split("."):
+                    if "n" in g_set:
                         g_cols.append(1)
-                    if "f" in g_str.split("."):
+                    if "f" in g_set:
                         g_cols.append(2)
                 elif num == "pl":
-                    if "m1" in g_str.split("."):
+                    if "m1" in g_set:
                         g_cols.append(3)
-                    if "f" in g_str.split(".") or "m2" in g_str.split("."):
+                    if "f" in g_set or "m2" in g_set:
                         g_cols.append(4)
                 for c_name in case_str.split("."):
                     if c_name in PL_ADJ_CASES:
                         ci = PL_ADJ_CASES.index(c_name)
+                        if num == "sg" and c_name == "acc":
+                            if (g_set & {"m1", "m2"}) and not acc_ms_anim:
+                                acc_ms_anim = form
+                            if "m3" in g_set and not acc_ms_inan:
+                                acc_ms_inan = form
                         for col in g_cols:
                             if not grid[ci][col]:
                                 grid[ci][col] = form
+            if acc_ms_anim and acc_ms_inan and acc_ms_anim != acc_ms_inan:
+                grid[3][0] = f"{acc_ms_anim} / {acc_ms_inan}"
+            elif acc_ms_anim or acc_ms_inan:
+                grid[3][0] = acc_ms_anim or acc_ms_inan
             if any(any(r) for r in grid):
                 entry = {"k": "a", "c": grid, "t": "pron."}
                 for r in grid:
-                    rev_forms.extend(r)
+                    for cell in r:
+                        for part in cell.split("/"):
+                            if part.strip():
+                                rev_forms.append(part.strip())
 
         elif kind == "b":
             meta = extra_meta.get((lemma, kind), {})
@@ -1108,6 +1137,14 @@ CS_TAGGER_PATH = (
     / "czech-morfflex2.0-pdtc1.0-220710"
     / "czech-morfflex2.0-pdtc1.0-220710.tagger"
 )
+
+# Suppletive Czech adjective comparatives/superlatives stored under separate lemmas in MorfFlex CZ
+CS_ADJ_CMP: Dict[str, List[str]] = {
+    "dobrý": ["lepší", "nejlepší"],
+    "špatný": ["horší / špatnější", "nejhorší / nejšpatnější"],
+    "zlý": ["horší / zlejší", "nejhorší / nejzlejší"],
+    "veliký": ["větší", "největší"],
+}
 
 
 def build_czech(
@@ -1277,19 +1314,35 @@ def build_czech(
                 rev_forms.extend(sg + pl)
 
         elif kind in ("a", "r"):
-            # 6 cases [1,2,3,4,6,7] x [m.sg, n.sg, f.sg, m.pl, non-m.pl]
-            cs_case_map = {"1": 0, "2": 1, "3": 2, "4": 3, "6": 4, "7": 5}
-            grid = [[""] * 5 for _ in range(6)]
+            # 7 cases [1,2,3,4,5,6,7] x [m.sg, n.sg, f.sg, m.pl, non-m.pl]
+            cs_case_map = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6}
+            grid = [[""] * 5 for _ in range(7)]
+            acc_ms_anim = ""
+            acc_ms_inan = ""
             cmp_form = ""
             sup_form = ""
-            sorted_gen = sorted(all_gen, key=lambda x: (0 if x[1][14] == "-" else 1))
+            # Prefer standard style (tag[14] == '-') and non-clitic (tag[13] == '-')
+            sorted_gen = sorted(
+                all_gen,
+                key=lambda x: (
+                    0 if len(x[1]) >= 15 and x[1][14] == "-" else 1,
+                    0 if len(x[1]) >= 15 and x[1][13] == "-" else 1,
+                ),
+            )
             # Detect target degree for adjective lemmas (positive '1', possessive '-', or comparative-only lemma like 'lepší' '2')
             has_pos_adj = any(len(t) >= 15 and t.startswith("AA") and t[10] == neg_flag and t[9] == "1" for _, t in sorted_gen)
             for form, tag in sorted_gen:
-                if len(tag) < 15:
+                if len(tag) < 15 or tag[13] != "-":
                     continue
                 if kind == "a":
-                    if not tag.startswith(("AA", "AU")) or tag[10] != neg_flag:
+                    if tag.startswith("AA"):
+                        if tag[10] != neg_flag:
+                            continue
+                    elif tag.startswith("AU"):
+                        # Possessive adjectives (otcův, matčin) use '-' in tag[10]
+                        if want_neg:
+                            continue
+                    else:
                         continue
                     deg = tag[9]
                     if tag.startswith("AA") and has_pos_adj:
@@ -1316,26 +1369,45 @@ def build_czech(
                     continue
                 ci = cs_case_map[c]
                 if num == "S":
-                    if g in ("M", "I", "Y", "Z") and not grid[ci][0]:
+                    if c == "4":
+                        if g == "M" and not acc_ms_anim:
+                            acc_ms_anim = form
+                        if g in ("I", "Y", "Z") and not acc_ms_inan:
+                            acc_ms_inan = form
+                    if g in ("M", "I", "Y", "Z", "X") and not grid[ci][0]:
                         grid[ci][0] = form
-                    if g in ("N", "Z") and not grid[ci][1]:
+                    if g in ("N", "Z", "H", "X") and not grid[ci][1]:
                         grid[ci][1] = form
-                    if g in ("F", "Q") and not grid[ci][2]:
+                    if g in ("F", "Q", "H", "X") and not grid[ci][2]:
                         grid[ci][2] = form
                 elif num == "P":
-                    if g in ("M", "X") and not grid[ci][3]:
+                    if g in ("M", "Y", "X") and not grid[ci][3]:
                         grid[ci][3] = form
-                    if g in ("F", "I", "T", "X") and not grid[ci][4]:
+                    if g in ("F", "I", "T", "H", "X") and not grid[ci][4]:
                         grid[ci][4] = form
+
+            if acc_ms_anim and acc_ms_inan and acc_ms_anim != acc_ms_inan:
+                grid[3][0] = f"{acc_ms_anim} / {acc_ms_inan}"
+            elif acc_ms_anim or acc_ms_inan:
+                grid[3][0] = acc_ms_anim or acc_ms_inan
+
+            if kind == "a" and lemma.lower() in CS_ADJ_CMP:
+                cmp_form, sup_form = CS_ADJ_CMP[lemma.lower()]
 
             if any(any(r) for r in grid):
                 adj_tag = "poss. adj." if any(t.startswith("AU") for _, t in sorted_gen) else ("comp. adj." if (kind == "a" and not has_pos_adj) else "adj.")
                 entry = {"k": "a", "c": grid, "t": adj_tag if kind == "a" else "pron."}
                 if cmp_form or sup_form:
                     entry["cmp"] = [cmp_form, sup_form]
-                    rev_forms.extend([cmp_form, sup_form])
+                    for cf in (cmp_form, sup_form):
+                        for part in cf.split("/"):
+                            if part.strip():
+                                rev_forms.append(part.strip())
                 for r in grid:
-                    rev_forms.extend(r)
+                    for cell in r:
+                        for part in cell.split("/"):
+                            if part.strip():
+                                rev_forms.append(part.strip())
             elif kind == "r":
                 # Numberless/single-column pronouns (nic, něco, někdo, nikdo, což, kdož)
                 cs_p_names = [("1", "Nom"), ("2", "Gen"), ("3", "Dat"), ("4", "Acc"), ("6", "Loc"), ("7", "Inst")]
@@ -3593,6 +3665,7 @@ def _bhs_decline_adj_regular(lemma: str, def_form: str = "") -> Optional[List[Li
         [mg, mg, st + "e", st + "ih", st + "ih"],
         [md, md, st + "oj", st + "im(a)", st + "im(a)"],
         [f"{lemma} / {mg}", n_nom, st + "u", st + "e", st + "e"],
+        [st + "i", n_nom, st + "a", st + "i", st + "e"],
         [md, md, st + "oj", st + "im(a)", st + "im(a)"],
         [st + "im", st + "im", st + "om", st + "im(a)", st + "im(a)"],
     ]
@@ -3791,7 +3864,7 @@ def build_bhs(
                 if c_um or s_um:
                     cmp_pair = [c_um, s_um]
 
-            # Build 6x5 case-by-gender matrix from UniMorph hbs or regular BHS rule
+            # Build 7x5 case-by-gender matrix (including 5. Voc, which uses definite -i in m.sg.) from UniMorph hbs or regular BHS rule
             c_mat = None
             if lem_low in um_a:
                 ad = um_a[lem_low]
@@ -3810,6 +3883,7 @@ def build_bhs(
                         [_ag("GEN", "MASC", "SG"), _ag("GEN", "NEUT", "SG"), _ag("GEN", "FEM", "SG"), _ag("GEN", "MASC", "PL"), _ag("GEN", "FEM", "PL")],
                         [_ag("DAT", "MASC", "SG"), _ag("DAT", "NEUT", "SG"), _ag("DAT", "FEM", "SG"), _ag("DAT", "MASC", "PL"), _ag("DAT", "FEM", "PL")],
                         [f"{acc_m_in} / {acc_m_an}" if acc_m_an and acc_m_an != acc_m_in else acc_m_in, _ag("ACC", "NEUT", "SG"), _ag("ACC", "FEM", "SG"), _ag("ACC", "MASC", "PL"), _ag("ACC", "FEM", "PL")],
+                        [_ag("VOC", "MASC", "SG") or nom_row[0], _ag("VOC", "NEUT", "SG") or nom_row[1], _ag("VOC", "FEM", "SG") or nom_row[2], _ag("VOC", "MASC", "PL") or nom_row[3], _ag("VOC", "FEM", "PL") or nom_row[4]],
                         [_ag("ESS", "MASC", "SG"), _ag("ESS", "NEUT", "SG"), _ag("ESS", "FEM", "SG"), _ag("ESS", "MASC", "PL"), _ag("ESS", "FEM", "PL")],
                         [_ag("INS", "MASC", "SG"), _ag("INS", "NEUT", "SG"), _ag("INS", "FEM", "SG"), _ag("INS", "MASC", "PL"), _ag("INS", "FEM", "PL")],
                     ]

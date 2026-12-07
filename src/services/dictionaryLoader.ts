@@ -698,9 +698,12 @@ function expandPolishTables(lemma: string, raw: RawDictEntry): DictTable[] {
       rows: cases.map((label, i) => [label, dash(sg[i]), dash(pl[i])]),
     });
   } else if (raw.k === 'a' && raw.c) {
-    const cases = ['Nom', 'Gen', 'Dat', 'Acc', 'Inst', 'Loc'];
+    const cases =
+      raw.c.length >= 7
+        ? ['Nom', 'Gen', 'Dat', 'Acc', 'Inst', 'Loc', 'Voc']
+        : ['Nom', 'Gen', 'Dat', 'Acc', 'Inst', 'Loc'];
     tables.push({
-      title: 'Declension (6 Cases × Gender)',
+      title: `Declension (${cases.length} Cases × Gender)`,
       headers: ['Case', 'm.sg.', 'n.sg.', 'f.sg.', 'm.pl.', 'non-m.pl.'],
       rows: cases.map((c, i) => [c, ...(raw.c?.[i] ?? []).map(dash)]),
     });
@@ -814,9 +817,12 @@ function expandCzechTables(lemma: string, raw: RawDictEntry): DictTable[] {
       rows: cases.map((label, i) => [label, dash(sg[i]), dash(pl[i])]),
     });
   } else if (raw.k === 'a' && raw.c) {
-    const cases = ['1. Nom', '2. Gen', '3. Dat', '4. Acc', '6. Loc', '7. Inst'];
+    const cases =
+      raw.c.length >= 7
+        ? ['1. Nom', '2. Gen', '3. Dat', '4. Acc', '5. Voc', '6. Loc', '7. Inst']
+        : ['1. Nom', '2. Gen', '3. Dat', '4. Acc', '6. Loc', '7. Inst'];
     tables.push({
-      title: 'Declension (6 Cases × Gender)',
+      title: `Declension (${cases.length} Cases × Gender)`,
       headers: ['Case', 'm.sg.', 'n.sg.', 'f.sg.', 'm.pl.', 'non-m.pl.'],
       rows: cases.map((c, i) => [c, ...(raw.c?.[i] ?? []).map(dash)]),
     });
@@ -1267,9 +1273,12 @@ function expandBhsTables(lemma: string, raw: RawDictEntry, lang: 'hr' | 'bs'): D
       rows: cases.map((label, i) => [label, dash(sg[i]), dash(pl[i])]),
     });
   } else if (raw.k === 'a' && raw.c) {
-    const cases = ['1. Nom', '2. Gen', '3. Dat', '4. Acc', '6. Loc', '7. Inst'];
+    const cases =
+      raw.c.length >= 7
+        ? ['1. Nom', '2. Gen', '3. Dat', '4. Acc', '5. Voc', '6. Loc', '7. Inst']
+        : ['1. Nom', '2. Gen', '3. Dat', '4. Acc', '6. Loc', '7. Inst'];
     tables.push({
-      title: 'Declension (6 Cases × Gender)',
+      title: `Declension (${cases.length} Cases × Gender)`,
       headers: ['Case', 'm.sg.', 'n.sg.', 'f.sg.', 'm.pl.', 'f.pl.'],
       rows: cases.map((c, i) => [c, ...(raw.c?.[i] ?? []).map(dash)]),
     });
