@@ -3,6 +3,7 @@ import { Header, type AppViewMode } from './components/Header';
 import { QuizCard } from './components/QuizCard';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { StudyView } from './components/StudyView';
+import { VerseFinderDrawer } from './components/VerseFinderDrawer';
 import { WordsView, type WordsLookupTarget } from './components/WordsView';
 import { buildFontVariationSettings, clampAxisWeight } from './config/alloAxes';
 import { getCorpusOption, getLanguageOption } from './config/catalog';
@@ -40,6 +41,7 @@ export const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
+  const [finderOpen, setFinderOpen] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<AppViewMode>('quiz');
   const [wordsVisited, setWordsVisited] = useState<boolean>(false);
   const [wordsTarget, setWordsTarget] = useState<WordsLookupTarget | null>(null);
@@ -168,6 +170,37 @@ export const App: React.FC = () => {
       setLoading(false);
     }
   }, [corpus.manifestUrl, corpus.exampleRef, fetchNextQuestion]);
+
+  const loadChosenVerse = useCallback(
+    async (bookId: string, chapter: number, verse: number) => {
+      setViewMode('quiz');
+      setLoading(true);
+      setError(null);
+      try {
+        const m = await loadCorpusManifest(corpus.manifestUrl);
+        setManifest(m);
+        const q = await loadSpecificQuestion(
+          corpus.manifestUrl,
+          bookId,
+          chapter,
+          verse,
+          wordFormsRef.current,
+          includeBaseRef.current
+        );
+        if (q) {
+          recentIdsRef.current.add(q.id.split(':').slice(0, 4).join(':'));
+          setQuestion(q);
+        } else {
+          setError('Unable to locate the selected passage in this corpus.');
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Unable to load selected passage.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [corpus.manifestUrl]
+  );
 
   // Lazily load the active corpus's lemma glossary once per corpus
   useEffect(() => {
@@ -343,6 +376,10 @@ export const App: React.FC = () => {
     setWordsGender(null);
   }, [settings.language]);
 
+  useEffect(() => {
+    setFinderOpen(false);
+  }, [settings.corpusId]);
+
   const handleToggleTheme = useCallback(() => {
     setSettings((prev) => {
       const currentlyDark = resolveTheme(prev.theme, systemDark) === 'dark';
@@ -350,9 +387,15 @@ export const App: React.FC = () => {
     });
   }, [setSettings, systemDark]);
 
-  // Keyboard shortcut: ',' opens/closes Settings when not typing in a field
+  // Keyboard shortcuts: ',' toggles Settings (outside inputs), Ctrl/Cmd+K toggles Verse Finder
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSettingsOpen(false);
+        setFinderOpen((v) => !v);
+        return;
+      }
       if (e.key !== ',' || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -364,6 +407,7 @@ export const App: React.FC = () => {
         return;
       }
       e.preventDefault();
+      setFinderOpen(false);
       setSettingsOpen((v) => !v);
     };
     window.addEventListener('keydown', onKeyDown);
@@ -390,7 +434,10 @@ export const App: React.FC = () => {
         settingsOpen={settingsOpen}
         onChangeViewMode={handleChangeViewMode}
         onToggleTheme={handleToggleTheme}
-        onToggleSettings={() => setSettingsOpen((v) => !v)}
+        onToggleSettings={() => {
+          setFinderOpen(false);
+          setSettingsOpen((v) => !v);
+        }}
       />
 
       <main
@@ -423,9 +470,14 @@ export const App: React.FC = () => {
               archaicNote={corpus.archaicNote}
               glossary={glossary}
               wordForms={activeWordForms}
-              isActive={viewMode === 'quiz' && !settingsOpen}
+              isSentenceCorpus={(manifest?.unit ?? corpus.unit) === 'sentence'}
+              isActive={viewMode === 'quiz' && !settingsOpen && !finderOpen}
               onComplete={handleComplete}
               onNext={fetchNextQuestion}
+              onOpenFinder={() => {
+                setSettingsOpen(false);
+                setFinderOpen(true);
+              }}
               onLookupWord={handleLookupWord}
             />
           ) : null}
@@ -440,7 +492,7 @@ export const App: React.FC = () => {
             <WordsView
               language={language}
               lookupTarget={wordsTarget}
-              isActive={viewMode === 'words' && !settingsOpen}
+              isActive={viewMode === 'words' && !settingsOpen && !finderOpen}
               onActiveGenderChange={setWordsGender}
               onBackToQuiz={() => setViewMode('quiz')}
             />
@@ -454,7 +506,23 @@ export const App: React.FC = () => {
         manifest={manifest}
         onChange={setSettings}
         onLoadExample={loadCorpusExample}
+        onOpenFinder={() => {
+          setSettingsOpen(false);
+          setFinderOpen(true);
+        }}
         onClose={() => setSettingsOpen(false)}
+      />
+
+      <VerseFinderDrawer
+        open={finderOpen}
+        corpus={corpus}
+        languageCode={language.code}
+        manifest={manifest}
+        currentQuestion={question}
+        wordForms={activeWordForms}
+        includeBaseForms={settings.includeBaseForms}
+        onSelectVerse={loadChosenVerse}
+        onClose={() => setFinderOpen(false)}
       />
     </div>
   );

@@ -13,10 +13,14 @@ import {
   buildContextItems,
   cleanOriginalStrayQuotes,
   cleanStrayQuotes,
+  clearCorpusCache,
   filterSpansByForms,
+  formatBookSelectorLabel,
   matchesVerbRange,
   matchesVerseRange,
   mergeSplitVerses,
+  parseReferenceQuery,
+  searchCorpusItems,
 } from '../services/corpusLoader';
 import { resolveBlankCue } from '../services/grammarCue';
 import { buildFontVariationSettings, DEFAULT_FONT_AXES } from '../config/alloAxes';
@@ -35,6 +39,7 @@ import { Header } from '../components/Header';
 import { QuizCard } from '../components/QuizCard';
 import { SettingsDrawer } from '../components/SettingsDrawer';
 import { StudyView } from '../components/StudyView';
+import { VerseFinderDrawer } from '../components/VerseFinderDrawer';
 import { WordsView } from '../components/WordsView';
 import {
   cellMatchesSurface,
@@ -1779,6 +1784,267 @@ describe('Words Dictionary & Paradigm Expansion', () => {
     } finally {
       fetchSpy.mockRestore();
       clearDictionaryCache();
+    }
+  });
+});
+
+describe('Verse & Passage Finder', () => {
+  const MOCK_BIBLE_MANIFEST = {
+    id: 'pl-bible-ubg',
+    language: 'pl' as const,
+    title: 'Biblia (UBG)',
+    subtitle: 'Uwspółcześniona Biblia Gdańska',
+    translationSource: 'UBG → EN',
+    totalVerses: 4,
+    quizVerses: 4,
+    totalVerbs: 10,
+    books: [
+      {
+        index: 0,
+        id: 'gn',
+        nativeName: 'Księga Rodzaju',
+        enName: 'Genesis',
+        chunkFile: 'chunks/01-gn.json',
+        verseCount: 2,
+      },
+      {
+        index: 18,
+        id: 'sl',
+        nativeName: 'Księga Psalmów',
+        enName: 'Psalms',
+        chunkFile: 'chunks/19-sl.json',
+        verseCount: 1,
+      },
+      {
+        index: 42,
+        id: 'jo',
+        nativeName: 'Ewangelia Jana',
+        enName: 'John',
+        chunkFile: 'chunks/43-jo.json',
+        verseCount: 1,
+      },
+    ],
+  };
+
+  const MOCK_NOVEL_BOOKS = [
+    {
+      index: 0,
+      id: 'ch1',
+      nativeName: '20 000 mil · Chapter 1',
+      enName: 'Twenty Thousand Leagues',
+      chunkFile: 'chunks/01-ch1.json',
+      verseCount: 12,
+    },
+    {
+      index: 1,
+      id: 'ch2',
+      nativeName: '20 000 mil · Za i przeciw',
+      enName: 'Twenty Thousand Leagues',
+      chunkFile: 'chunks/02-ch2.json',
+      verseCount: 20,
+    },
+  ];
+
+  it('parses Bible and literature references across native names, abbreviations, and numbers', () => {
+    const books = MOCK_BIBLE_MANIFEST.books;
+    expect(parseReferenceQuery('Gen 3:13', books, 'gn')).toMatchObject({
+      book: { id: 'gn' },
+      chapter: 3,
+      verse: 13,
+    });
+    expect(parseReferenceQuery('Księga Rodzaju 1:1', books, 'jo')).toMatchObject({
+      book: { id: 'gn' },
+      chapter: 1,
+      verse: 1,
+    });
+    expect(parseReferenceQuery('Jn 3:16', books, 'gn')).toMatchObject({
+      book: { id: 'jo' },
+      chapter: 3,
+      verse: 16,
+    });
+    expect(parseReferenceQuery('Ps 23', books, 'gn')).toMatchObject({
+      book: { id: 'sl' },
+      chapter: 23,
+    });
+    expect(parseReferenceQuery('3:13', books, 'gn')).toMatchObject({
+      book: { id: 'gn' },
+      chapter: 3,
+      verse: 13,
+    });
+
+    // Literature / sentence corpora
+    expect(parseReferenceQuery('ch2:7', MOCK_NOVEL_BOOKS, 'ch1', true)).toMatchObject({
+      book: { id: 'ch2' },
+      chapter: 2,
+      verse: 7,
+    });
+    expect(parseReferenceQuery('Chapter 2 9', MOCK_NOVEL_BOOKS, 'ch1', true)).toMatchObject({
+      book: { id: 'ch2' },
+      chapter: 2,
+      verse: 9,
+    });
+    expect(parseReferenceQuery('2:5', MOCK_NOVEL_BOOKS, 'ch1', true)).toMatchObject({
+      book: { id: 'ch2' },
+      chapter: 2,
+      verse: 5,
+    });
+    expect(formatBookSelectorLabel(MOCK_NOVEL_BOOKS[1], true)).toBe('02 · Za i przeciw');
+    expect(formatBookSelectorLabel(books[0], false)).toBe('01 · Księga Rodzaju (Genesis)');
+  });
+
+  it('searches corpus by reference, diacritic-free original text, English translation, and lemma, and lets users pick a verse in VerseFinderDrawer', async () => {
+    clearCorpusCache();
+    const manifestUrl = '/data/pl-bible-ubg/manifest.json';
+    const chunkMap: Record<string, unknown> = {
+      '/data/pl-bible-ubg/manifest.json': MOCK_BIBLE_MANIFEST,
+      '/data/pl-bible-ubg/chunks/01-gn.json': [
+        {
+          c: 1,
+          v: 1,
+          o: 'Na początku Bóg stworzył niebo i ziemię.',
+          t: 'In the beginning God created the heaven and the earth.',
+          m: [[16, 24, 'stworzyć', 'v', 0]],
+        },
+        {
+          c: 3,
+          v: 13,
+          o: 'Wąż mnie zwiódł i zjadłam.',
+          t: 'The serpent deceived me, and I ate.',
+          m: [
+            [9, 15, 'zwieść', 'v', 0],
+            [18, 25, 'zjeść', 'v', 0],
+          ],
+        },
+      ],
+      '/data/pl-bible-ubg/chunks/19-sl.json': [
+        {
+          c: 23,
+          v: 1,
+          o: 'PAN jest moim pasterzem, niczego mi nie zabraknie.',
+          t: 'The LORD is my shepherd; I shall not want.',
+          m: [[4, 8, 'być', 'v', 0]],
+        },
+      ],
+      '/data/pl-bible-ubg/chunks/43-jo.json': [
+        {
+          c: 3,
+          v: 16,
+          o: 'Tak bowiem Bóg umiłował świat.',
+          t: 'For God so loved the world.',
+          m: [[15, 23, 'umiłować', 'v', 0]],
+        },
+      ],
+    };
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      return new Response(JSON.stringify(chunkMap[url] ?? []), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    });
+
+    try {
+      // Reference lookup
+      const refRes = await searchCorpusItems({
+        manifestUrl,
+        query: 'Jn 3:16',
+        scope: 'corpus',
+        currentBookId: 'gn',
+        wordForms: DEFAULT_WORD_FORMS,
+        includeBaseForms: false,
+      });
+      expect(refRes.hits).toHaveLength(1);
+      expect(refRes.hits[0]).toMatchObject({ book: { id: 'jo' }, chapter: 3, verse: 16, matchField: 'ref' });
+
+      // Diacritic-insensitive original search ("waz" -> "Wąż")
+      const origRes = await searchCorpusItems({
+        manifestUrl,
+        query: 'waz',
+        scope: 'book',
+        currentBookId: 'gn',
+        wordForms: DEFAULT_WORD_FORMS,
+        includeBaseForms: false,
+      });
+      expect(origRes.hits).toHaveLength(1);
+      expect(origRes.hits[0]).toMatchObject({ book: { id: 'gn' }, chapter: 3, verse: 13, matchField: 'original' });
+
+      // English translation search across entire corpus ("shepherd")
+      const transRes = await searchCorpusItems({
+        manifestUrl,
+        query: 'shepherd',
+        scope: 'corpus',
+        currentBookId: 'gn',
+        wordForms: DEFAULT_WORD_FORMS,
+        includeBaseForms: false,
+      });
+      expect(transRes.hits).toHaveLength(1);
+      expect(transRes.hits[0]).toMatchObject({ book: { id: 'sl' }, chapter: 23, verse: 1, matchField: 'translation' });
+
+      // Lemma search ("zjesc" -> "zjadłam")
+      const lemmaRes = await searchCorpusItems({
+        manifestUrl,
+        query: 'zjesc',
+        scope: 'book',
+        currentBookId: 'gn',
+        wordForms: DEFAULT_WORD_FORMS,
+        includeBaseForms: false,
+      });
+      expect(lemmaRes.hits).toHaveLength(1);
+      expect(lemmaRes.hits[0]).toMatchObject({ book: { id: 'gn' }, chapter: 3, verse: 13, matchField: 'lemma' });
+
+      // QuizCard renders the "Find verse" button in its top bar
+      const onOpenFinder = vi.fn();
+      render(
+        <QuizCard
+          question={GENESIS_3_13}
+          languageCode="pl"
+          alphabet={POLISH_ALPHABET}
+          diacritics={['ą', 'ć', 'ę', 'ł', 'ń', 'ó', 'ś', 'ź', 'ż']}
+          diacriticMode="strict"
+          wordForms={DEFAULT_WORD_FORMS}
+          onComplete={vi.fn()}
+          onNext={vi.fn()}
+          onOpenFinder={onOpenFinder}
+        />
+      );
+      fireEvent.click(screen.getByRole('button', { name: /Find verse/i }));
+      expect(onOpenFinder).toHaveBeenCalledTimes(1);
+
+      // VerseFinderDrawer: browse Genesis 3, search "Jn 3:16", and click result to select it
+      const onSelectVerse = vi.fn();
+      const onClose = vi.fn();
+      render(
+        <VerseFinderDrawer
+          open={true}
+          corpus={getCorpusOption('pl-bible-ubg')}
+          languageCode="pl"
+          manifest={MOCK_BIBLE_MANIFEST}
+          currentQuestion={GENESIS_3_13}
+          wordForms={DEFAULT_WORD_FORMS}
+          includeBaseForms={false}
+          onSelectVerse={onSelectVerse}
+          onClose={onClose}
+        />
+      );
+
+      // Browse mode shows Genesis chapter 3 verse 13
+      await waitFor(() => {
+        expect(screen.getByText(/Wąż mnie zwiódł/)).toBeInTheDocument();
+      });
+
+      // Typing "Jn 3:16" shows John 3:16 and clicking it selects that exact verse
+      const searchInput = screen.getByRole('searchbox', { name: /Search verse/i });
+      fireEvent.change(searchInput, { target: { value: 'Jn 3:16' } });
+      await waitFor(() => {
+        expect(screen.getByText(/Tak bowiem Bóg umiłował świat/)).toBeInTheDocument();
+      });
+      fireEvent.click(screen.getByRole('option', { name: /3:16/ }));
+      expect(onSelectVerse).toHaveBeenCalledWith('jo', 3, 16);
+      expect(onClose).toHaveBeenCalledTimes(1);
+    } finally {
+      fetchSpy.mockRestore();
+      clearCorpusCache();
     }
   });
 });

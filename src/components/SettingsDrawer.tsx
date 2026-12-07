@@ -33,6 +33,7 @@ interface SettingsDrawerProps {
   manifest: CorpusManifest | null;
   onChange: (next: AppSettings) => void;
   onLoadExample: () => void;
+  onOpenFinder?: () => void;
   onClose: () => void;
 }
 
@@ -42,6 +43,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   manifest,
   onChange,
   onLoadExample,
+  onOpenFinder,
   onClose,
 }) => {
   useEffect(() => {
@@ -168,16 +170,30 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
             <label htmlFor="corpus-select" className="drawer-section-label tabular">
               <span>02</span>Corpus
             </label>
-            <button
-              type="button"
-              className="text-link"
-              onClick={() => {
-                onLoadExample();
-                onClose();
-              }}
-            >
-              {exampleLabel}
-            </button>
+            <div className="drawer-head-links">
+              {onOpenFinder && (
+                <button
+                  type="button"
+                  className="text-link"
+                  onClick={() => {
+                    onClose();
+                    onOpenFinder();
+                  }}
+                >
+                  {isSentenceCorpus ? 'Find passage' : 'Find verse'}
+                </button>
+              )}
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => {
+                  onLoadExample();
+                  onClose();
+                }}
+              >
+                {exampleLabel}
+              </button>
+            </div>
           </div>
           <select
             id="corpus-select"

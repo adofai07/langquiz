@@ -32,9 +32,11 @@ interface QuizCardProps {
   archaicNote?: string;
   glossary?: Record<string, string>;
   wordForms: EnabledWordForms;
+  isSentenceCorpus?: boolean;
   isActive?: boolean;
   onComplete: (allCorrect: boolean) => void;
   onNext: () => void;
+  onOpenFinder?: () => void;
   onLookupWord?: (lemma: string, kind: WordFormKind, surface?: string) => void;
 }
 
@@ -57,9 +59,11 @@ export const QuizCard: React.FC<QuizCardProps> = ({
   archaicNote,
   glossary,
   wordForms,
+  isSentenceCorpus = false,
   isActive = true,
   onComplete,
   onNext,
+  onOpenFinder,
   onLookupWord,
 }) => {
   const [inputs, setInputs] = useState<string[]>(() => question.blanks.map(() => ''));
@@ -134,7 +138,8 @@ export const QuizCard: React.FC<QuizCardProps> = ({
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
           target.isContentEditable ||
-          target.closest('#settings-drawer'))
+          target.closest('#settings-drawer') ||
+          target.closest('#verse-finder-drawer'))
       ) {
         return;
       }
@@ -192,7 +197,8 @@ export const QuizCard: React.FC<QuizCardProps> = ({
         (target.tagName === 'BUTTON' ||
           target.tagName === 'INPUT' ||
           target.tagName === 'SELECT' ||
-          target.closest('#settings-drawer'))
+          target.closest('#settings-drawer') ||
+          target.closest('#verse-finder-drawer'))
       ) {
         return;
       }
@@ -443,25 +449,45 @@ export const QuizCard: React.FC<QuizCardProps> = ({
 
   return (
     <article className="quiz-card" aria-label="Verb form quiz question">
-      {/* Top Utility Rail — Show Context on left, Skip constantly anchored at far right above top rule */}
+      {/* Top Utility Rail — Show Context & Find on left, Skip constantly anchored at far right above top rule */}
       <div className="quiz-top-bar">
-        {hasContext ? (
-          <button
-            type="button"
-            className={`top-bar-link${contextOpen ? ' top-bar-link--active' : ''}`}
-            aria-expanded={contextOpen}
-            onClick={() => {
-              setContextOpen((v) => !v);
-              if (phase === 'answering') {
-                window.setTimeout(() => focusBlank(activeIndexRef.current), 0);
+        <div className="quiz-top-bar-left">
+          {hasContext && (
+            <button
+              type="button"
+              className={`top-bar-link${contextOpen ? ' top-bar-link--active' : ''}`}
+              aria-expanded={contextOpen}
+              onClick={() => {
+                setContextOpen((v) => !v);
+                if (phase === 'answering') {
+                  window.setTimeout(() => focusBlank(activeIndexRef.current), 0);
+                }
+              }}
+            >
+              {contextOpen ? 'Hide context' : 'Show context'}
+            </button>
+          )}
+          {hasContext && onOpenFinder && (
+            <span className="top-bar-sep" aria-hidden="true">
+              ·
+            </span>
+          )}
+          {onOpenFinder && (
+            <button
+              type="button"
+              className="top-bar-link"
+              aria-controls="verse-finder-drawer"
+              title={
+                isSentenceCorpus
+                  ? 'Find a specific passage in this corpus (Ctrl+K)'
+                  : 'Find a specific verse in this corpus (Ctrl+K)'
               }
-            }}
-          >
-            {contextOpen ? 'Hide context' : 'Show context'}
-          </button>
-        ) : (
-          <span aria-hidden="true" />
-        )}
+              onClick={onOpenFinder}
+            >
+              {isSentenceCorpus ? 'Find passage' : 'Find verse'}
+            </button>
+          )}
+        </div>
         <button type="button" className="skip-link" onClick={onNext}>
           Skip →
         </button>
