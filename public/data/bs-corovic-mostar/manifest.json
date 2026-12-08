@@ -6,8 +6,8 @@
   "translationSource": "ĆOROVIĆ → EN",
   "unit": "sentence",
   "totalVerses": 2520,
-  "quizVerses": 2512,
-  "totalVerbs": 6748,
+  "quizVerses": 2513,
+  "totalVerbs": 6886,
   "books": [
     {
       "index": 0,
@@ -15,7 +15,7 @@
       "nativeName": "Đul-begova Zejna i priče iz Mostara · Đul-begova Zejna (1)",
       "enName": "Đul-beg's Zejna & Mostar Tales",
       "chunkFile": "chunks/01_ch1.json",
-      "verseCount": 199
+      "verseCount": 200
     },
     {
       "index": 1,
@@ -31,7 +31,7 @@
       "nativeName": "Đul-begova Zejna i priče iz Mostara · Đul-begova Zejna (3)",
       "enName": "Đul-beg's Zejna & Mostar Tales",
       "chunkFile": "chunks/03_ch3.json",
-      "verseCount": 109
+      "verseCount": 108
     },
     {
       "index": 3,

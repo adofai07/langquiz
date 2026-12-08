@@ -20,6 +20,7 @@ import type {
   LanguageCode,
   QuizQuestion,
 } from '../types/quiz';
+import { SwissSelect } from './SwissSelect';
 
 interface VerseFinderDrawerProps {
   open: boolean;
@@ -448,50 +449,46 @@ export const VerseFinderDrawer: React.FC<VerseFinderDrawerProps> = ({
             </div>
 
             <div className="finder-pickers">
-              <label className="finder-picker-field finder-picker-field--book">
+              <div className="finder-picker-field finder-picker-field--book">
                 <span className="finder-field-label">
                   {isSentenceCorpus ? 'Chapter' : 'Book'}
                 </span>
-                <select
-                  aria-label={isSentenceCorpus ? 'Select chapter' : 'Select book'}
-                  className="swiss-select finder-select"
+                <SwissSelect
+                  ariaLabel={isSentenceCorpus ? 'Select chapter' : 'Select book'}
+                  className="finder-select"
                   value={selectedBook?.id ?? ''}
-                  onChange={(e) => {
-                    setSelectedBookId(e.target.value);
+                  options={manifest.books.map((b) => ({
+                    value: b.id,
+                    label: formatBookSelectorLabel(b, isSentenceCorpus),
+                  }))}
+                  onChange={(nextBookId) => {
+                    setSelectedBookId(nextBookId);
                     setSelectedChapter(1);
                     setVerseJump('');
                     setJumpNotice(null);
                   }}
-                >
-                  {manifest.books.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {formatBookSelectorLabel(b, isSentenceCorpus)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                />
+              </div>
 
               <div className="finder-picker-subrow">
                 {chapters.length > 1 && (
-                  <label className="finder-picker-field">
+                  <div className="finder-picker-field">
                     <span className="finder-field-label">Chapter</span>
-                    <select
-                      aria-label="Select chapter"
-                      className="swiss-select finder-select tabular"
-                      value={selectedChapter}
-                      onChange={(e) => {
-                        setSelectedChapter(Number(e.target.value));
+                    <SwissSelect
+                      ariaLabel="Select chapter"
+                      className="finder-select tabular"
+                      value={String(selectedChapter)}
+                      options={chapters.map((ch) => ({
+                        value: String(ch),
+                        label: `Ch. ${ch}`,
+                      }))}
+                      onChange={(nextCh) => {
+                        setSelectedChapter(Number(nextCh));
                         setVerseJump('');
                         setJumpNotice(null);
                       }}
-                    >
-                      {chapters.map((ch) => (
-                        <option key={ch} value={ch}>
-                          Ch. {ch}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                    />
+                  </div>
                 )}
 
                 <form className="finder-jump-form" onSubmit={handleDirectVerseJump}>

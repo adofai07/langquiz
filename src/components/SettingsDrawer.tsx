@@ -26,6 +26,7 @@ import {
   type WordFormKind,
 } from '../types/quiz';
 import { DualRangeSlider } from './DualRangeSlider';
+import { SwissSelect } from './SwissSelect';
 
 interface SettingsDrawerProps {
   open: boolean;
@@ -142,12 +143,16 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               <span>01</span>Language
             </label>
           </div>
-          <select
+          <SwissSelect
             id="language-select"
-            className="swiss-select"
+            ariaLabel="Language"
             value={settings.language}
-            onChange={(e) => {
-              const lang = e.target.value as LanguageCode;
+            options={LANGUAGES.map((lang) => ({
+              value: lang.code,
+              label: `${lang.name} — ${lang.nativeName}`,
+            }))}
+            onChange={(nextLang) => {
+              const lang = nextLang as LanguageCode;
               const firstCorpus = CORPORA.find((c) => c.language === lang);
               onChange({
                 ...settings,
@@ -155,13 +160,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 corpusId: firstCorpus?.id ?? settings.corpusId,
               });
             }}
-          >
-            {LANGUAGES.map((lang) => (
-              <option key={lang.code} value={lang.code}>
-                {lang.name} — {lang.nativeName}
-              </option>
-            ))}
-          </select>
+          />
         </section>
 
         {/* 02 / CORPUS */}
@@ -195,23 +194,23 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               </button>
             </div>
           </div>
-          <select
+          <SwissSelect
             id="corpus-select"
-            className="swiss-select"
+            ariaLabel="Corpus"
             value={settings.corpusId}
-            onChange={(e) => onChange({ ...settings, corpusId: e.target.value })}
-          >
-            {availableCorpora.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-                {c.archaicLevel === 'archaic'
-                  ? ' [Archaic]'
+            options={availableCorpora.map((c) => ({
+              value: c.id,
+              label: c.name,
+              badge:
+                c.archaicLevel === 'archaic'
+                  ? 'Archaic'
                   : c.archaicLevel === 'dated'
-                    ? ' [Dated]'
-                    : ''}
-              </option>
-            ))}
-          </select>
+                    ? 'Dated'
+                    : undefined,
+              badgeStrong: c.archaicLevel === 'archaic',
+            }))}
+            onChange={(nextCorpusId) => onChange({ ...settings, corpusId: nextCorpusId })}
+          />
           {manifest && (
             <p className="corpus-caption tabular">
               <span className="corpus-caption-main">

@@ -114,6 +114,8 @@ HIGH_FREQ_VERBS: Dict[str, str] = {
     "sam": "biti", "je": "biti", "smo": "biti", "ste": "biti", "su": "biti",
     "jesam": "biti", "jesi": "biti", "jest": "biti", "jeste": "biti", "jesmo": "biti", "jesu": "biti",
     "nisam": "biti", "nisi": "biti", "nije": "biti", "nismo": "biti", "niste": "biti", "nisu": "biti",
+    "nijesam": "biti", "nijesi": "biti", "nijesmo": "biti", "nijeste": "biti", "nijesu": "biti",
+    "biću": "biti", "bićeš": "biti", "biće": "biti", "bićemo": "biti", "bićete": "biti",
     "budem": "biti", "budeš": "biti", "bude": "biti", "budemo": "biti", "budete": "biti", "budu": "biti",
     "bih": "biti", "bi": "biti", "bismo": "biti", "biste": "biti",
     "bio": "biti", "bila": "biti", "bilo": "biti", "bili": "biti", "bile": "biti",
@@ -170,8 +172,49 @@ HIGH_FREQ_VERBS: Dict[str, str] = {
     "vidim": "vidjeti", "vidiš": "vidjeti", "vidi": "vidjeti", "vidimo": "vidjeti", "vidite": "vidjeti", "vide": "vidjeti",
     "vidio": "vidjeti", "vidjela": "vidjeti", "vidjelo": "vidjeti", "vidjeli": "vidjeti", "vidjele": "vidjeti",
     "vidjeh": "vidjeti", "vidje": "vidjeti", "vidješe": "vidjeti", "vidjevši": "vidjeti",
+    "vidjeću": "vidjeti", "vidjećeš": "vidjeti", "vidjeće": "vidjeti", "vidjećemo": "vidjeti", "vidjećete": "vidjeti",
     "nemam": "nemati", "nemaš": "nemati", "nema": "nemati", "nemamo": "nemati", "nemate": "nemati", "nemaju": "nemati",
     "smijem": "smjeti", "smiješ": "smjeti", "smije": "smjeti", "smijemo": "smjeti", "smijete": "smjeti", "smiju": "smjeti",
+    # čuti (missing from UniMorph hbs.tsv; spaCy hallucinates čušiti/čovati/čujti!)
+    "čujem": "čuti", "čuješ": "čuti", "čuje": "čuti", "čujemo": "čuti", "čujete": "čuti", "čuju": "čuti",
+    "čuh": "čuti", "ču": "čuti", "čusmo": "čuti", "čuste": "čuti", "čuše": "čuti",
+    "čuo": "čuti", "čula": "čuti", "čulo": "čuti", "čuli": "čuti", "čule": "čuti",
+    "čuj": "čuti", "čujmo": "čuti", "čujte": "čuti", "čuvši": "čuti",
+    "čuću": "čuti", "čućeš": "čuti", "čuće": "čuti", "čućemo": "čuti", "čućete": "čuti",
+    # veljeti, stati, pasti, bojati, živjeti, letjeti, ležati, potresti, umrijeti, imati/stajati/govoriti imperf., kazati, viknuti, nasmijati, spasiti
+    "velim": "veljeti", "veliš": "veljeti", "veli": "veljeti", "velimo": "veljeti", "velite": "veljeti", "vele": "veljeti",
+    "stadoh": "stati", "stade": "stati", "stadosmo": "stati", "stadoste": "stati", "stadoše": "stati",
+    "padoh": "pasti", "pade": "pasti", "padosmo": "pasti", "padoste": "pasti", "padoše": "pasti",
+    "bojim": "bojati", "bojiš": "bojati", "boji": "bojati", "bojimo": "bojati", "bojite": "bojati", "boje": "bojati",
+    "boj": "bojati", "bojmo": "bojati", "bojte": "bojati", "bojao": "bojati", "bojala": "bojati", "bojali": "bojati",
+    "živio": "živjeti", "živjela": "živjeti", "živjelo": "živjeti", "živjeli": "živjeti", "živjele": "živjeti",
+    "letim": "letjeti", "letiš": "letjeti", "leti": "letjeti", "letimo": "letjeti", "letite": "letjeti", "lete": "letjeti",
+    "ležim": "ležati", "ležiš": "ležati", "leži": "ležati", "ležimo": "ležati", "ležite": "ležati", "leže": "ležati",
+    "ležah": "ležati", "ležaše": "ležati", "ležahu": "ležati",
+    "potrese": "potresti", "potresoh": "potresti", "potresoše": "potresti",
+    "umrijeh": "umrijeti", "umrije": "umrijeti", "umriješe": "umrijeti", "umro": "umrijeti", "umrla": "umrijeti", "umrli": "umrijeti",
+    "imah": "imati", "imaše": "imati", "imasmo": "imati", "imaste": "imati", "imahu": "imati",
+    "imaću": "imati", "imaćeš": "imati", "imaće": "imati", "imaćemo": "imati", "imaćete": "imati",
+    "stajah": "stajati", "stajaše": "stajati", "stajasmo": "stajati", "stajaste": "stajati", "stajahu": "stajati",
+    "govorah": "govoriti", "govoraše": "govoriti", "govorasmo": "govoriti", "govoraste": "govoriti", "govorahu": "govoriti",
+    "govorih": "govoriti", "govoriše": "govoriti",
+    "kazah": "kazati", "kaza": "kazati", "kazaše": "kazati",
+    "viknuh": "viknuti", "viknu": "viknuti", "viknuše": "viknuti",
+    "nasmijah": "nasmijati", "nasmija": "nasmijati", "nasmijaše": "nasmijati",
+    "daću": "dati", "daćeš": "dati", "daće": "dati", "daćemo": "dati", "daćete": "dati",
+    "uzeću": "uzeti", "uzećeš": "uzeti", "uzeće": "uzeti", "uzećemo": "uzeti", "uzećete": "uzeti",
+    "spašću": "spasiti", "spašćeš": "spasiti", "spašće": "spasiti", "spaćemo": "spasiti", "spašćemo": "spasiti", "spašćete": "spasiti",
+}
+
+# Words spaCy hr_core_news_lg mis-tags as verbs/participles (conjunctions, interjections, adverbs, nouns)
+NON_VERB_OVERRIDES: Dict[str, Optional[Tuple[str, str]]] = {
+    "leviti": ("levit", "n"),
+    "salo": ("salo", "n"),
+    "ama": None,
+    "zbogom": None,
+    "kano": None,
+    "nemilo": None,
+    "jali": None,
 }
 
 BHS_AUX_SET = {
@@ -197,19 +240,20 @@ PRONOUN_LEMMAS: Dict[str, str] = {
     "svoj": "svoj", "svoja": "svoj", "svoje": "svoj", "svoji": "svoj", "svog": "svoj", "svoga": "svoj", "svojeg": "svoj", "svojega": "svoj", "svom": "svoj", "svome": "svoj", "svojem": "svoj", "svoju": "svoj", "svojom": "svoj", "svojim": "svoj", "svojima": "svoj", "svojih": "svoj",
     "naš": "naš", "naša": "naš", "naše": "naš", "naši": "naš", "našeg": "naš", "našega": "naš", "našem": "naš", "našemu": "naš", "našu": "naš", "našom": "naš", "našim": "naš", "našima": "naš", "naših": "naš",
     "vaš": "vaš", "vaša": "vaš", "vaše": "vaš", "vaši": "vaš", "vašeg": "vaš", "vašega": "vaš", "vašem": "vaš", "vašemu": "vaš", "vašu": "vaš", "vašom": "vaš", "vašim": "vaš", "vašima": "vaš", "vaših": "vaš",
-    "njegov": "njegov", "njegova": "njegov", "njegovo": "njegov", "njegovi": "njegov", "njegove": "njegov", "njegovog": "njegov", "njegovoga": "njegov", "njegovom": "njegov", "njegovome": "njegov", "njegovu": "njegov", "njegovim": "njegov", "njegovih": "njegov", "njegovoj": "njegov",
+    "njegov": "njegov", "njegova": "njegov", "njegovo": "njegov", "njegovi": "njegov", "njegove": "njegov", "njegovog": "njegov", "njegovoga": "njegov", "njegovom": "njegov", "njegovome": "njegov", "njegovu": "njegov", "njegovim": "njegov", "njegovih": "njegov", "njegovoj": "njegov", "njegovijem": "njegov", "njegovijeh": "njegov",
     "njezin": "njezin", "njezina": "njezin", "njezino": "njezin", "njezini": "njezin", "njezine": "njezin", "njezinog": "njezin", "njezinom": "njezin", "njezinu": "njezin", "njezinim": "njezin", "njezinih": "njezin", "njezinoj": "njezin",
-    "njen": "njen", "njena": "njen", "njeno": "njen", "njeni": "njen", "njene": "njen", "njenog": "njen", "njenoga": "njen", "njenom": "njen", "njenu": "njen", "njenim": "njen", "njenih": "njen", "njenoj": "njen",
-    "njihov": "njihov", "njihova": "njihov", "njihovo": "njihov", "njihovi": "njihov", "njihove": "njihov", "njihovog": "njihov", "njihovom": "njihov", "njihovu": "njihov", "njihovim": "njihov", "njihovih": "njihov", "njihovoj": "njihov",
-    # Demonstratives & Relatives & Interrogatives
-    "ovaj": "ovaj", "ova": "ovaj", "ovo": "ovaj", "ovi": "ovaj", "ove": "ovaj", "ovog": "ovaj", "ovoga": "ovaj", "ovom": "ovaj", "ovome": "ovaj", "ovu": "ovaj", "ovoj": "ovaj", "ovim": "ovaj", "ovima": "ovaj", "ovih": "ovaj", "ovom": "ovaj",
-    "taj": "taj", "ta": "taj", "to": "taj", "ti": "taj", "te": "taj", "tog": "taj", "toga": "taj", "tom": "taj", "tome": "taj", "tu": "taj", "toj": "taj", "tim": "taj", "tima": "taj", "tih": "taj",
-    "onaj": "onaj", "ona": "onaj", "ono": "onaj", "oni": "onaj", "one": "onaj", "onog": "onaj", "onoga": "onaj", "onom": "onaj", "onome": "onaj", "onu": "onaj", "onoj": "onaj", "onim": "onaj", "onima": "onaj", "onih": "onaj",
-    "koji": "koji", "koja": "koji", "koje": "koji", "kojeg": "koji", "kojega": "koji", "kojem": "koji", "kojemu": "koji", "kom": "koji", "kome": "koji", "koju": "koji", "kojoj": "koji", "kojom": "koji", "kojim": "koji", "kojima": "koji", "kojih": "koji",
+    "njen": "njen", "njena": "njen", "njeno": "njen", "njeni": "njen", "njene": "njen", "njenog": "njen", "njenoga": "njen", "njenom": "njen", "njenu": "njen", "njenim": "njen", "njenih": "njen", "njenoj": "njen", "njenijem": "njen", "njenijeh": "njen",
+    "njihov": "njihov", "njihova": "njihov", "njihovo": "njihov", "njihovi": "njihov", "njihove": "njihov", "njihovog": "njihov", "njihovom": "njihov", "njihovu": "njihov", "njihovim": "njihov", "njihovih": "njihov", "njihovoj": "njihov", "njihovijem": "njihov", "njihovijeh": "njihov",
+    # Demonstratives & Relatives & Interrogatives (including 19th-c. Ijekavian -ijeh/-ijem)
+    "ovaj": "ovaj", "ova": "ovaj", "ovo": "ovaj", "ovi": "ovaj", "ove": "ovaj", "ovog": "ovaj", "ovoga": "ovaj", "ovom": "ovaj", "ovome": "ovaj", "ovu": "ovaj", "ovoj": "ovaj", "ovim": "ovaj", "ovima": "ovaj", "ovih": "ovaj", "ovijem": "ovaj", "ovijeh": "ovaj",
+    "taj": "taj", "ta": "taj", "to": "taj", "ti": "taj", "te": "taj", "tog": "taj", "toga": "taj", "tom": "taj", "tome": "taj", "tu": "taj", "toj": "taj", "tim": "taj", "tima": "taj", "tih": "taj", "tijem": "taj", "tijeh": "taj",
+    "onaj": "onaj", "ona": "onaj", "ono": "onaj", "oni": "onaj", "one": "onaj", "onog": "onaj", "onoga": "onaj", "onom": "onaj", "onome": "onaj", "onu": "onaj", "onoj": "onaj", "onim": "onaj", "onima": "onaj", "onih": "onaj", "onijem": "onaj", "onijeh": "onaj",
+    "koji": "koji", "koja": "koji", "koje": "koji", "kojeg": "koji", "kojega": "koji", "kojem": "koji", "kojemu": "koji", "kom": "koji", "kome": "koji", "koju": "koji", "kojoj": "koji", "kojom": "koji", "kojim": "koji", "kojima": "koji", "kojih": "koji", "kojijem": "koji", "kojijeh": "koji",
     "čiji": "čiji", "čija": "čiji", "čije": "čiji", "čijeg": "čiji", "čijem": "čiji", "čiju": "čiji", "čijim": "čiji", "čijih": "čiji", "čijoj": "čiji",
     "tko": "tko", "ko": "ko", "koga": "tko", "komu": "tko", "kim": "tko", "kime": "tko",
     "što": "što", "šta": "šta", "čega": "što", "čemu": "što", "čim": "što", "čime": "što",
-    "sav": "sav", "sva": "sav", "sve": "sav", "svi": "sav", "sveg": "sav", "svega": "sav", "svemu": "sav", "svu": "sav", "svoj": "sav", "svim": "sav", "svima": "sav", "svih": "sav",
+    "sav": "sav", "sva": "sav", "sve": "sav", "svi": "sav", "sveg": "sav", "svega": "sav", "svemu": "sav", "svu": "sav", "svoj": "sav", "svim": "sav", "svima": "sav", "svih": "sav", "svijem": "sav", "svijeh": "sav",
+    "mojijem": "moj", "mojijeh": "moj", "tvojijem": "tvoj", "tvojijeh": "tvoj", "svojijem": "svoj", "svojijeh": "svoj", "našijem": "naš", "našijeh": "naš", "vašijem": "vaš", "vašijeh": "vaš",
     "svaki": "svaki", "svaka": "svaki", "svako": "svaki", "svakog": "svaki", "svakoga": "svaki", "svakom": "svaki", "svakome": "svaki", "svaku": "svaki", "svakoj": "svaki", "svakim": "svaki", "svakih": "svaki",
     "neki": "neki", "neka": "neki", "neko": "neki", "neke": "neki", "nekog": "neki", "nekoga": "neki", "nekom": "neki", "nekome": "neki", "neku": "neki", "nekoj": "neki", "nekim": "neki", "nekima": "neki", "nekih": "neki",
     "nitko": "nitko", "niko": "niko", "nikoga": "nitko", "nikome": "nitko", "nikom": "nitko", "nikim": "nitko",
@@ -419,6 +463,71 @@ def _is_valid_bhs_infinitive(lem: str, valid_verbs: Set[str]) -> bool:
     return lem.endswith(("ti", "ći"))
 
 
+def _derive_bhs_verb_lemma(s_low: str, valid_verbs: Set[str]) -> str:
+    """Deterministically recover infinitives for regular BHS Aorist, Imperfect, and Bosnian fused Future I forms."""
+    # 1. Bosnian/Serbian fused Future I: pisaću -> pisati, čuće -> čuti, spašće -> spasiti, propašće -> propasti
+    if len(s_low) >= 4 and not s_low.startswith(("hoć", "neć")):
+        for clit in ("ćemo", "ćete", "ćeš", "ću", "će"):
+            if s_low.endswith(clit):
+                st = s_low[: -len(clit)]
+                if len(st) >= 2:
+                    if (st + "ti") in valid_verbs:
+                        return st + "ti"
+                    if st.endswith("š"):
+                        for suf in ("siti", "sti"):
+                            if (st[:-1] + suf) in valid_verbs:
+                                return st[:-1] + suf
+                    if st.endswith("i") and (st[:-1] + "jeti") in valid_verbs:
+                        return st[:-1] + "jeti"
+                break
+
+    # 2. Vowel-stem Aorist & Imperfect (-še, -smo, -ste, -hu, -h)
+    for suf in ("ijasmo", "ijaste", "ijaše", "ijahu", "ijah", "asmo", "aste", "aše", "ahu", "ismo", "iste", "iše", "usmo", "uste", "uše", "esmo", "este", "eše"):
+        if s_low.endswith(suf) and len(s_low) > len(suf) + 1:
+            if suf.startswith("ija"):
+                base = s_low[: -len(suf)]
+                for cand in (base + "iti", base + "jeti", base + "ati"):
+                    if cand in valid_verbs:
+                        return cand
+            else:
+                vow = suf[0]
+                stem = s_low[: -len(suf)] + vow
+                if (stem + "ti") in valid_verbs:
+                    return stem + "ti"
+                if vow == "a":
+                    # Imperfect of -iti/-jeti verbs (e.g. govoraše -> govoriti, nosaše -> nositi)
+                    bare = s_low[: -len(suf)]
+                    for cand in (bare + "iti", bare + "jeti"):
+                        if cand in valid_verbs:
+                            return cand
+                if vow == "e" and stem.endswith("je") and (stem + "ti") in valid_verbs:
+                    return stem + "ti"
+            break
+
+    # 3. Consonant-stem Aorist (-oh, -osmo, -oste, -oše: odnesoše, izvedoše, dođoše, padoše)
+    for suf in ("osmo", "oste", "oše", "oh"):
+        if s_low.endswith(suf) and len(s_low) > len(suf) + 2:
+            st = s_low[: -len(suf)]
+            if st.endswith(("d", "t", "s", "z")):
+                for cand in (st[:-1] + "sti", st[:-1] + "ti", st + "iti"):
+                    if cand in valid_verbs:
+                        return cand
+            if st.endswith(("k", "g", "h", "đ")):
+                if (st[:-1] + "ći") in valid_verbs:
+                    return st[:-1] + "ći"
+            break
+
+    # 4. Short vowel-stem 1sg Aorist (-ah, -ih, -uh, -eh)
+    if len(s_low) >= 4 and s_low.endswith(("ah", "ih", "uh", "eh")):
+        stem = s_low[:-1]
+        if (stem + "ti") in valid_verbs:
+            return stem + "ti"
+        if s_low.endswith("ah") and (s_low[:-2] + "iti") in valid_verbs:
+            return s_low[:-2] + "iti"
+
+    return ""
+
+
 def _resolve_verb_lemma(
     s_low: str,
     raw_lem: str,
@@ -446,6 +555,10 @@ def _resolve_verb_lemma(
         return s_low + "i"
     if raw_lem in valid_verbs:
         return raw_lem
+    # Deterministic Aorist / Imperfect / Fused-Future derivation beats spaCy's hallucinated -ti lemmas (čušiti, činišeti, imašiti)
+    derived = _derive_bhs_verb_lemma(s_low, valid_verbs)
+    if derived:
+        return derived
     if _is_valid_bhs_infinitive(raw_lem, valid_verbs):
         return raw_lem
     return ""
@@ -487,6 +600,15 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
             vf = tok.morph.get("VerbForm")
             voice = tok.morph.get("Voice")
 
+            # Fix spaCy false-positive non-verbs (leviti, salo, ama, zbogom, kano, nemilo, jali)
+            if s_low in NON_VERB_OVERRIDES:
+                ov = NON_VERB_OVERRIDES[s_low]
+                if ov is not None:
+                    ov_lem, ov_kind = ov
+                    is_base = ov_lem == s_low
+                    spans.append([start, end, ov_lem, ov_kind, 1] if is_base else [start, end, ov_lem, ov_kind])
+                continue
+
             # Fix spaCy bug 1: "si" as 2sg auxiliary of "biti" (e.g. "Što si to učinila?", "Gdje si bio?")
             if s_low == "si" and (pos == "AUX" or _clause_has_l_participle(doc, tok.i) or (tok.i > 0 and doc[tok.i - 1].text.lower() == "ti")):
                 spans.append([start, end, "biti", "v"])
@@ -497,12 +619,38 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
                 spans.append([start, end, "jesti", "v"])
                 continue
 
-            # Fix spaCy bug 3: literary aorists/verbs mis-tagged as PROPN/X (e.g. "jedoh", "rekoh", "dođoh")
-            if pos in ("PROPN", "X") and s_low in HIGH_FREQ_VERBS and not surf[0].isupper():
-                lem = HIGH_FREQ_VERBS[s_low]
-                kind = "t" if s_low.endswith(("ući", "eći", "avši", "ivši", "evši")) else "v"
-                spans.append([start, end, lem, kind])
+            # Fix spaCy bug 3: unambiguous oblique / 19th-c. Ijekavian pronouns mis-tagged as NOUN/ADJ (tobom, meni, svijem, onijeh...)
+            if pos in ("NOUN", "ADJ", "PROPN", "X") and s_low in (
+                "tobom", "meni", "tebi", "mnom", "mnome", "sobom",
+                "svijem", "svijeh", "onijeh", "onijem", "ovijeh", "ovijem", "tijeh", "tijem",
+                "kojijeh", "kojijem", "njegovijem", "njegovijeh", "njenijem", "njenijeh",
+                "njihovijem", "njihovijeh", "mojijem", "mojijeh", "tvojijem", "tvojijeh",
+                "svojijem", "svojijeh", "našijem", "našijeh", "vašijem", "vašijeh",
+            ):
+                spans.append([start, end, PRONOUN_LEMMAS[s_low], "r"])
                 continue
+
+            # Fix spaCy bug 4: literary Aorists, Imperfects, & Bosnian fused Futures mis-tagged as ADJ/NOUN/PROPN/X
+            # (e.g. vjerovaše -> ADJ, čuše -> čušiti, govorahu -> NOUN, spašće -> NOUN, bješe/otidoše/stade/rekoh/umrije)
+            if pos in ("ADJ", "NOUN", "PROPN", "X") and not (surf[0].isupper() and pos == "PROPN"):
+                if s_low in HIGH_FREQ_VERBS and s_low not in singular_nouns:
+                    lem = HIGH_FREQ_VERBS[s_low]
+                    kind = "t" if s_low.endswith(("ući", "eći", "avši", "ivši", "evši")) else "v"
+                    spans.append([start, end, lem, kind])
+                    continue
+                if (
+                    s_low not in singular_nouns
+                    and s_low.endswith(("še", "ahu", "jah", "jaše", "jahu", "osmo", "oste", "oše", "ću", "ćeš", "će", "ćemo", "ćete"))
+                ):
+                    cands = verb_form_to_lemmas.get(s_low)
+                    rescued = (
+                        max(cands, key=lambda l: (freq_map.get(l, 0), -len(l)))
+                        if cands
+                        else _derive_bhs_verb_lemma(s_low, valid_verbs)
+                    )
+                    if rescued:
+                        spans.append([start, end, rescued, "v"])
+                        continue
 
             # 1. Verbal adverbs / Transgressives (-ći / -vši)
             if "Conv" in vf or (pos in ("ADV", "VERB") and s_low.endswith(("ujući", "ajući", "eći", "ići", "avši", "ivši", "evši")) and s_low not in ("ići", "doći", "poći", "reći", "moći", "naći", "ući", "proći", "otići", "sići", "prići", "izaći", "izići", "veći", "treći", "leći", "peći", "teći", "vući", "tući", "seći", "sjeći")):

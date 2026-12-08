@@ -1212,20 +1212,39 @@ describe('mergeSplitVerses & DualRangeSlider', () => {
     });
   });
 
-  it('displays compact archaic corpus tag inside SettingsDrawer corpus selector', () => {
+  it('displays compact archaic corpus tag inside custom SwissSelect corpus dropdown and supports keyboard navigation', () => {
+    const onChange = vi.fn();
+    const onClose = vi.fn();
     render(
       <SettingsDrawer
         open={true}
         settings={{ ...DEFAULT_SETTINGS, language: 'cs', corpusId: 'cs-bible-bkr' }}
         manifest={null}
-        onChange={vi.fn()}
+        onChange={onChange}
         onLoadExample={vi.fn()}
-        onClose={vi.fn()}
+        onClose={onClose}
       />
     );
-    expect(screen.getByText('Archaic')).toBeInTheDocument();
+    expect(screen.getAllByText('Archaic').length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText(/Archaic 16th-c\. Czech/)).not.toBeInTheDocument();
-    expect(screen.getByRole('option', { name: 'Bible (Kralická) [Archaic]' })).toBeInTheDocument();
+
+    // Open custom SwissSelect combobox (no native <select> popup)
+    const corpusBtn = screen.getByRole('combobox', { name: 'Corpus' });
+    fireEvent.click(corpusBtn);
+    expect(corpusBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('option', { name: /Bible \(Kralická\)\s*Archaic/ })).toBeInTheDocument();
+
+    // Pressing Escape while dropdown is open closes only the dropdown, NOT SettingsDrawer
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(corpusBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(onClose).not.toHaveBeenCalled();
+
+    // Re-open via ArrowDown, move to next corpus, and select with Enter
+    fireEvent.keyDown(corpusBtn, { key: 'ArrowDown' });
+    fireEvent.keyDown(corpusBtn, { key: 'ArrowDown' });
+    fireEvent.keyDown(corpusBtn, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][0].corpusId).not.toBe('cs-bible-bkr');
   });
 
   it('toggles Quiz / Study mode in the Header and renders grammar tables for all 7 languages', () => {
@@ -1671,33 +1690,45 @@ describe('Words Dictionary & Paradigm Expansion', () => {
 
       // Masculine inanimate (dom) -> m-inan (dark blue)
       fireEvent.click(screen.getByRole('button', { name: /dom\s*N/i }));
-      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'm-inan'));
-      expect(onGender).toHaveBeenLastCalledWith('m-inan');
+      await waitFor(() => {
+        expect(section).toHaveAttribute('data-gender', 'm-inan');
+        expect(onGender).toHaveBeenLastCalledWith('m-inan');
+      });
 
       // Masculine animate (pies) -> m-anim (light blue)
       fireEvent.click(screen.getByRole('button', { name: /pies\s*N/i }));
-      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'm-anim'));
-      expect(onGender).toHaveBeenLastCalledWith('m-anim');
+      await waitFor(() => {
+        expect(section).toHaveAttribute('data-gender', 'm-anim');
+        expect(onGender).toHaveBeenLastCalledWith('m-anim');
+      });
 
       // Masculine personal (człowiek) -> m-pers (royal blue)
       fireEvent.click(screen.getByRole('button', { name: /człowiek\s*N/i }));
-      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'm-pers'));
-      expect(onGender).toHaveBeenLastCalledWith('m-pers');
+      await waitFor(() => {
+        expect(section).toHaveAttribute('data-gender', 'm-pers');
+        expect(onGender).toHaveBeenLastCalledWith('m-pers');
+      });
 
       // Neuter (dziecko) -> n (green)
       fireEvent.click(screen.getByRole('button', { name: /dziecko\s*N/i }));
-      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'n'));
-      expect(onGender).toHaveBeenLastCalledWith('n');
+      await waitFor(() => {
+        expect(section).toHaveAttribute('data-gender', 'n');
+        expect(onGender).toHaveBeenLastCalledWith('n');
+      });
 
       // Feminine (kobieta) -> f (red)
       fireEvent.click(screen.getByRole('button', { name: /kobieta\s*N/i }));
-      await waitFor(() => expect(section).toHaveAttribute('data-gender', 'f'));
-      expect(onGender).toHaveBeenLastCalledWith('f');
+      await waitFor(() => {
+        expect(section).toHaveAttribute('data-gender', 'f');
+        expect(onGender).toHaveBeenLastCalledWith('f');
+      });
 
       // Verb (chcieć) -> resets data-gender
       fireEvent.click(screen.getByRole('button', { name: /chcieć\s*V/i }));
-      await waitFor(() => expect(section).not.toHaveAttribute('data-gender'));
-      expect(onGender).toHaveBeenLastCalledWith(null);
+      await waitFor(() => {
+        expect(section).not.toHaveAttribute('data-gender');
+        expect(onGender).toHaveBeenLastCalledWith(null);
+      });
 
       // Number shortcut keys type diacritics directly into the Words search box (4 -> ł, 2 -> ć)
       const searchBox = screen.getByRole('searchbox', { name: /Search Polish dictionary/i }) as HTMLInputElement;

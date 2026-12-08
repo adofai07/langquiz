@@ -173,6 +173,9 @@ def main() -> None:
     hr_extra: Dict[str, list] = {}
     bs_extra: Dict[str, list] = {}
     kaikki_infl: Dict[str, dict] = {}
+    # Store all direct glosses (including Ekavian headwords) so Ijekavian alt-of / aspect-pair entries can inherit them
+    all_direct_gloss: Dict[str, str] = {}
+    deferred_links: List[Tuple[str, str, str, str, bool, bool, int, int, bool, bool, list]] = []
 
     lines_read = 0
     with open(SH_PATH, encoding="utf-8") as f:
@@ -213,17 +216,35 @@ def main() -> None:
                 if "canonical" in ft:
                     canon_tags |= ft
 
-            # Collect glosses & regional tags across non-inflection senses
+            # Collect glosses & regional tags across non-inflection senses,
+            # plus aspect-pair (imperfective/perfective/iterative) & alternative-form links for Pass 2 inheritance
             good_glosses: List[str] = []
             valid_senses = 0
             all_sense_tags: Set[str] = set()
             ekavian_only = True
             has_any_non_form_sense = False
+            link_target = ""
+            link_tags: Set[str] = set()
 
             for s in senses:
-                if s.get("form_of") or s.get("alt_of"):
-                    continue
                 stags = {t.lower() for t in (s.get("tags") or ()) if isinstance(t, str)}
+                if s.get("form_of") or s.get("alt_of"):
+                    if not link_target and is_main and not (stags & {"ekavian", "ikavian", "misspelling", "abbreviation", "initialism", "acronym"}):
+                        # Accept aspect-pair verb links (davati -> dati, primati -> primiti, ulaziti -> ući)
+                        # and clean alternative lemma spellings (podignuti -> podići, kćer -> kći)
+                        f_of = s.get("form_of") or []
+                        a_of = s.get("alt_of") or []
+                        if f_of and pos == "verb" and (stags & {"imperfective", "perfective", "iterative", "frequentative", "biaspectual"}):
+                            tw = strip_pitch(str(f_of[0].get("word", "")).strip()).lower()
+                            if tw and tw != word and BHS_ALPHA_RE.match(tw):
+                                link_target = tw
+                                link_tags |= stags
+                        elif a_of and not (stags & {"obsolete", "archaic", "dated"}):
+                            tw = strip_pitch(str(a_of[0].get("word", "")).strip()).lower()
+                            if tw and tw != word and BHS_ALPHA_RE.match(tw):
+                                link_target = tw
+                                link_tags |= stags
+                    continue
                 if stags & SKIP_TAGS:
                     continue
                 g_list = s.get("glosses") or []
@@ -244,7 +265,47 @@ def main() -> None:
                     good_glosses.append(cg)
 
             if not has_any_non_form_sense or not good_glosses:
+                if link_target and is_main and not ("ekavian" in canon_tags and "ijekavian" not in link_tags):
+                    kind = POS_MAIN[pos]
+                    # Skip conjugated inflections mistakenly tagged as verb; only allow real infinitives for verbs
+                    if kind == "v" and not word.endswith(("ti", "ći")):
+                        continue
+                    tag = ""
+                    if kind == "n":
+                        if "masculine" in canon_tags or "masculine" in link_tags:
+                            tag = "m.anim." if ("animate" in canon_tags or "animate" in link_tags) else "m.inan."
+                        elif "feminine" in canon_tags or "feminine" in link_tags:
+                            tag = "f."
+                        elif "neuter" in canon_tags or "neuter" in link_tags:
+                            tag = "n."
+                    elif kind == "v":
+                        is_impf = "imperfective" in canon_tags or "imperfective" in link_tags
+                        is_perf = "perfective" in canon_tags or "perfective" in link_tags
+                        if is_impf and is_perf:
+                            tag = "impf./perf."
+                        elif is_perf:
+                            tag = "perf."
+                        elif is_impf:
+                            tag = "impf."
+                    f_hr = hr_freq.get(word, 0)
+                    f_bs = bs_freq.get(word, 0)
+                    has_hr_tag = "croatia" in link_tags or "croatian" in link_tags
+                    has_bs_tag = "bosnia" in link_tags or "bosnian" in link_tags
+                    has_sr_tag = "serbia" in link_tags or "serbian" in link_tags
+                    has_any_region = has_hr_tag or has_bs_tag or has_sr_tag
+                    allow_hr = (not has_any_region) or has_hr_tag or (f_hr >= 80)
+                    allow_bs = (not has_any_region) or has_bs_tag or (f_bs >= 80)
+                    if has_sr_tag and not has_hr_tag and not has_bs_tag:
+                        allow_hr = f_hr >= 400
+                        allow_bs = f_bs >= 300
+                    deferred_links.append((word, kind, link_target, tag, allow_hr, allow_bs, f_hr, f_bs, has_hr_tag, has_bs_tag, forms))
                 continue
+
+            # Record direct gloss (even for Ekavian lemmas) so Ijekavian alt-of entries can inherit it in Pass 2
+            if is_main:
+                dk = f"{word}|{POS_MAIN[pos]}"
+                if dk not in all_direct_gloss:
+                    all_direct_gloss[dk] = "; ".join(good_glosses)[:72]
 
             # Exclude purely Ekavian words (e.g. čovek, mleko, dete, vreme, lep) from both hr & bs!
             if (ekavian_only or "ekavian" in canon_tags) and "ijekavian" not in all_sense_tags:
@@ -364,6 +425,78 @@ def main() -> None:
                     _store_extra(hr_extra, f_hr, has_hr_tag)
                 if allow_bs:
                     _store_extra(bs_extra, f_bs, has_bs_tag)
+
+    # Pass 2: Resolve aspect-pair & alt-of gloss inheritance (e.g. davati -> dati, primati -> primiti, ulaziti -> ući, podignuti -> podići, kćer -> kći)
+    inherited_hr = 0
+    inherited_bs = 0
+    for _hop in range(2):
+        for word, kind, target_w, tag, allow_hr, allow_bs, f_hr, f_bs, has_hr_tag, has_bs_tag, forms in deferred_links:
+            key = f"{word}|{kind}"
+            t_key = f"{target_w}|{kind}"
+            t_gloss = (
+                (hr_main.get(t_key) or [None])[0]
+                or (bs_main.get(t_key) or [None])[0]
+                or all_direct_gloss.get(t_key)
+                or ""
+            )
+            if not t_gloss:
+                continue
+            # Also inherit gender/aspect tag if missing on alt-of noun
+            if not tag and kind == "n":
+                tag = (hr_main.get(t_key) or bs_main.get(t_key) or ["", 0, "", 0])[2]
+            if key not in kaikki_infl:
+                if kind == "n":
+                    ntbl = extract_noun_table(forms)
+                    if ntbl:
+                        kaikki_infl[key] = ntbl
+                elif kind == "a":
+                    ameta = extract_adj_meta(forms)
+                    if ameta:
+                        kaikki_infl[key] = ameta
+            if allow_hr and key not in hr_main:
+                hr_main[key] = [t_gloss, f_hr + (250 if has_hr_tag else 0), tag, 2]
+                inherited_hr += 1
+            if allow_bs and key not in bs_main:
+                bs_main[key] = [t_gloss, f_bs + (250 if has_bs_tag else 0), tag, 2]
+                inherited_bs += 1
+            if key not in all_direct_gloss:
+                all_direct_gloss[key] = t_gloss
+
+    # Curated gloss fixes for homonyms & literary/biblical lemmas where Wiktionary omits or buries the core meaning
+    curated_overrides: Dict[str, Tuple[str, str]] = {
+        "bojati|v": ("to fear, be afraid of; to color, dye", "impf."),
+        "veljeti|v": ("to say, tell (literary)", "impf."),
+        "bivati|v": ("to be, happen, become", "impf."),
+        "pogubiti|v": ("to execute, put to death; to destroy", "perf."),
+        "uslišiti|v": ("to hear, heed, grant (a prayer)", "perf."),
+        "carovati|v": ("to reign, rule as emperor/king", "impf."),
+        "zakraljiti|v": ("to become king, ascend the throne", "perf."),
+        "sazidati|v": ("to build, construct", "perf."),
+        "podati|v": ("to give, hand over, yield", "perf."),
+        "prijeći|v": ("to cross, pass over", "perf."),
+        "namjestiti|v": ("to set, place, arrange", "perf."),
+        "kliknuti|v": ("to cry out, exclaim; to click", "perf."),
+        "gospod|n": ("Lord", "m.anim."),
+        "gospodnji|a": ("the Lord's, of the Lord", ""),
+        "zapovijest|n": ("commandment, order", "f."),
+        "zapovjed|n": ("command, order", "f."),
+        "paljenica|n": ("burnt offering, holocaust", "f."),
+        "pašnjak|n": ("pasture, grazing land", "m.inan."),
+        "prinos|n": ("offering, contribution", "m.inan."),
+        "našljedstvo|n": ("inheritance, heritage", "n."),
+        "levit|n": ("Levite", "m.anim."),
+    }
+    for ck, (cg, ctag) in curated_overrides.items():
+        w = ck.split("|", 1)[0]
+        for target_dict, freq_dict in ((hr_main, hr_freq), (bs_main, bs_freq)):
+            if ck in target_dict:
+                target_dict[ck][0] = cg
+                if ctag and not target_dict[ck][2]:
+                    target_dict[ck][2] = ctag
+            else:
+                target_dict[ck] = [cg, max(freq_dict.get(w, 0), 500), ctag, 3]
+
+    print(f"  [Pass 2] Inherited {inherited_hr:,} hr & {inherited_bs:,} bs aspect-pair/alt-of glosses", flush=True)
 
     for fname, data in [
         ("hr.json", hr_main),

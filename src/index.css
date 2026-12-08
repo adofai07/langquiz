@@ -1177,6 +1177,15 @@ select {
   color: var(--accent);
 }
 
+.swiss-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.swiss-select-wrap--open {
+  z-index: 30;
+}
+
 .swiss-select {
   width: 100%;
   appearance: none;
@@ -1185,16 +1194,132 @@ select {
   border: 1px solid var(--rule-strong);
   border-radius: 0;
   padding: 0.6rem 0.75rem;
+  font-family: inherit;
   font-size: 0.92rem;
+  letter-spacing: var(--allo-letter-spacing);
+  font-weight: var(--allo-wght-base);
+  font-variation-settings: var(--allo-fvs-base);
+  font-optical-sizing: var(--allo-optical-sizing);
   cursor: pointer;
 }
 
-.swiss-select option {
-  background-color: var(--surface);
-  color: var(--ink);
+.swiss-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  text-align: left;
+  transition: border-color 120ms ease, background-color 120ms ease;
 }
 
-.swiss-select:focus {
+.swiss-select-trigger:hover {
+  border-color: var(--ink);
+  background-color: var(--surface-subtle);
+}
+
+.swiss-select-wrap--open .swiss-select-trigger {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.swiss-select-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.swiss-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swiss-select-chevron {
+  flex-shrink: 0;
+  color: var(--ink-2);
+  transition: transform 140ms ease, color 120ms ease;
+}
+
+.swiss-select-wrap--open .swiss-select-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.swiss-select-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 2px);
+  z-index: 60;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  max-height: min(290px, 44vh);
+  overflow-y: auto;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] .swiss-select-menu {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.56);
+}
+
+.swiss-select-menu--up {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+
+.swiss-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.56rem 0.78rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  letter-spacing: var(--allo-letter-spacing);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: var(--allo-wght-base);
+  font-variation-settings: var(--allo-fvs-base);
+  font-optical-sizing: var(--allo-optical-sizing);
+  transition: background-color 80ms ease, color 80ms ease;
+}
+
+.swiss-select-option:last-child {
+  border-bottom: none;
+}
+
+.swiss-select-option--active {
+  background: var(--surface-subtle);
+}
+
+.swiss-select-option--selected {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--ink);
+  font-weight: var(--allo-wght-bold);
+  font-variation-settings: var(--allo-fvs-bold);
+}
+
+.swiss-select-option--selected.swiss-select-option--active {
+  background: var(--accent-soft);
+}
+
+.swiss-select-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swiss-select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
@@ -2181,6 +2306,8 @@ select {
 .finder-browse-section {
   flex-shrink: 0;
   padding: 1rem 1.4rem;
+  position: relative;
+  z-index: 2;
 }
 
 .finder-shortcut-hint {
@@ -2281,6 +2408,8 @@ select {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1;
 }
 
 .finder-results-head {
