@@ -545,9 +545,9 @@ class CzechCueTagger:
                     cue = "pl"
 
             elif kind == "r":
-                if wl in CS_2SG_PRONS or lem_low in ("ty", "tvůj"):
+                if lem_low in ("ty", "tvůj"):
                     cue = "2s"
-                elif wl in CS_2PL_PRONS or lem_low in ("vy", "váš"):
+                elif lem_low in ("vy", "váš"):
                     if clause_has_sg_vp.get(cid):
                         cue = "fs"
                     else:
@@ -752,7 +752,7 @@ DE_2SG_EXACT = {
     "weißt", "weisst", "warst", "hattest", "wurdest", "wärst", "wärest", "hättest", "würdest",
     "tust", "gehst", "stehst", "siehst", "gibst", "nimmst", "kommst", "sprichst", "sagst",
 }
-DE_2PL_EXACT = {"seid", "habt", "werdet", "wollt", "könnt", "dürft", "mögt", "müsst", "müßt", "sollt", "wisst", "wißt", "wart", "hattet", "wurdet", "wäret", "hättet", "würdet", "tut"}
+DE_2PL_EXACT = {"seid", "habt", "werdet", "wollt", "könnt", "dürft", "mögt", "müsst", "müßt", "sollt", "wisst", "wißt", "wart", "hattet", "wurdet", "wäret", "hättet", "würdet"}
 DE_2SG_IMP_EXACT = {
     "sei", "hab", "habe", "komm", "geh", "gehe", "nimm", "gib", "sprich", "sag", "sage",
     "lies", "iss", "iß", "sieh", "siehe", "hilf", "wirf", "lass", "laß", "bleib", "bleibe",
@@ -1041,13 +1041,13 @@ class BHSCueTagger:
                             cue = "mp"
 
                 elif kind == "r":
-                    if wl in BHS_2SG_PRONS:
+                    if wl in BHS_2SG_PRONS and lemma in ("ti", "tvoj"):
                         cue = "2s"
-                    elif wl in BHS_2PL_PRONS:
+                    elif wl in BHS_2PL_PRONS and lemma in ("vi", "vaš"):
                         cue = "2p"
-                    elif wl == "oni" and has_they_en:
+                    elif wl == "oni" and lemma == "on" and has_they_en:
                         cue = "mp"
-                    elif wl == "one" and has_they_en:
+                    elif wl == "one" and lemma == "on" and has_they_en:
                         cue = "fp"
 
                 out.append(set_span_cue(sp, cue))

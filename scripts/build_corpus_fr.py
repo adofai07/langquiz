@@ -129,7 +129,23 @@ HIGH_FREQ_VERB_LEMMAS: Dict[str, str] = {
     "pris": "prendre", "prit": "prendre", "prirent": "prendre", "prise": "prendre", "prises": "prendre",
     "mets": "mettre", "met": "mettre", "mettons": "mettre", "mettez": "mettre", "mettent": "mettre",
     "mis": "mettre", "mit": "mettre", "mirent": "mettre", "mise": "mettre", "mises": "mettre",
+    "prendrai": "prendre", "prendras": "prendre", "prendra": "prendre", "prendrons": "prendre", "prendrez": "prendre", "prendront": "prendre",
+    "prendrais": "prendre", "prendrait": "prendre", "prendrions": "prendre", "prendriez": "prendre", "prendraient": "prendre",
+    "mangerai": "manger", "mangeras": "manger", "mangera": "manger", "mangerons": "manger", "mangerez": "manger", "mangeront": "manger",
+    "lut": "lire", "lurent": "lire", "lis": "lire", "lit": "lire", "lisons": "lire", "lisez": "lire", "lisent": "lire", "lu": "lire", "lue": "lire",
     "faut": "falloir", "fallait": "falloir", "fallut": "falloir", "faudra": "falloir", "faudrait": "falloir", "faille": "falloir", "fallu": "falloir",
+    "fesais": "faire", "fesait": "faire", "fesaient": "faire", "fesons": "faire", "fesez": "faire",
+    "ote": "ôter", "otes": "ôter", "otez": "ôter", "otent": "ôter", "ota": "ôter", "otai": "ôter",
+    "tient": "tenir", "tiennent": "tenir", "tenez": "tenir",
+}
+
+FR_NON_VERBS: Set[str] = {"voici", "voilà", "pas", "point", "ci", "là", "toi", "moi", "lui", "eux", "en", "y", "ne", "plus", "très", "bien"}
+FR_PROPER_SKIP: Set[str] = {
+    "nautilus", "fix", "bonacieux", "mme", "mmes", "mlle", "israël", "fogg", "phileas",
+    "aouda", "passepartout", "nemo", "aronnax", "candide", "cunégonde", "pangloss",
+    "athos", "porthos", "aramis", "milady", "bovary", "emma", "homais", "lupin",
+    "ganimard", "raoul", "christine", "erik", "alice",
+    "élisée", "sisera", "daroga", "juda", "sédécias", "babylone", "amoréens", "amoréen",
 }
 
 # Canonical 66 books matching Protestant order (same IDs as pl/de/cs/es)
@@ -215,6 +231,25 @@ def normalize_french_text(text: str) -> str:
 _FR_RESOURCES = None
 
 
+def _fix_unbalanced_parens(g: str) -> str:
+    g = re.sub(r"\s*\([^)]*$", "", g).strip()
+    g = re.sub(r"\s*\([^)]{16,}\)", "", g).strip(" ;,:-")
+    # Drop stray unmatched ')' left when Wiktionary glosses are split mid-parenthetical
+    out_chars: List[str] = []
+    depth = 0
+    for ch in g:
+        if ch == "(":
+            depth += 1
+            out_chars.append(ch)
+        elif ch == ")":
+            if depth > 0:
+                depth -= 1
+                out_chars.append(ch)
+        else:
+            out_chars.append(ch)
+    return "".join(out_chars).strip(" ;,:-")
+
+
 def get_fr_resources():
     global _FR_RESOURCES
     if _FR_RESOURCES is not None:
@@ -231,48 +266,19 @@ def get_fr_resources():
             if len(p) >= 2 and p[1].isdigit():
                 freq_map[p[0].lower()] = max(freq_map.get(p[0].lower(), 0), int(p[1]))
 
-    # UniMorph fra verb lookup
-    valid_verbs: Set[str] = set()
-    um_form_to_lemmas: Dict[str, Set[str]] = {}
-    um_pp_to_lemmas: Dict[str, Set[str]] = {}
-    um_path = RAW_DIR / "unimorph" / "fra.tsv"
-    if um_path.exists():
-        with open(um_path, encoding="utf-8") as f:
-            for line in f:
-                p = line.rstrip("\r\n").split("\t")
-                if len(p) < 3:
-                    continue
-                lem, form, feat = p[0].lower(), p[1].lower(), p[2]
-                if " " in lem:
-                    continue
-                valid_verbs.add(lem)
-                if " " not in form:
-                    um_form_to_lemmas.setdefault(form, set()).add(lem)
-                if feat == "V.PTCP;PST":
-                    um_pp_to_lemmas.setdefault(form, set()).add(lem)
-                    # Also register feminine & plural agreed participle forms (parlée/parlés/parlées, faite/faites, prise/prises)
-                    for ext in ("e", "s", "es"):
-                        if not form.endswith(ext):
-                            um_pp_to_lemmas.setdefault(form + ext, set()).add(lem)
-                    if form.endswith("s"):
-                        um_pp_to_lemmas.setdefault(form + "e", set()).add(lem)
-                        um_pp_to_lemmas.setdefault(form + "es", set()).add(lem)
-
-    # Kaikki fr.json for adjective fem/pl -> masc sg, noun pl -> sg, and English glosses
+    # Load Kaikki fr.json FIRST so we know modern French verbs & singular nouns (purges Old French verbs in UniMorph fra.tsv!)
     adj_to_masc: Dict[str, str] = {}
     noun_to_sg: Dict[str, str] = {}
     gloss_map: Dict[str, str] = {}
+    valid_verbs: Set[str] = set(HIGH_FREQ_VERB_LEMMAS.values())
+    singular_nouns: Set[str] = set()
+    modern_fr_verbs: Set[str] = set(HIGH_FREQ_VERB_LEMMAS.values())
     lex_path = RAW_DIR / "lexicons" / "fr.json"
     if lex_path.exists():
         raw_lex: Dict[str, list] = json.loads(lex_path.read_text(encoding="utf-8"))
-        # Collect all known singular noun lemmas first so invariable nouns like
-        # "fils" (son) are NEVER overwritten by homograph plurals like pl("fil") = "fils".
-        singular_nouns: Set[str] = {
+        singular_nouns = {
             k_str.split("|", 1)[0] for k_str in raw_lex if k_str.endswith("|n")
         }
-        # Prioritize verb > adj > det > pron > noun when populating flat inline Quiz glossary
-        # so core verbs/adjectives (être, avoir, aller, pouvoir, parler, bon, beau) never get
-        # shadowed by rare homograph nouns ("being", "asset", "outward trip", "voucher", "boyfriend").
         pos_prio = {"v": 0, "a": 1, "d": 2, "r": 3, "n": 4}
         gloss_prio: Dict[str, int] = {}
         for key_str, val in raw_lex.items():
@@ -281,23 +287,24 @@ def get_fr_resources():
             lem, k = key_str.split("|", 1)
             gloss = str(val[0]) if val else ""
             if gloss:
-                g = re.sub(r"\s*\([^)]*$", "", gloss).strip()
-                g = re.sub(r"\s*\([^)]{16,}\)", "", g).strip(" ;,:-")
-                # Deduplicate semicolon clauses
+                g = _fix_unbalanced_parens(gloss)
                 seen_p: Set[str] = set()
                 parts_g: List[str] = []
                 for p_g in g.split(";"):
-                    pc = p_g.strip(" ;,:-")
+                    pc = _fix_unbalanced_parens(p_g)
                     if pc and pc.lower() not in seen_p:
                         seen_p.add(pc.lower())
                         parts_g.append(pc)
                 g = "; ".join(parts_g)
                 pr = pos_prio.get(k, 9)
-                if g and (lem not in gloss_map or pr < gloss_prio.get(lem, 99)):
-                    gloss_map[lem] = g
-                    gloss_prio[lem] = pr
+                if g:
+                    gloss_map[f"{lem}|{k}"] = g
+                    if lem not in gloss_map or pr < gloss_prio.get(lem, 99):
+                        gloss_map[lem] = g
+                        gloss_prio[lem] = pr
             if k == "v":
                 valid_verbs.add(lem)
+                modern_fr_verbs.add(lem)
             if len(val) >= 5 and isinstance(val[4], dict):
                 infl = val[4]
                 if k == "a":
@@ -309,6 +316,79 @@ def get_fr_resources():
                     pl_low = infl["pl"].lower()
                     if pl_low != lem and pl_low not in singular_nouns and pl_low not in noun_to_sg:
                         noun_to_sg[pl_low] = lem
+
+    # Crisp French pronoun, article & homograph gloss overrides (replaces verbose Wiktionary boilerplate)
+    for k_ov, g_ov in [
+        ("je", "I, me"), ("tu", "you (sg.)"), ("il", "he, it"), ("elle", "she, it"),
+        ("on", "one, people, we"), ("nous", "we, us"), ("vous", "you (pl./formal)"),
+        ("se", "oneself, each other"), ("moi", "me"), ("toi", "you (sg.)"),
+        ("lui", "him, her, to him/her"), ("eux", "them (m.)"),
+        ("le", "the"), ("un", "a, an; some"), ("du", "some, of the"),
+        ("ce", "this, that"), ("celui", "the one, that"), ("lequel", "which one"),
+        ("mon", "my"), ("ton", "your (sg.)"), ("son", "his, her, its"),
+        ("notre", "our"), ("votre", "your (pl./formal)"), ("leur", "their; to them"),
+        ("quel", "which, what"), ("tout", "all, every, whole"), ("aucun", "no, none, any"),
+        ("chacun", "each one, everyone"), ("même", "same; self"), ("autre", "other, another"),
+        ("tel", "such"), ("nul", "no, none, null"), ("ténèbres", "darkness, gloom"),
+        ("ténèbre", "darkness, gloom"), ("éternel", "the LORD; eternal"),
+        ("cœur", "heart"), ("coeur", "heart"), ("israël", "Israel"),
+        ("cri", "cry, shout, scream"), ("cri|n", "cry, shout, scream"),
+        ("insigne|n", "badge, insignia"), ("insigne|a", "distinguished, remarkable"),
+        ("désert|n", "desert, wilderness"), ("désert|a", "deserted, desolate"),
+        ("moindre", "least, slightest, lesser"), ("moindre|a", "least, slightest, lesser"),
+        ("avenir", "future"), ("avenir|n", "future"),
+        ("pâque", "Passover; Easter"), ("pâques", "Easter; Passover"),
+        ("gésir", "to lie (reclining/buried)"), ("gésir|v", "to lie (reclining/buried)"),
+        ("médire", "to speak ill of, slander"), ("médire|v", "to speak ill of, slander"),
+        ("ôter", "to remove, take off, take away"), ("ôter|v", "to remove, take off, take away"),
+        ("stupéfait", "astonished, stunned, amazed"), ("stupéfait|a", "astonished, stunned, amazed"),
+        ("œil", "eye"), ("œil|n", "eye"),
+        ("œuvre", "work, deed, artwork"), ("œuvre|n", "work, deed, artwork"),
+        ("sœur", "sister"), ("sœur|n", "sister"),
+        ("vœu", "vow, wish"), ("vœu|n", "vow, wish"),
+        ("bœuf", "ox, beef"), ("bœuf|n", "ox, beef"),
+        ("nœud", "knot, node"), ("nœud|n", "knot, node"),
+        ("mœurs", "customs, manners, morals"), ("mœurs|n", "customs, manners, morals"),
+        ("manœuvre", "maneuver, operation"), ("manœuvre|n", "maneuver, operation"),
+        ("daroga", "chief of police (Persian)"), ("daroga|n", "chief of police (Persian)"),
+        ("foi", "faith, belief, trust"), ("foi|n", "faith, belief, trust"),
+        ("million", "million"), ("million|n", "million"),
+        ("cent", "hundred"), ("cent|a", "hundred"),
+        ("terrestre", "terrestrial, earthly"), ("terrestre|a", "terrestrial, earthly"),
+        ("côte", "coast, shore; rib; slope"), ("côte|n", "coast, shore; rib; slope"),
+        ("enfantin", "childish, infantile"), ("enfantin|a", "childish, infantile"),
+        ("plier", "to fold, bend"), ("plier|v", "to fold, bend"),
+        ("filet", "net; trickle; fillet"), ("filet|n", "net; trickle; fillet"),
+    ]:
+        gloss_map[k_ov] = g_ov
+        if "|" not in k_ov:
+            for rk in ("r", "d"):
+                if f"{k_ov}|{rk}" in gloss_map:
+                    gloss_map[f"{k_ov}|{rk}"] = g_ov
+
+    # UniMorph fra verb lookup — strictly filtered to modern French verbs (excludes Old French porprendre/mangier/cachier/leisir/paser/taisir!)
+    um_form_to_lemmas: Dict[str, Set[str]] = {}
+    um_pp_to_lemmas: Dict[str, Set[str]] = {}
+    um_path = RAW_DIR / "unimorph" / "fra.tsv"
+    if um_path.exists():
+        with open(um_path, encoding="utf-8") as f:
+            for line in f:
+                p = line.rstrip("\r\n").split("\t")
+                if len(p) < 3:
+                    continue
+                lem, form, feat = p[0].lower(), p[1].lower(), p[2]
+                if " " in lem or lem not in modern_fr_verbs:
+                    continue
+                if " " not in form:
+                    um_form_to_lemmas.setdefault(form, set()).add(lem)
+                if feat == "V.PTCP;PST":
+                    um_pp_to_lemmas.setdefault(form, set()).add(lem)
+                    for ext in ("e", "s", "es"):
+                        if not form.endswith(ext):
+                            um_pp_to_lemmas.setdefault(form + ext, set()).add(lem)
+                    if form.endswith("s"):
+                        um_pp_to_lemmas.setdefault(form + "e", set()).add(lem)
+                        um_pp_to_lemmas.setdefault(form + "es", set()).add(lem)
 
     # Common irregular French adjective agreement fallbacks
     for fem, masc in [
@@ -333,10 +413,11 @@ def get_fr_resources():
         ("entière", "entier"), ("entières", "entier"),
         ("chère", "cher"), ("chères", "cher"),
         ("légère", "léger"), ("légères", "léger"),
+        ("quelle", "quel"), ("quels", "quel"), ("quelles", "quel"),
     ]:
         adj_to_masc[fem] = masc
 
-    _FR_RESOURCES = (nlp, freq_map, valid_verbs, um_form_to_lemmas, um_pp_to_lemmas, adj_to_masc, noun_to_sg, gloss_map)
+    _FR_RESOURCES = (nlp, freq_map, valid_verbs, um_form_to_lemmas, um_pp_to_lemmas, adj_to_masc, noun_to_sg, singular_nouns, gloss_map)
     return _FR_RESOURCES
 
 
@@ -415,7 +496,7 @@ def _has_preceding_auxiliary(doc, idx: int) -> bool:
 
 def tag_french_sentences(texts: List[str]) -> List[List[list]]:
     """Tag French sentences into VERBA spans [start, end, lemma, kind, (1 if isBase)]."""
-    nlp, freq_map, valid_verbs, um_form_to_lemmas, um_pp_to_lemmas, adj_to_masc, noun_to_sg, _ = get_fr_resources()
+    nlp, freq_map, valid_verbs, um_form_to_lemmas, um_pp_to_lemmas, adj_to_masc, noun_to_sg, singular_nouns, _ = get_fr_resources()
     all_spans: List[List[list]] = []
 
     for doc in nlp.pipe(texts, batch_size=512):
@@ -429,12 +510,99 @@ def tag_french_sentences(texts: List[str]) -> List[List[list]]:
             s_low = surf.lower()
             raw_lem = tok.lemma_.lower().strip()
 
+            # Skip hyphenated proper-noun fragments like "En" in "En-Rimmon"
+            if surf[0].isupper() and tok.i + 2 < len(doc) and doc[tok.i + 1].text == "-" and doc[tok.i + 2].text[:1].isupper():
+                continue
+            # Skip known character / place proper names & abbreviations (Nautilus, Fix, Bonacieux, Mme, Israël, Élisée, Sisera...)
+            if surf[0].isupper() and s_low in FR_PROPER_SKIP:
+                continue
+            # Skip demonstrative clitic "-ci" and lowercase/title "daroga" (Persian title, never verb daroger)
+            if s_low == "ci":
+                continue
+            if s_low == "daroga":
+                spans.append([start, end, "daroga", "n", 1])
+                continue
+
+            prev_low = doc[tok.i - 1].text.lower() if tok.i > 0 else ""
+
+            # Targeted spaCy homograph/spelling rescues
+            # Skip French conjunction "or" ("now, however") when not preceded by a gold determiner/preposition
+            if s_low == "or" and prev_low not in ("d'", "d’", "l'", "l’", "en", "un", "du", "de", "mon", "ton", "son", "notre", "votre", "leur", "cet", "ce", "pur", "bel"):
+                continue
+            if s_low in ("enfantin", "enfantine", "enfantins", "enfantines"):
+                spans.append([start, end, "enfantin", "a", 1] if s_low == "enfantin" else [start, end, "enfantin", "a"])
+                continue
+            if s_low == "convient" and prev_low not in ("ils", "elles"):
+                spans.append([start, end, "convenir", "v"])
+                continue
+            if s_low in ("stupéfait", "stupéfaite", "stupéfaits", "stupéfaites"):
+                is_base = s_low == "stupéfait"
+                spans.append([start, end, "stupéfait", "a", 1] if is_base else [start, end, "stupéfait", "a"])
+                continue
+            if s_low == "grâces":
+                spans.append([start, end, "grâce", "n"])
+                continue
+            if s_low == "mêmes" and pos in ("VERB", "NOUN", "ADJ", "PRON", "DET"):
+                spans.append([start, end, "même", "r"])
+                continue
+            if s_low in ("œil", "oeil", "yeux"):
+                is_base = s_low in ("œil", "oeil")
+                spans.append([start, end, "œil", "n", 1] if is_base else [start, end, "œil", "n"])
+                continue
+            oe_norm = {
+                "oeuvre": ("œuvre", True), "oeuvres": ("œuvre", False),
+                "soeur": ("sœur", True), "soeurs": ("sœur", False),
+                "voeu": ("vœu", True), "voeux": ("vœu", False),
+                "boeuf": ("bœuf", True), "boeufs": ("bœuf", False),
+                "noeud": ("nœud", True), "noeuds": ("nœud", False),
+                "moeurs": ("mœurs", True),
+                "manoeuvre": ("manœuvre", True), "manoeuvres": ("manœuvre", False),
+            }.get(s_low)
+            if oe_norm is not None and pos in ("NOUN", "PROPN", "VERB", "ADJ", "X"):
+                spans.append([start, end, oe_norm[0], "n", 1] if oe_norm[1] else [start, end, oe_norm[0], "n"])
+                continue
+            if s_low == "tiens":
+                if prev_low in ("les", "des", "aux", "tous"):
+                    spans.append([start, end, "tien", "r"])
+                else:
+                    spans.append([start, end, "tenir", "v"])
+                continue
+
+            # Rescue pronouns/determiners mis-tagged as VERB/NOUN (e.g. toi -> taisir, quelle -> quell)
+            if s_low in ("toi", "moi", "lui", "eux") and pos in ("VERB", "NOUN"):
+                spans.append([start, end, PRONOUN_LEMMAS[s_low], "r"])
+                continue
+            if s_low in ("quel", "quelle", "quels", "quelles"):
+                is_base = s_low == "quel"
+                spans.append([start, end, "quel", "r", 1] if is_base else [start, end, "quel", "r"])
+                continue
+
+            # Rescue imperative / finite verbs mis-tagged as NOUN (mets-toi -> mettre, dis -> dire, fais/faites -> faire, Renforce -> renforcer)
+            if pos == "NOUN":
+                nxt_text = doc[tok.i + 1].text if tok.i + 1 < len(doc) else ""
+                if s_low == "mets" and nxt_text.startswith("-"):
+                    spans.append([start, end, "mettre", "v"])
+                    continue
+                if s_low in ("dis", "fais"):
+                    spans.append([start, end, "dire" if s_low == "dis" else "faire", "v"])
+                    continue
+                if s_low == "faites" and prev_low not in ("les", "des", "ces", "aux", "leurs", "nos", "vos"):
+                    spans.append([start, end, "faire", "v"])
+                    continue
+                if s_low in um_form_to_lemmas and s_low not in singular_nouns and raw_lem not in singular_nouns:
+                    cands = um_form_to_lemmas[s_low]
+                    lem_v = max(cands, key=lambda l: (freq_map.get(l, 0), -len(l)))
+                    spans.append([start, end, lem_v, "v"])
+                    continue
+
             # 1. Verbs & Participles
             if pos in ("VERB", "AUX"):
+                if s_low in FR_NON_VERBS:
+                    continue
                 vf = tok.morph.get("VerbForm")
                 is_part = "Part" in vf
                 is_inf = "Inf" in vf
-                if s_low in ALWAYS_FINITE_FORMS:
+                if s_low in ALWAYS_FINITE_FORMS or (is_part and s_low.endswith(("a", "ai", "as", "âmes", "âtes", "èrent"))):
                     is_part = False
                 elif is_part and s_low in AMBIGUOUS_PART_FINITE and not _has_preceding_auxiliary(doc, tok.i):
                     is_part = False
@@ -471,12 +639,15 @@ def tag_french_sentences(texts: List[str]) -> List[List[list]]:
 
             # 5. Nouns (non-proper)
             elif pos == "NOUN":
-                if len(s_low) < 2:
+                if len(s_low) < 2 or s_low == "en":
                     continue
-                lem = noun_to_sg.get(s_low) or raw_lem
+                if s_low in ("coeur", "coeurs"):
+                    lem = "cœur"
+                else:
+                    lem = noun_to_sg.get(s_low) or raw_lem
                 if not FR_WORD_RE.match(lem) or len(lem) < 2:
                     continue
-                is_base = lem == s_low
+                is_base = lem == s_low or (lem == "cœur" and s_low == "coeur")
                 spans.append([start, end, lem, "n", 1] if is_base else [start, end, lem, "n"])
 
         all_spans.append(spans)
@@ -525,7 +696,7 @@ def translate_fr_list(texts: List[str], batch_size: int = 96) -> List[str]:
         batch_texts = [texts[j] for j in idxs]
         with torch.no_grad():
             inp = tok(batch_texts, return_tensors="pt", padding=True, truncation=True, max_length=256).to(device)
-            out = mod.generate(**inp, max_new_tokens=220, num_beams=2)
+            out = mod.generate(**inp, max_new_tokens=220, num_beams=2, no_repeat_ngram_size=3, repetition_penalty=1.35)
             dec = tok.batch_decode(out, skip_special_tokens=True)
         for j, tr in zip(idxs, dec):
             results[j] = tr.strip()
@@ -821,8 +992,15 @@ def extract_chapters_epub(path: Path) -> List[Tuple[str, List[str]]]:
 
 
 def write_corpus_glossary(out_dir: Path, lemmas: Set[str]) -> None:
-    _, _, _, _, _, _, _, gloss_map = get_fr_resources()
-    gl = {lem: gloss_map[lem] for lem in sorted(lemmas) if lem in gloss_map}
+    _, _, _, _, _, _, _, _, gloss_map = get_fr_resources()
+    gl: Dict[str, str] = {}
+    for lem in sorted(lemmas):
+        if lem in gloss_map:
+            gl[lem] = gloss_map[lem]
+        for k in ("v", "n", "a", "r", "d"):
+            pk = f"{lem}|{k}"
+            if pk in gloss_map and gloss_map[pk] != gl.get(lem):
+                gl[pk] = gloss_map[pk]
     (out_dir / "glossary.json").write_text(
         json.dumps(gl, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )

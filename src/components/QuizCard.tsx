@@ -577,8 +577,14 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                     ? ' verb-chip--active'
                     : '';
                 const kindMeta = KIND_TAG_MAP[blank.kind];
+                const lexKind = blank.kind === 'p' || blank.kind === 't' ? 'v' : blank.kind;
                 const meaning = showGloss
-                  ? (glossary?.[blank.lemma] ?? glossary?.[blank.lemma.toLowerCase()])
+                  ? (glossary?.[`${blank.lemma}|${blank.kind}`] ??
+                      glossary?.[`${blank.lemma.toLowerCase()}|${blank.kind}`] ??
+                      glossary?.[`${blank.lemma}|${lexKind}`] ??
+                      glossary?.[`${blank.lemma.toLowerCase()}|${lexKind}`] ??
+                      glossary?.[blank.lemma] ??
+                      glossary?.[blank.lemma.toLowerCase()])
                   : undefined;
                 const cue = showGrammarCues
                   ? resolveBlankCue(blank, question, languageCode)

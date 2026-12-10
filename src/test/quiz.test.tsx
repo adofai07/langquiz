@@ -2078,6 +2078,50 @@ describe('Verse & Passage Finder', () => {
       clearCorpusCache();
     }
   });
+  it('resolves POS-qualified homograph glosses (lemma|kind and participle -> verb fallback)', () => {
+    const q: QuizQuestion = {
+      id: 'de-test:1:1',
+      bookIndex: 0,
+      bookId: 'gn',
+      bookNativeName: '1. Mose',
+      bookEnName: 'Genesis',
+      chapter: 1,
+      verse: 1,
+      verseEnd: 1,
+      verseCount: 1,
+      reference: '1. Mose (Genesis) 1:1',
+      original: 'Sein Haus ist gewesen.',
+      translation: 'His house has been.',
+      translationSource: 'TEST',
+      blanks: [
+        { index: 0, start: 0, end: 4, answer: 'Sein', lemma: 'sein', kind: 'r' },
+        { index: 1, start: 10, end: 13, answer: 'ist', lemma: 'sein', kind: 'v' },
+        { index: 2, start: 14, end: 21, answer: 'gewesen', lemma: 'sein', kind: 'p' },
+      ],
+    };
+
+    render(
+      <QuizCard
+        question={q}
+        languageCode="de"
+        alphabet={GERMAN_ALPHABET}
+        diacritics={['ä', 'ö', 'ü', 'ß']}
+        diacriticMode="strict"
+        wordForms={{ ...DEFAULT_WORD_FORMS, v: true, p: true, r: true }}
+        glossary={{
+          sein: 'to be',
+          'sein|r': 'his, its',
+          'sein|v': 'to be (verb)',
+        }}
+        glossMode="always"
+        onComplete={vi.fn()}
+        onNext={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText('his, its')).toBeInTheDocument();
+    expect(screen.getAllByText('to be (verb)')).toHaveLength(2);
+  });
 });
 
 function esSubjFind(tables: ReturnType<typeof expandEntryToTables>) {

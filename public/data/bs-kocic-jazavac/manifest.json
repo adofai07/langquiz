@@ -5,9 +5,9 @@
   "subtitle": "Petar Kočić · The Badger on Trial & Simeun Đak",
   "translationSource": "KOČIĆ → EN",
   "unit": "sentence",
-  "totalVerses": 1628,
-  "quizVerses": 1621,
-  "totalVerbs": 3447,
+  "totalVerses": 1627,
+  "quizVerses": 1620,
+  "totalVerbs": 3508,
   "books": [
     {
       "index": 0,
@@ -39,7 +39,7 @@
       "nativeName": "Jazavac pred sudom i Simeun Đak · Jazavac pred sudom (4)",
       "enName": "The Badger on Trial & Simeun Đak",
       "chunkFile": "chunks/04_ch4.json",
-      "verseCount": 87
+      "verseCount": 86
     },
     {
       "index": 4,

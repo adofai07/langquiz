@@ -36,6 +36,7 @@ Helsinki-NLP/opus-mt-tc-big-zls-en (fp16), caching in raw_data/translations_*.js
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -120,7 +121,7 @@ HIGH_FREQ_VERBS: Dict[str, str] = {
     "bih": "biti", "bi": "biti", "bismo": "biti", "biste": "biti",
     "bio": "biti", "bila": "biti", "bilo": "biti", "bili": "biti", "bile": "biti",
     "bijah": "biti", "bijaše": "biti", "bijasmo": "biti", "bijaste": "biti", "bijahu": "biti",
-    "bjeh": "biti", "bješe": "biti", "bjesmo": "biti", "bjeste": "biti", "bjehu": "biti",
+    "bjeh": "biti", "bje": "biti", "bješe": "biti", "bjesmo": "biti", "bjeste": "biti", "bjehu": "biti",
     "budi": "biti", "budimo": "biti", "budite": "biti", "budući": "biti", "bivši": "biti",
     # htjeti
     "ću": "htjeti", "ćeš": "htjeti", "će": "htjeti", "ćemo": "htjeti", "ćete": "htjeti",
@@ -128,6 +129,7 @@ HIGH_FREQ_VERBS: Dict[str, str] = {
     "neću": "htjeti", "nećeš": "htjeti", "neće": "htjeti", "nećemo": "htjeti", "nećete": "htjeti",
     "htio": "htjeti", "htjela": "htjeti", "htjelo": "htjeti", "htjeli": "htjeti", "htjele": "htjeti",
     "htjedoh": "htjeti", "htjede": "htjeti", "htjedosmo": "htjeti", "htjedoste": "htjeti", "htjedoše": "htjeti",
+    "šćah": "htjeti", "šćaše": "htjeti", "šćasmo": "htjeti", "šćaste": "htjeti", "šćahu": "htjeti",
     "htijući": "htjeti", "htjevši": "htjeti", "htjet": "htjeti",
     # moći
     "mogu": "moći", "možeš": "moći", "može": "moći", "možemo": "moći", "možete": "moći",
@@ -184,17 +186,37 @@ HIGH_FREQ_VERBS: Dict[str, str] = {
     # veljeti, stati, pasti, bojati, živjeti, letjeti, ležati, potresti, umrijeti, imati/stajati/govoriti imperf., kazati, viknuti, nasmijati, spasiti
     "velim": "veljeti", "veliš": "veljeti", "veli": "veljeti", "velimo": "veljeti", "velite": "veljeti", "vele": "veljeti",
     "stadoh": "stati", "stade": "stati", "stadosmo": "stati", "stadoste": "stati", "stadoše": "stati",
+    "postadoh": "postati", "postade": "postati", "postadosmo": "postati", "postadoste": "postati", "postadoše": "postati",
+    "osta": "ostati", "ostadoh": "ostati", "ostade": "ostati", "ostadosmo": "ostati", "ostadoste": "ostati", "ostadoše": "ostati",
+    "nasta": "nastati", "nastadoh": "nastati", "nastade": "nastati", "nastadosmo": "nastati", "nastadoste": "nastati", "nastadoše": "nastati",
+    "presta": "prestati", "prestadoh": "prestati", "prestade": "prestati", "prestadosmo": "prestati", "prestadoste": "prestati", "prestadoše": "prestati",
+    "ustadoh": "ustati", "ustade": "ustati", "ustadosmo": "ustati", "ustadoste": "ustati", "ustadoše": "ustati",
+    "nesta": "nestati", "nestadoh": "nestati", "nestade": "nestati", "nestadosmo": "nestati", "nestadoste": "nestati", "nestadoše": "nestati",
+    "pristadoh": "pristati", "pristade": "pristati", "pristadosmo": "pristati", "pristadoste": "pristati", "pristadoše": "pristati",
     "padoh": "pasti", "pade": "pasti", "padosmo": "pasti", "padoste": "pasti", "padoše": "pasti",
     "bojim": "bojati", "bojiš": "bojati", "boji": "bojati", "bojimo": "bojati", "bojite": "bojati", "boje": "bojati",
+    "bojah": "bojati", "bojaše": "bojati", "bojasmo": "bojati", "bojaste": "bojati", "bojahu": "bojati",
     "boj": "bojati", "bojmo": "bojati", "bojte": "bojati", "bojao": "bojati", "bojala": "bojati", "bojali": "bojati",
+    "nastavam": "nastavati", "nastavaš": "nastavati", "nastavaju": "nastavati", "nastavaše": "nastavati", "nastavahu": "nastavati",
+    "nastavaću": "nastavati", "nastavaćeš": "nastavati", "nastavaće": "nastavati", "nastavaćemo": "nastavati", "nastavaćete": "nastavati",
     "živio": "živjeti", "živjela": "živjeti", "živjelo": "živjeti", "živjeli": "živjeti", "živjele": "živjeti",
     "letim": "letjeti", "letiš": "letjeti", "leti": "letjeti", "letimo": "letjeti", "letite": "letjeti", "lete": "letjeti",
     "ležim": "ležati", "ležiš": "ležati", "leži": "ležati", "ležimo": "ležati", "ležite": "ležati", "leže": "ležati",
     "ležah": "ležati", "ležaše": "ležati", "ležahu": "ležati",
     "potrese": "potresti", "potresoh": "potresti", "potresoše": "potresti",
     "umrijeh": "umrijeti", "umrije": "umrijeti", "umriješe": "umrijeti", "umro": "umrijeti", "umrla": "umrijeti", "umrli": "umrijeti",
-    "imah": "imati", "imaše": "imati", "imasmo": "imati", "imaste": "imati", "imahu": "imati",
+    "imah": "imati", "imaše": "imati", "imasmo": "imati", "imaste": "imati", "imahu": "imati", "imade": "imati",
     "imaću": "imati", "imaćeš": "imati", "imaće": "imati", "imaćemo": "imati", "imaćete": "imati",
+    "donesoh": "donijeti", "donese": "donijeti", "donesosmo": "donijeti", "donesoste": "donijeti", "donesoše": "donijeti",
+    "odnesoh": "odnijeti", "odnese": "odnijeti", "odnesoše": "odnijeti",
+    "prinesoh": "prinijeti", "prinese": "prinijeti", "prinesosmo": "prinijeti", "prinesoste": "prinijeti", "prinesoše": "prinijeti", "prinesi": "prinijeti", "prinesite": "prinijeti",
+    "žalim": "žaliti", "žališ": "žaliti", "žali": "žaliti", "žalimo": "žaliti", "žalite": "žaliti", "žale": "žaliti",
+    "pohiti": "pohititi", "pohitite": "pohititi", "pohitiše": "pohititi",
+    "namjesti": "namjestiti", "namjestiše": "namjestiti",
+    "saznah": "saznati", "sazna": "saznati", "saznaše": "saznati",
+    "valjalo": "valjati", "valjao": "valjati", "valjala": "valjati",
+    "uli": "uliti", "ulih": "uliti", "uliše": "uliti",
+    "umaljujem": "umaljivati", "umaljuješ": "umaljivati", "umaljuje": "umaljivati",
     "stajah": "stajati", "stajaše": "stajati", "stajasmo": "stajati", "stajaste": "stajati", "stajahu": "stajati",
     "govorah": "govoriti", "govoraše": "govoriti", "govorasmo": "govoriti", "govoraste": "govoriti", "govorahu": "govoriti",
     "govorih": "govoriti", "govoriše": "govoriti",
@@ -204,17 +226,169 @@ HIGH_FREQ_VERBS: Dict[str, str] = {
     "daću": "dati", "daćeš": "dati", "daće": "dati", "daćemo": "dati", "daćete": "dati",
     "uzeću": "uzeti", "uzećeš": "uzeti", "uzeće": "uzeti", "uzećemo": "uzeti", "uzećete": "uzeti",
     "spašću": "spasiti", "spašćeš": "spasiti", "spašće": "spasiti", "spaćemo": "spasiti", "spašćemo": "spasiti", "spašćete": "spasiti",
+    # Round 2 verified high-frequency/literary verbs mis-lemmatized by spaCy
+    "klonuh": "klonuti", "klonu": "klonuti", "klonuše": "klonuti", "klonuo": "klonuti", "klonula": "klonuti", "klonuli": "klonuti", "klonule": "klonuti",
+    "klonem": "klonuti", "kloneš": "klonuti", "klone": "klonuti", "klonemo": "klonuti", "klonete": "klonuti",
+    "ogorčujem": "ogorčivati", "ogorčuješ": "ogorčivati", "ogorčuje": "ogorčivati", "ogorčujemo": "ogorčivati", "ogorčujete": "ogorčivati", "ogorčuju": "ogorčivati",
+    "ogorčuj": "ogorčivati", "ogorčujte": "ogorčivati",
+    "daždi": "dažditi", "daždio": "dažditi", "daždilo": "dažditi", "dažde": "dažditi", "daždit": "dažditi", "daždiće": "dažditi",
+    "plačem": "plakati", "plačeš": "plakati", "plače": "plakati", "plačemo": "plakati", "plačete": "plakati", "plaču": "plakati",
+    "plači": "plakati", "plačite": "plakati", "plakah": "plakati", "plakaše": "plakati", "plakahu": "plakati",
+    "znadem": "znati", "znadeš": "znati", "znade": "znati", "znademo": "znati", "znadete": "znati", "znadu": "znati",
+    "znadoh": "znati", "znadoše": "znati", "znadah": "znati", "znadaše": "znati", "znadahu": "znati",
+    "volim": "voljeti", "voliš": "voljeti", "voli": "voljeti", "volimo": "voljeti", "volite": "voljeti", "vole": "voljeti",
+    "volio": "voljeti", "voljela": "voljeti", "voljelo": "voljeti", "voljeli": "voljeti", "voljele": "voljeti",
+    "voljah": "voljeti", "voljaše": "voljeti", "voljahu": "voljeti",
+    "živiš": "živjeti", "živimo": "živjeti", "živite": "živjeti", "življah": "živjeti", "življaše": "živjeti", "življahu": "živjeti",
+    "živjeh": "živjeti", "živje": "živjeti", "živješe": "živjeti", "živjeću": "živjeti", "živjećeš": "živjeti", "živjeće": "živjeti",
+    "trčim": "trčati", "trčiš": "trčati", "trči": "trčati", "trčimo": "trčati", "trčite": "trčati", "trče": "trčati",
+    "trčah": "trčati", "trčaše": "trčati", "trčahu": "trčati",
+    "pao": "pasti", "pala": "pasti", "palo": "pasti", "pale": "pasti",
+    "padnem": "pasti", "padneš": "pasti", "padne": "pasti", "padnemo": "pasti", "padnete": "pasti", "padnu": "pasti",
+    "pašću": "pasti", "pašćeš": "pasti", "pašće": "pasti",
+    "izvedem": "izvesti", "izvedeš": "izvesti", "izvede": "izvesti", "izvedemo": "izvesti", "izvedete": "izvesti", "izvedu": "izvesti",
+    "izvedoh": "izvesti", "izvedoše": "izvesti", "izveo": "izvesti", "izvela": "izvesti", "izveli": "izvesti", "izvedi": "izvesti", "izvedite": "izvesti", "izvesti": "izvesti",
+    "ustanem": "ustati", "ustaneš": "ustati", "ustane": "ustati", "ustanemo": "ustati", "ustanete": "ustati", "ustanu": "ustati",
+    "ustani": "ustati", "ustanimo": "ustati", "ustanite": "ustati", "ustao": "ustati", "ustala": "ustati", "ustali": "ustati",
+    "imam": "imati", "imaš": "imati", "ima": "imati", "imamo": "imati", "imate": "imati", "imaju": "imati",
+    # Round 3 verified BHS verbs & spaCy hallucination fixes
+    "znam": "znati", "znaš": "znati", "zna": "znati", "znamo": "znati", "znate": "znati", "znaju": "znati",
+    "znao": "znati", "znala": "znati", "znalo": "znati", "znali": "znati", "znale": "znati",
+    "začujem": "začuti", "začuješ": "začuti", "začuje": "začuti", "začujemo": "začuti", "začujete": "začuti", "začuju": "začuti",
+    "začuh": "začuti", "začu": "začuti", "začuše": "začuti", "začuo": "začuti", "začula": "začuti", "začuli": "začuti",
+    "prorokujem": "prorokovati", "prorokuješ": "prorokovati", "prorokuje": "prorokovati", "prorokujemo": "prorokovati", "prorokujete": "prorokovati", "prorokuju": "prorokovati",
+    "carujem": "carovati", "caruješ": "carovati", "caruje": "carovati", "carujemo": "carovati", "carujete": "carovati", "caruju": "carovati",
+    "dovedi": "dovesti", "dovedimo": "dovesti", "dovedite": "dovesti", "dovedoh": "dovesti", "dovede": "dovesti", "dovedoše": "dovesti",
+    "pomozi": "pomoći", "pomozimo": "pomoći", "pomozite": "pomoći", "pomogoh": "pomoći", "pomože": "pomoći", "pomogoše": "pomoći",
+    "sjeo": "sjesti", "sjela": "sjesti", "sjelo": "sjesti", "sjeli": "sjesti", "sjele": "sjesti", "sio": "sjesti",
+    "sjedoh": "sjesti", "sjede": "sjesti", "sjedoše": "sjesti",
+    "gorim": "gorjeti", "goriš": "gorjeti", "gorimo": "gorjeti", "gorite": "gorjeti", "gorio": "gorjeti", "gorjela": "gorjeti", "gorjelo": "gorjeti", "gorilo": "gorjeti", "gorjeli": "gorjeti",
+    "vidila": "vidjeti", "vidilo": "vidjeti", "vidili": "vidjeti", "vidile": "vidjeti", "viditi": "vidjeti",
+    "kapne": "kapnuti", "kapnem": "kapnuti", "kapneš": "kapnuti", "kapnu": "kapnuti", "kapnuo": "kapnuti", "kapnula": "kapnuti",
+    "zamuknuše": "zamuknuti", "zamuknu": "zamuknuti", "zamuknuo": "zamuknuti", "zamuknula": "zamuknuti", "zamuknuli": "zamuknuti",
+    "poskaka": "poskakati", "poskakaše": "poskakati", "poskakali": "poskakati",
+    "natače": "nataći", "natačem": "nataći", "natakao": "nataći", "natakla": "nataći",
+    "izbroji": "izbrojiti", "izbroje": "izbrojiti", "izbrojio": "izbrojiti", "izbrojila": "izbrojiti", "izbrojiti": "izbrojiti",
+    "sijte": "sijati", "sij": "sijati", "sijem": "sijati", "siješ": "sijati", "sije": "sijati", "siju": "sijati",
+    "fali": "faliti", "falim": "faliti", "fališ": "faliti", "falio": "faliti", "falila": "faliti",
+    # Round 4 verified BHS verb forms & spaCy hallucination fixes
+    "stojeći": "stajati", "stojimo": "stajati", "stojite": "stajati",
+    "pomriješe": "pomrijeti", "pomrijeh": "pomrijeti", "pomrije": "pomrijeti",
+    "kune": "kleti", "kunem": "kleti", "kuneš": "kleti", "kunemo": "kleti", "kunete": "kleti", "kunu": "kleti", "kuni": "kleti", "kunite": "kleti",
+    "doleti": "doletjeti", "doletio": "doletjeti", "doletim": "doletjeti", "doletje": "doletjeti", "doletješe": "doletjeti",
+    "mašući": "mahati", "mahati": "mahati",
+    "izgorje": "izgorjeti", "izgorjeh": "izgorjeti", "izgorješe": "izgorjeti", "izgorio": "izgorjeti", "izgorjela": "izgorjeti",
+    "nabodeni": "nabosti", "naboden": "nabosti", "nabodena": "nabosti", "nabodeno": "nabosti", "nabodene": "nabosti",
+    # Round 5 verified BHS verb forms (Ijekavian normalization + missing literary stems)
+    "žudim": "žudjeti", "žudiš": "žudjeti", "žudi": "žudjeti", "žudimo": "žudjeti", "žudite": "žudjeti", "žude": "žudjeti",
+    "umre": "umrijeti", "umrem": "umrijeti", "umreš": "umrijeti", "umremo": "umrijeti", "umrete": "umrijeti", "umru": "umrijeti",
+    "izvršujući": "izvršivati", "uzdahnu": "uzdahnuti", "uzdahnuh": "uzdahnuti", "uzdahnuše": "uzdahnuti", "uzdahnuo": "uzdahnuti",
+    "sriče": "sricati", "sričem": "sricati", "sriču": "sricati",
 }
 
-# Words spaCy hr_core_news_lg mis-tags as verbs/participles (conjunctions, interjections, adverbs, nouns)
+# Words spaCy hr_core_news_lg mis-tags as verbs/participles/nouns (conjunctions, interjections, adverbs, nouns)
 NON_VERB_OVERRIDES: Dict[str, Optional[Tuple[str, str]]] = {
     "leviti": ("levit", "n"),
     "salo": ("salo", "n"),
+    "ocima": ("otac", "n"),
+    "čudesa": ("čudo", "n"),
+    "čudesima": ("čudo", "n"),
+    "klijeti": ("klijet", "n"),
+    "mrtvijeh": ("mrtav", "a"),
+    "mrtvijem": ("mrtav", "a"),
+    "glavati": ("glavat", "a"),
+    "mili": ("mio", "a"),
+    "siti": ("sit", "a"),
+    "taki": ("takav", "a"),
+    "sikala": ("sikal", "n"),
+    "vali": ("val", "n"),
+    "vale": ("val", "n"),
+    "guska": ("guska", "n"),
+    "guske": ("guska", "n"),
+    "gusku": ("guska", "n"),
+    "gusaka": ("guska", "n"),
+    "kamila": ("kamila", "n"),
+    "kamile": ("kamila", "n"),
+    "kamili": ("kamila", "n"),
+    "kamilu": ("kamila", "n"),
+    "kamilom": ("kamila", "n"),
+    "plemenit": ("plemenit", "a"),
+    "plemeniti": ("plemenit", "a"),
+    "plemenita": ("plemenit", "a"),
+    "plemenito": ("plemenit", "a"),
+    "plemenite": ("plemenit", "a"),
+    "nevaljao": ("nevaljao", "a"),
+    "nevaljala": ("nevaljao", "a"),
+    "nevaljalo": ("nevaljao", "a"),
+    "nevaljali": ("nevaljao", "a"),
+    "nevaljale": ("nevaljao", "a"),
+    "nečist": ("nečist", "a"),
+    "nečista": ("nečist", "a"),
+    "nečisto": ("nečist", "a"),
+    "nečisti": ("nečist", "a"),
+    "nečiste": ("nečist", "a"),
+    "nečistom": ("nečist", "a"),
+    "nečistog": ("nečist", "a"),
+    "nečistim": ("nečist", "a"),
+    "sijedi": ("sijed", "a"),
+    "sijeda": ("sijed", "a"),
+    "sijede": ("sijed", "a"),
+    "sijedih": ("sijed", "a"),
+    "sijedim": ("sijed", "a"),
+    "djedi": ("djed", "n"),
+    "magare": ("magare", "n"),
+    "naočare": ("naočare", "n"),
+    "naočale": ("naočale", "n"),
+    "poganin": ("poganin", "n"),
+    "poganina": ("poganin", "n"),
+    "pogani": ("poganin", "n"),
+    "poganima": ("poganin", "n"),
+    "pogane": ("poganin", "n"),
+    "vaskrsenije": ("vaskrsenije", "n"),
+    "vaskrsenija": ("vaskrsenije", "n"),
+    "vaskrseniju": ("vaskrsenije", "n"),
+    "vaskrsenijem": ("vaskrsenije", "n"),
+    "jači": ("jak", "a"),
+    "jača": ("jak", "a"),
+    "jače": ("jak", "a"),
+    "jačeg": ("jak", "a"),
+    "jačega": ("jak", "a"),
+    "jačem": ("jak", "a"),
+    "jačim": ("jak", "a"),
+    "jačih": ("jak", "a"),
+    "nek": None,
+    "neka": None,
     "ama": None,
     "zbogom": None,
     "kano": None,
     "nemilo": None,
     "jali": None,
+    "jao": None,
+    "svagda": None,
+    "dovijeka": None,
+    "igda": None,
+    "većma": None,
+    "sustopice": None,
+    "jošte": None,
+    "proti": None,
+    "ničice": None,
+    "giti": None,
+    "dite": None,
+    "kamo": None,
+    "ovđe": None,
+    "ovdje": None,
+    "ondje": None,
+    "onđe": None,
+    "gdje": None,
+    "đe": None,
+    "amo": None,
+    "vamo": None,
+    "odavle": None,
+    "unapredak": None,
+    "noćas": None,
+    "ala": None,
+    "fala": None,
+    "luje": None,
 }
 
 BHS_AUX_SET = {
@@ -434,12 +608,29 @@ def get_bhs_resources(lang: str):
                 singular_nouns.add(lem)
             gloss = str(val[0]) if val else ""
             if gloss:
+                gloss = re.sub(r"\s*\([^)]*$", "", gloss).strip(" ;,:-")
+                # Drop any stray unmatched ')' left when Wiktionary glosses are split mid-parenthetical
+                out_c: List[str] = []
+                dep = 0
+                for ch in gloss:
+                    if ch == "(":
+                        dep += 1
+                        out_c.append(ch)
+                    elif ch == ")":
+                        if dep > 0:
+                            dep -= 1
+                            out_c.append(ch)
+                    else:
+                        out_c.append(ch)
+                gloss = "".join(out_c).strip(" ;,:-")
+            if gloss:
+                gloss_map[f"{lem}|{k}"] = gloss
                 pr = pos_prio.get(k, 9)
                 if lem not in gloss_map or pr < gloss_prio.get(lem, 99):
                     gloss_map[lem] = gloss
                     gloss_prio[lem] = pr
 
-    # Crisp pronoun overrides
+    # Crisp pronoun & homograph overrides
     for pr_lem, pr_g in [
         ("ja", "I"), ("ti", "you (sg.)"), ("on", "he, she, it, they"), ("mi", "we"),
         ("vi", "you (pl./formal)"), ("sebe", "oneself"), ("moj", "my"), ("tvoj", "your (sg.)"),
@@ -447,8 +638,11 @@ def get_bhs_resources(lang: str):
         ("njezin", "her"), ("njen", "her"), ("njihov", "their"), ("ovaj", "this"),
         ("taj", "that"), ("onaj", "that (over there)"), ("koji", "which, who"),
         ("tko", "who"), ("ko", "who"), ("što", "what"), ("šta", "what"), ("sav", "all, whole"),
+        ("kuga", "plague, pestilence"), ("kuga|n", "plague, pestilence"),
     ]:
         gloss_map[pr_lem] = pr_g
+        if "|" not in pr_lem and f"{pr_lem}|r" in gloss_map and pr_lem != "kuga":
+            gloss_map[f"{pr_lem}|r"] = pr_g
 
     res = (_NLP, freq_map, valid_verbs, um_bundle[1], um_bundle[2], um_bundle[3], um_bundle[4], singular_nouns, gloss_map)
     _BHS_RES[lang] = res
@@ -517,13 +711,36 @@ def _derive_bhs_verb_lemma(s_low: str, valid_verbs: Set[str]) -> str:
                     return st[:-1] + "ći"
             break
 
-    # 4. Short vowel-stem 1sg Aorist (-ah, -ih, -uh, -eh)
+    # 4. Short vowel-stem 1sg Aorist (-ah, -ih, -uh, -eh), 3sg -jeti Aorist (-je), & 3sg -nuti Aorist (-nu)
     if len(s_low) >= 4 and s_low.endswith(("ah", "ih", "uh", "eh")):
         stem = s_low[:-1]
         if (stem + "ti") in valid_verbs:
             return stem + "ti"
         if s_low.endswith("ah") and (s_low[:-2] + "iti") in valid_verbs:
             return s_low[:-2] + "iti"
+    if len(s_low) >= 5 and s_low.endswith(("je", "nu")) and (s_low + "ti") in valid_verbs:
+        return s_low + "ti"
+
+    # 5. Present & past transgressives (-ajući -> -ati, -ujući -> -ovati/-ivati, -eći -> -iti/-jeti/-ati, -avši/-ivši/-evši)
+    if len(s_low) >= 6:
+        if s_low.endswith("ajući"):
+            cand = s_low[:-5] + "ati"
+            if cand in valid_verbs:
+                return cand
+        elif s_low.endswith("ujući"):
+            base = s_low[:-5]
+            for suf in ("ovati", "ivati", "evati", "uti"):
+                if (base + suf) in valid_verbs:
+                    return base + suf
+        elif s_low.endswith("eći"):
+            base = s_low[:-3]
+            for suf in ("iti", "jeti", "ati", "eti"):
+                if (base + suf) in valid_verbs:
+                    return base + suf
+        elif s_low.endswith(("avši", "ivši", "evši", "uvši")):
+            cand = s_low[:-3] + "ti"
+            if cand in valid_verbs:
+                return cand
 
     return ""
 
@@ -609,14 +826,115 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
                     spans.append([start, end, ov_lem, ov_kind, 1] if is_base else [start, end, ov_lem, ov_kind])
                 continue
 
-            # Fix spaCy bug 1: "si" as 2sg auxiliary of "biti" (e.g. "Što si to učinila?", "Gdje si bio?")
-            if s_low == "si" and (pos == "AUX" or _clause_has_l_participle(doc, tok.i) or (tok.i > 0 and doc[tok.i - 1].text.lower() == "ti")):
+            # Fix spaCy bug 1: "si" is 2sg present of "biti" ("you are") unless another non-2sg auxiliary/copula is in the same local clause
+            if s_low == "si":
+                local_other_aux = False
+                other_aux_set = ("sam", "je", "smo", "ste", "su", "nisam", "nije", "nismo", "niste", "nisu", "bih", "bismo", "biste", "ću", "će", "ćemo", "ćete")
+                for j in range(tok.i - 1, max(-1, tok.i - 4), -1):
+                    if doc[j].is_punct and doc[j].text in (".", "!", "?", ";", ":", ","):
+                        break
+                    if doc[j].text.lower() in other_aux_set:
+                        local_other_aux = True
+                        break
+                if not local_other_aux:
+                    for j in range(tok.i + 1, min(len(doc), tok.i + 4)):
+                        if doc[j].is_punct and doc[j].text in (".", "!", "?", ";", ":", ","):
+                            break
+                        if doc[j].text.lower() in other_aux_set:
+                            local_other_aux = True
+                            break
+                if pos == "AUX" or _clause_has_l_participle(doc, tok.i) or not local_other_aux:
+                    spans.append([start, end, "biti", "v"])
+                    continue
+
+            # Fix spaCy bug 1b: unambiguous literary imperfects of biti & passive participles like nabodeni
+            if s_low in ("bijah", "bijaše", "bijasmo", "bijaste", "bijahu", "bjeh", "bje", "bješe", "bjesmo", "bjeste", "bjehu"):
                 spans.append([start, end, "biti", "v"])
+                continue
+            if s_low in ("naboden", "nabodena", "nabodeno", "nabodeni", "nabodene"):
+                spans.append([start, end, "nabosti", "p"])
+                continue
+            # Contextual verb-vs-noun & adj-vs-noun disambiguations (da ne hule -> huliti, zavodi ih -> zavoditi, si spor -> spor adj)
+            prev_low_bhs = doc[tok.i - 1].text.lower() if tok.i > 0 else ""
+            nxt_low_bhs = doc[tok.i + 1].text.lower() if tok.i + 1 < len(doc) else ""
+            if s_low == "hule" and prev_low_bhs in ("ne", "da", "se", "oni", "te", "ga", "je", "ih"):
+                spans.append([start, end, "huliti", "v"])
+                continue
+            if s_low == "zavodi" and (nxt_low_bhs in ("ih", "ga", "je", "me", "te", "nas", "vas", "se") or prev_low_bhs in ("ne", "se", "da")):
+                spans.append([start, end, "zavoditi", "v"])
+                continue
+            if s_low == "spor" and prev_low_bhs in ("sam", "si", "je", "bio", "budi", "bude", "nije", "nisi", "nisam", "tako", "vrlo", "veoma"):
+                spans.append([start, end, "spor", "a", 1])
+                continue
+            if s_low == "sjaše" and (prev_low_bhs in ("nek", "neka", "da", "pa", "i", "kad") or "uzjaš" in doc.text.lower() or "konj" in doc.text.lower()):
+                spans.append([start, end, "sjahati", "v"])
+                continue
+            if s_low in ("vama", "nama") and pos == "NOUN":
+                spans.append([start, end, "vi" if s_low == "vama" else "mi", "r"])
                 continue
 
             # Fix spaCy bug 2: "jela/jelo/jeli" after sam/si/je/smo/ste/su is past of "jesti", NOT noun "jelo"
             if s_low in ("jela", "jelo", "jeli", "jele") and tok.i > 0 and doc[tok.i - 1].text.lower() in BHS_AUX_SET:
                 spans.append([start, end, "jesti", "v"])
+                continue
+
+            # Fix spaCy bug 2b: "posta" is 3sg Aorist of "postati" ("became") except after genitive fasting prepositions/phrases ("od posta", "na dan posta")
+            if s_low == "posta":
+                prev_tok = doc[tok.i - 1].text.lower() if tok.i > 0 else ""
+                prev2_tok = doc[tok.i - 2].text.lower() if tok.i > 1 else ""
+                is_fasting_gen = (
+                    prev_tok in ("od", "bez", "poslije", "prije", "nakon", "tokom", "vrijeme", "radi", "zbog", "kraj")
+                    or (prev_tok in ("dan", "dana", "dane", "dani") and prev2_tok in ("na", "u", "za", "od"))
+                )
+                if is_fasting_gen:
+                    spans.append([start, end, "post", "n"])
+                else:
+                    spans.append([start, end, "postati", "v"])
+                continue
+
+            # Fix spaCy bug 2b2: Bosnian "biće" is 3sg fused Future I of "biti" ("will be") except after a neuter sg modifier ("živo biće", "ljudsko biće", "svako biće")
+            if s_low == "biće" and lang == "bs":
+                prev_tok = doc[tok.i - 1].text.lower() if tok.i > 0 else ""
+                prev_m = doc[tok.i - 1].morph if tok.i > 0 else None
+                is_creature_n = (
+                    prev_tok in ("živo", "ljudsko", "svako", "jedno", "malo", "slabo", "ovakvo", "takvo", "neko", "drugo", "božje", "razumno", "duhovno", "nejako", "nevino", "nesretno", "drago", "svoje", "moje", "tvoje", "njegovo", "kakvo", "čije")
+                    or (
+                        tok.i > 0
+                        and doc[tok.i - 1].pos_ == "ADJ"
+                        and "Neut" in prev_m.get("Gender")
+                        and "Sing" in prev_m.get("Number")
+                    )
+                )
+                if is_creature_n:
+                    spans.append([start, end, "biće", "n", 1])
+                else:
+                    spans.append([start, end, "biti", "v"])
+                continue
+
+            # Fix spaCy bug 2c: "Gospodnji/a/e/...", "Jahvin/a/o/..." possessive adjectives, "pun" (full), "sluzi" (Dat of sluga 'servant', NOT sluz 'mucus'), "crni" (crn, NOT cran), plus Lijepa/Čudan/siti/moji mis-tagged as NOUN
+            if s_low in ("gospodnji", "gospodnja", "gospodnje", "gospodnjeg", "gospodnjega", "gospodnjem", "gospodnjemu", "gospodnjoj", "gospodnju", "gospodnjim", "gospodnjima", "gospodnjih", "gospodnjom"):
+                is_base = s_low == "gospodnji"
+                spans.append([start, end, "gospodnji", "a", 1] if is_base else [start, end, "gospodnji", "a"])
+                continue
+            if s_low in ("jahvin", "jahvina", "jahvino", "jahvinog", "jahvinoga", "jahvinom", "jahvinome", "jahvinoj", "jahvinu", "jahvinim", "jahvinih", "jahvini", "jahvine"):
+                is_base = s_low == "jahvin"
+                spans.append([start, end, "jahvin", "a", 1] if is_base else [start, end, "jahvin", "a"])
+                continue
+            if s_low == "sluzi":
+                spans.append([start, end, "sluga", "n"])
+                continue
+            if s_low in ("crni", "crna", "crno", "crne", "crnog", "crnoga", "crnom", "crnome", "crnoj", "crnu", "crnim", "crnih", "crnima"):
+                spans.append([start, end, "crn", "a"])
+                continue
+            if s_low == "pun" and pos == "NOUN":
+                spans.append([start, end, "pun", "a", 1])
+                continue
+            if pos == "NOUN" and s_low == "moji":
+                spans.append([start, end, "moj", "r"])
+                continue
+            if pos == "NOUN" and s_low in ("lijep", "lijepa", "lijepo", "lijepi", "lijepe", "čudan", "čudna", "čudno", "čudni", "čudne", "sit", "sita", "sito", "siti", "site"):
+                base_a = "lijep" if s_low.startswith("lijep") else ("čudan" if s_low.startswith("čud") else "sit")
+                spans.append([start, end, base_a, "a", 1] if s_low == base_a else [start, end, base_a, "a"])
                 continue
 
             # Fix spaCy bug 3: unambiguous oblique / 19th-c. Ijekavian pronouns mis-tagged as NOUN/ADJ (tobom, meni, svijem, onijeh...)
@@ -630,9 +948,20 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
                 spans.append([start, end, PRONOUN_LEMMAS[s_low], "r"])
                 continue
 
-            # Fix spaCy bug 4: literary Aorists, Imperfects, & Bosnian fused Futures mis-tagged as ADJ/NOUN/PROPN/X
-            # (e.g. vjerovaše -> ADJ, čuše -> čušiti, govorahu -> NOUN, spašće -> NOUN, bješe/otidoše/stade/rekoh/umrije)
-            if pos in ("ADJ", "NOUN", "PROPN", "X") and not (surf[0].isupper() and pos == "PROPN"):
+            # Fix spaCy bug 4: literary Aorists, Imperfects, Bosnian fused Futures & sentence-initial verbs/transgressives mis-tagged as ADJ/NOUN/PROPN/X
+            # (e.g. vjerovaše -> ADJ, čuše -> čušiti, govorahu -> NOUN, spašće -> NOUN, uplaših -> ADJ, Znamo/Pokupivši -> PROPN)
+            is_mid_propn = (
+                surf[0].isupper()
+                and pos == "PROPN"
+                and tok.i > 0
+                and doc[tok.i - 1].text not in (":", "—", "–", "-", '"', "„", "“", "«", "(", ".")
+            )
+            if pos in ("ADJ", "NOUN", "PROPN", "X") and not is_mid_propn:
+                if s_low.endswith(("avši", "ivši", "evši", "uvši")) and len(s_low) >= 6:
+                    lem_t = _resolve_verb_lemma(s_low, raw_lem, False, valid_verbs, verb_form_to_lemmas, pass_part_to_lemmas, freq_map)
+                    if lem_t:
+                        spans.append([start, end, lem_t, "t"])
+                        continue
                 if s_low in HIGH_FREQ_VERBS and s_low not in singular_nouns:
                     lem = HIGH_FREQ_VERBS[s_low]
                     kind = "t" if s_low.endswith(("ući", "eći", "avši", "ivši", "evši")) else "v"
@@ -640,7 +969,15 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
                     continue
                 if (
                     s_low not in singular_nouns
-                    and s_low.endswith(("še", "ahu", "jah", "jaše", "jahu", "osmo", "oste", "oše", "ću", "ćeš", "će", "ćemo", "ćete"))
+                    and (
+                        s_low.endswith(("še", "ahu", "jah", "jaše", "jahu", "osmo", "oste", "oše", "ću", "ćeš", "će", "ćemo", "ćete"))
+                        or (
+                            raw_lem == s_low
+                            and s_low.endswith(("ah", "ih", "uh", "eh", "oh", "je", "nu"))
+                            and s_low not in adj_form_to_lemmas
+                            and s_low not in noun_form_to_lemmas
+                        )
+                    )
                 ):
                     cands = verb_form_to_lemmas.get(s_low)
                     rescued = (
@@ -652,8 +989,8 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
                         spans.append([start, end, rescued, "v"])
                         continue
 
-            # 1. Verbal adverbs / Transgressives (-ći / -vši)
-            if "Conv" in vf or (pos in ("ADV", "VERB") and s_low.endswith(("ujući", "ajući", "eći", "ići", "avši", "ivši", "evši")) and s_low not in ("ići", "doći", "poći", "reći", "moći", "naći", "ući", "proći", "otići", "sići", "prići", "izaći", "izići", "veći", "treći", "leći", "peći", "teći", "vući", "tući", "seći", "sjeći")):
+            # 1. Verbal adverbs / Transgressives (-ući / -eći / -ajući / -ujući / -vši; NEVER -ići which are infinitives like podići/stići/dostići!)
+            if ("Conv" in vf and not s_low.endswith("ići")) or (pos in ("ADV", "VERB") and s_low.endswith(("ujući", "ajući", "eći", "avši", "ivši", "evši")) and s_low not in ("reći", "leći", "peći", "teći", "seći", "sjeći", "veći", "treći", "pobjeći", "izbjeći", "odreći", "steći", "uteći", "oteći", "nateći", "ispeći", "presjeći", "rasjeći", "zasjeći", "odvući", "navući", "izvući", "povući", "uvući", "pomoći", "moći", "smjeti")):
                 lem = _resolve_verb_lemma(s_low, raw_lem, False, valid_verbs, verb_form_to_lemmas, pass_part_to_lemmas, freq_map)
                 if lem:
                     spans.append([start, end, lem, "t"])
@@ -668,8 +1005,19 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
 
             # 3. Finite verbs, auxiliaries, active l-participles, infinitives
             if pos in ("VERB", "AUX"):
+                # Never hallucinate non-existent verbs from mid-sentence capitalized proper names (e.g. Luje -> lovati)
+                if tok.i > 0 and surf[0].isupper() and raw_lem not in valid_verbs and s_low not in HIGH_FREQ_VERBS and s_low not in verb_form_to_lemmas:
+                    continue
                 is_inf = "Inf" in vf
-                lem = _resolve_verb_lemma(s_low, raw_lem, False, valid_verbs, verb_form_to_lemmas, pass_part_to_lemmas, freq_map)
+                if s_low in ("živim", "živi", "žive"):
+                    lem = "živjeti"
+                elif s_low == "gori":
+                    lem = "gorjeti"
+                elif s_low in ("mila", "milo", "mile") and raw_lem == "miti":
+                    spans.append([start, end, "mio", "a"])
+                    continue
+                else:
+                    lem = _resolve_verb_lemma(s_low, raw_lem, False, valid_verbs, verb_form_to_lemmas, pass_part_to_lemmas, freq_map)
                 if not lem:
                     continue
                 is_base = (is_inf and lem == s_low) or (lem == s_low and s_low.endswith(("ti", "ći")))
@@ -681,11 +1029,36 @@ def tag_bhs_sentences(texts: List[str], lang: str) -> List[List[list]]:
                 if s_low == "je" and pos == "AUX":
                     spans.append([start, end, "biti", "v"])
                     continue
-                # Disambiguate "te" (conjunction vs pron) / "ti" (pron "you" vs dem pl)
+                # Disambiguate "ti" (2sg pronoun "you" vs m.pl demonstrative "taj") & "te" (2sg acc clitic vs f.pl/f.gen demonstrative)
+                nxt = doc[tok.i + 1] if tok.i + 1 < len(doc) else None
                 if s_low == "ti":
-                    lem = "taj" if pos == "DET" else "ti"
+                    is_dem_ti = (
+                        pos == "DET"
+                        and nxt is not None
+                        and nxt.pos_ in ("NOUN", "ADJ")
+                        and nxt.text.lower() not in BHS_AUX_SET
+                        and "Plur" in nxt.morph.get("Number")
+                        and "Masc" in nxt.morph.get("Gender")
+                    )
+                    lem = "taj" if is_dem_ti else "ti"
                 elif s_low == "te":
-                    lem = "taj" if pos == "DET" else "ti"
+                    is_dem_te = (
+                        pos == "DET"
+                        and nxt is not None
+                        and nxt.pos_ in ("NOUN", "ADJ")
+                        and nxt.text.lower() not in BHS_AUX_SET
+                        and ("Fem" in nxt.morph.get("Gender") or "Plur" in nxt.morph.get("Number"))
+                    )
+                    lem = "taj" if is_dem_te else "ti"
+                elif s_low == "mi":
+                    # Nominative plural "mi" ("we") when clause-initial or followed by 1pl verb/aux, else dative of "ja" ("to me")
+                    after_mi = doc.text[end : end + 35].lower()
+                    before_mi = doc.text[:start].strip().lower()
+                    is_nom_we = (
+                        (start == 0 or before_mi.endswith((",", ".", "!", "?", ";", ":", "—", "–", "-", "i", "a", "ali", "da", "jer", "kad", "ako")))
+                        and bool(re.search(r"\b(?:smo|nismo|jesmo|ćemo|nećemo|bismo|možemo|imamo|nemamo|hoćemo|znamo|vidimo|idemo)\b", after_mi))
+                    )
+                    lem = "mi" if is_nom_we else "ja"
                 elif s_low == "koga":
                     lem = "ko" if lang == "bs" else "tko"
                 elif s_low == "nikoga":
@@ -781,7 +1154,7 @@ def translate_bhs_list(texts: List[str], batch_size: int = 80) -> List[str]:
         batch_texts = [texts[j] for j in idxs]
         with torch.no_grad():
             inp = tok(batch_texts, return_tensors="pt", padding=True, truncation=True, max_length=256).to(device)
-            out = mod.generate(**inp, max_new_tokens=220, num_beams=2)
+            out = mod.generate(**inp, max_new_tokens=220, num_beams=2, no_repeat_ngram_size=3, repetition_penalty=1.35)
             dec = tok.batch_decode(out, skip_special_tokens=True)
         for j, tr in zip(idxs, dec):
             results[j] = tr.strip()
@@ -825,7 +1198,7 @@ def split_bhs_sentences(paragraph: str) -> List[str]:
 def is_valid_quiz_sentence(s: str) -> bool:
     if not (20 <= len(s) <= 340) or len(s.split()) < 4:
         return False
-    if any(tok in s for tok in ("|", "{{", "}}", "[[", "]]")):
+    if s.lstrip().startswith("* [") or any(tok in s for tok in ("|", "{{", "}}", "[[", "]]", "http://", "https://", "www.")):
         return False
     alphas = sum(c.isalpha() for c in s)
     if alphas < 14:
@@ -838,7 +1211,14 @@ def is_valid_quiz_sentence(s: str) -> bool:
 
 def write_corpus_glossary(out_dir: Path, lemmas: Set[str], lang: str) -> None:
     gloss_map = get_bhs_resources(lang)[8]
-    gl = {lem: gloss_map[lem] for lem in sorted(lemmas) if lem in gloss_map}
+    gl: Dict[str, str] = {}
+    for lem in sorted(lemmas):
+        if lem in gloss_map:
+            gl[lem] = gloss_map[lem]
+        for k in ("v", "n", "a", "r"):
+            pk = f"{lem}|{k}"
+            if pk in gloss_map and gloss_map[pk] != gl.get(lem):
+                gl[pk] = gloss_map[pk]
     (out_dir / "glossary.json").write_text(
         json.dumps(gl, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
@@ -1027,23 +1407,54 @@ def build_bhs_book(
         else:
             chapters.append((ch_title, sents))
 
-    flat: List[Tuple[int, int, str, str]] = []
+    flat: List[Tuple[int, int, str, str, str]] = []
     for ci, (_, sents) in enumerate(chapters, start=1):
         for si, s in enumerate(sents, start=1):
-            flat.append((ci, si, f"ch{ci}:{si}", s))
+            hkey = "h:" + hashlib.sha1(s.encode("utf-8")).hexdigest()[:16]
+            lkey = f"ch{ci}:{si}"
+            flat.append((ci, si, hkey, lkey, s))
 
     print(f"  Extracted {len(chapters)} chapters, {len(flat):,} sentences", flush=True)
 
     cache_path = RAW_DIR / f"translations_{corpus_id}.json"
     tr_cache: Dict[str, str] = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
-    need_mt = [(key, txt) for _, _, key, txt in flat if key not in tr_cache]
+
+    # Safely migrate legacy ch{ci}:{si} keys to content-hash keys ONLY when chapter sentence count matches 1-to-1
+    ch_counts = {ci: len(sents) for ci, (_, sents) in enumerate(chapters, start=1)}
+    legacy_ch_counts: Dict[int, int] = {}
+    for k in tr_cache:
+        if k.startswith("ch") and ":" in k:
+            try:
+                c_num, s_num = k[2:].split(":", 1)
+                c_i, s_i = int(c_num), int(s_num)
+                if s_i > legacy_ch_counts.get(c_i, 0):
+                    legacy_ch_counts[c_i] = s_i
+            except ValueError:
+                pass
+
+    migrated = False
+    need_mt: List[Tuple[str, str]] = []
+    seen_need: Set[str] = set()
+    for ci, si, hkey, lkey, txt in flat:
+        if hkey in tr_cache:
+            continue
+        if lkey in tr_cache and legacy_ch_counts.get(ci) == ch_counts.get(ci):
+            tr_cache[hkey] = tr_cache[lkey]
+            migrated = True
+        elif hkey not in seen_need:
+            seen_need.add(hkey)
+            need_mt.append((hkey, txt))
+
     if need_mt:
+        print(f"  Translating {len(need_mt):,} uncached sentences on GPU...", flush=True)
         mt_out = translate_bhs_list([x[1] for x in need_mt])
-        for (key, _), en in zip(need_mt, mt_out):
-            tr_cache[key] = en
+        for (hkey, _), en in zip(need_mt, mt_out):
+            tr_cache[hkey] = en
+        cache_path.write_text(json.dumps(tr_cache, ensure_ascii=False), encoding="utf-8")
+    elif migrated:
         cache_path.write_text(json.dumps(tr_cache, ensure_ascii=False), encoding="utf-8")
 
-    all_spans = tag_bhs_sentences([x[3] for x in flat], lang)
+    all_spans = tag_bhs_sentences([x[4] for x in flat], lang)
 
     out_dir = DATA_DIR / corpus_id
     chunks_dir = out_dir / "chunks"
@@ -1057,8 +1468,8 @@ def build_bhs_book(
     quiz_verses = 0
     total_verbs = 0
 
-    for (ci, si, key, orig_txt), spans in zip(flat, all_spans):
-        en_txt = tr_cache.get(key, "")
+    for (ci, si, hkey, _lkey, orig_txt), spans in zip(flat, all_spans):
+        en_txt = tr_cache.get(hkey, "")
         if not en_txt:
             continue
         total_verses += 1

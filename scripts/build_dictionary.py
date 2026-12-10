@@ -2943,6 +2943,20 @@ def build_french(
     modern_gender: Dict[str, str],
     extra_meta: Dict[Tuple[str, str], dict],
 ):
+    # Load Kaikki inflection hints & modern French verb set FIRST (purges Old French verbs in fra.tsv!)
+    lex_infl: Dict[Tuple[str, str], Dict[str, str]] = {}
+    modern_fr_verbs: Set[str] = set()
+    fr_lex_path = RAW_DIR / "lexicons" / "fr.json"
+    if fr_lex_path.exists():
+        raw_lex: Dict[str, list] = json.loads(fr_lex_path.read_text(encoding="utf-8"))
+        for k_str, val in raw_lex.items():
+            if "|" in k_str:
+                l_part, k_part = k_str.split("|", 1)
+                if k_part == "v":
+                    modern_fr_verbs.add(l_part)
+                if len(val) >= 5 and isinstance(val[4], dict):
+                    lex_infl[(l_part, k_part)] = val[4]
+
     um_v: Dict[str, List[Tuple[str, str]]] = defaultdict(list)
     um_path = RAW_DIR / "unimorph" / "fra.tsv"
     if um_path.exists():
@@ -2952,18 +2966,8 @@ def build_french(
                 if len(parts) < 3:
                     continue
                 lem, form, feat = parts[0].lower(), parts[1], parts[2]
-                if " " not in lem:
+                if " " not in lem and (not modern_fr_verbs or lem in modern_fr_verbs):
                     um_v[lem].append((form, feat))
-
-    # Load Kaikki inflection hints (exact plurals & feminine adjectives from raw_data/lexicons/fr.json)
-    lex_infl: Dict[Tuple[str, str], Dict[str, str]] = {}
-    fr_lex_path = RAW_DIR / "lexicons" / "fr.json"
-    if fr_lex_path.exists():
-        raw_lex: Dict[str, list] = json.loads(fr_lex_path.read_text(encoding="utf-8"))
-        for k_str, val in raw_lex.items():
-            if "|" in k_str and len(val) >= 5 and isinstance(val[4], dict):
-                l_part, k_part = k_str.split("|", 1)
-                lex_infl[(l_part, k_part)] = val[4]
 
     entries: Dict[str, dict] = {}
     rev: Dict[str, List[str]] = {}
